@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { DesignSelection } from "@shared/schema";
+import { apiRequest } from "@/lib/queryClient";
 
 export function useSelection() {
   const [selections, setSelections] = useState<Record<string, DesignSelection>>({});
   const totalCategories = 10;
 
-  const updateSelection = (category: string, value: string, title: string, description: string) => {
+  const updateSelection = async (category: string, value: string, title: string, description: string) => {
     setSelections(prev => ({
       ...prev,
       [category]: {
@@ -15,6 +16,19 @@ export function useSelection() {
         description
       }
     }));
+    
+    // Track the selection for analytics
+    try {
+      await apiRequest("POST", "/api/analytics/selection", {
+        category,
+        optionId: value,
+        title,
+        description,
+      });
+    } catch (error) {
+      console.error("Failed to track selection:", error);
+      // Don't block the UI if analytics fails
+    }
   };
 
   const clearSelection = (category: string) => {

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Brush, ArrowDown } from "lucide-react";
+import { Brush, ArrowDown, BarChart3 } from "lucide-react";
+import { Link } from "wouter";
 import { designCategories } from "@/data/design-options";
 import { SelectionCard } from "@/components/selection-card";
 import { ProgressBar } from "@/components/progress-bar";
@@ -57,8 +58,21 @@ export default function Home() {
             <h1 className="text-xl font-bold text-gray-900 dark:text-white">
               Vibe Canvas
             </h1>
-            <div className="text-sm text-gray-600 dark:text-white">
-              {getProgress()}/{totalCategories} 완료
+            <div className="flex items-center space-x-4">
+              <Link href="/admin/stats">
+                <motion.button
+                  className="flex items-center space-x-2 px-3 py-1.5 text-sm bg-sunset-100 dark:bg-sunset-900/30 text-sunset-700 dark:text-sunset-300 rounded-lg hover:bg-sunset-200 dark:hover:bg-sunset-800/50 transition-colors"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  data-testid="admin-stats-link"
+                >
+                  <BarChart3 className="w-4 h-4" />
+                  <span>관리자 통계</span>
+                </motion.button>
+              </Link>
+              <div className="text-sm text-gray-600 dark:text-white">
+                {getProgress()}/{totalCategories} 완료
+              </div>
             </div>
           </div>
         </div>
