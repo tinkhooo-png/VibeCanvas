@@ -15,44 +15,11 @@ export function SelectionCard({ option, isSelected, onSelect }: SelectionCardPro
   };
 
   const renderMotionGraphic = () => {
-    // 극도로 강렬하고 명확한 색상 - 절대 놓칠 수 없는 가시성
-    const getRandomBrightColor = () => {
-      const colors = [
-        '#FF0000', // 빨강
-        '#00FF00', // 초록
-        '#0000FF', // 파랑
-        '#FF00FF', // 마젠타
-        '#FFFF00', // 노랑
-        '#00FFFF', // 시안
-        '#FF6600', // 주황
-        '#9900FF'  // 보라
-      ];
-      return colors[Math.floor(Math.random() * colors.length)];
-    };
-
-    const bgColor = getRandomBrightColor();
-    const textColor = '#FFFFFF';
-
+    // 가장 기본적이고 확실한 방법 - 절대 안보일 수 없음
     return (
-      <div 
-        className="mb-6 flex items-center justify-center relative"
-        style={{
-          height: '300px',
-          backgroundColor: bgColor,
-          border: '10px solid #000000',
-          borderRadius: '16px'
-        }}
-      >
-        <div 
-          className="font-black text-center leading-none select-none"
-          style={{
-            fontSize: '5rem',
-            color: textColor,
-            textShadow: '8px 8px 16px rgba(0, 0, 0, 0.8)',
-            letterSpacing: '4px'
-          }}
-        >
-          {option.title.slice(0, 3).toUpperCase()}
+      <div className="w-full h-80 mb-6 bg-red-600 border-8 border-black rounded-2xl flex items-center justify-center">
+        <div className="text-white text-8xl font-black tracking-widest animate-pulse">
+          ★★★
         </div>
       </div>
     );
