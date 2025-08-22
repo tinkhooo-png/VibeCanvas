@@ -7,6 +7,7 @@ import { ProgressBar } from "@/components/progress-bar";
 import { GenerateButton } from "@/components/generate-button";
 import { MarkdownModal } from "@/components/markdown-modal";
 import { SelectionSidebar } from "@/components/selection-sidebar";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { useSelection } from "@/hooks/use-selection";
 
 export default function Home() {
@@ -38,12 +39,20 @@ export default function Home() {
     }
   };
 
+  const scrollToCategory = (categoryId: string) => {
+    const section = document.getElementById(`category-${categoryId}`);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-sunset-50 via-white to-gold-50">
+    <div className="flex min-h-screen bg-gradient-to-br from-sunset-50 via-white to-gold-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       <ProgressBar progress={getProgressPercentage()} />
       
       {/* Main Content */}
-      <div className="flex-1 pr-80">
+      <div className="flex-1 pr-0 lg:pr-80">
+        <ThemeToggle />
         <GenerateButton
           isVisible={getProgress() > 0}
           isComplete={isComplete()}
@@ -246,10 +255,21 @@ export default function Home() {
       </div>
       
       {/* Fixed Sidebar */}
-      <div className="fixed top-0 right-0 h-full">
+      <div className="hidden lg:block fixed top-0 right-0 h-full">
         <SelectionSidebar
           selections={selections}
           totalCategories={totalCategories}
+          onCategoryClick={scrollToCategory}
+        />
+      </div>
+      
+      {/* Mobile Bottom Sheet */}
+      <div className="lg:hidden fixed bottom-4 right-4 z-50">
+        <SelectionSidebar
+          selections={selections}
+          totalCategories={totalCategories}
+          onCategoryClick={scrollToCategory}
+          isMobile={true}
         />
       </div>
     </div>
