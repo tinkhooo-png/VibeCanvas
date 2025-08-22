@@ -22,21 +22,12 @@ export default function Home() {
 
   const [showModal, setShowModal] = useState(false);
   const [generatedMarkdown, setGeneratedMarkdown] = useState("");
-  const [sidebarVisible, setSidebarVisible] = useState(false);
 
   const handleGenerate = () => {
     if (isComplete()) {
       const markdown = generateMarkdown();
       setGeneratedMarkdown(markdown);
       setShowModal(true);
-    }
-  };
-
-  const handleSelection = (category: string, value: string, title: string, description: string) => {
-    updateSelection(category, value, title, description);
-    // 첫 번째 선택 시 사이드바 자동으로 열기
-    if (getProgress() === 0) {
-      setSidebarVisible(true);
     }
   };
 
@@ -48,18 +39,20 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-gradient-to-br from-sunset-50 via-white to-gold-50 min-h-screen">
+    <div className="flex min-h-screen bg-gradient-to-br from-sunset-50 via-white to-gold-50">
       <ProgressBar progress={getProgressPercentage()} />
       
-      <GenerateButton
-        isVisible={getProgress() > 0}
-        isComplete={isComplete()}
-        currentProgress={getProgress()}
-        totalCategories={totalCategories}
-        onGenerate={handleGenerate}
-      />
+      {/* Main Content */}
+      <div className="flex-1 pr-80">
+        <GenerateButton
+          isVisible={getProgress() > 0}
+          isComplete={isComplete()}
+          currentProgress={getProgress()}
+          totalCategories={totalCategories}
+          onGenerate={handleGenerate}
+        />
 
-      {/* Hero Section */}
+        {/* Hero Section */}
       <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
         {/* Animated Background Elements */}
         <div className="absolute inset-0">
@@ -189,7 +182,7 @@ export default function Home() {
                   option={option}
                   category={category.id}
                   isSelected={selections[category.id]?.value === option.id}
-                  onSelect={handleSelection}
+                  onSelect={updateSelection}
                 />
               ))}
             </div>
@@ -232,31 +225,33 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="container mx-auto px-6 text-center">
-          <div className="mb-8">
-            <h3 className="text-2xl font-bold mb-4">Vibe Canvas</h3>
-            <p className="text-gray-400">AI를 위한 당신의 디자인 페르소나, 클릭으로 완성하세요</p>
+        {/* Footer */}
+        <footer className="bg-gray-900 text-white py-12">
+          <div className="container mx-auto px-6 text-center">
+            <div className="mb-8">
+              <h3 className="text-2xl font-bold mb-4">Vibe Canvas</h3>
+              <p className="text-gray-400">AI를 위한 당신의 디자인 페르소나, 클릭으로 완성하세요</p>
+            </div>
+            <div className="border-t border-gray-800 pt-8">
+              <p className="text-gray-500">&copy; 2024 Vibe Canvas. All rights reserved.</p>
+            </div>
           </div>
-          <div className="border-t border-gray-800 pt-8">
-            <p className="text-gray-500">&copy; 2024 Vibe Canvas. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
+        </footer>
 
-      <MarkdownModal
-        markdown={generatedMarkdown}
-        isOpen={showModal}
-        onClose={() => setShowModal(false)}
-      />
+        <MarkdownModal
+          markdown={generatedMarkdown}
+          isOpen={showModal}
+          onClose={() => setShowModal(false)}
+        />
+      </div>
       
-      <SelectionSidebar
-        selections={selections}
-        totalCategories={totalCategories}
-        isVisible={sidebarVisible}
-        onToggle={() => setSidebarVisible(!sidebarVisible)}
-      />
+      {/* Fixed Sidebar */}
+      <div className="fixed top-0 right-0 h-full">
+        <SelectionSidebar
+          selections={selections}
+          totalCategories={totalCategories}
+        />
+      </div>
     </div>
   );
 }
