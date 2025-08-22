@@ -50,8 +50,22 @@ export default function Home() {
     <div className="flex min-h-screen bg-gradient-to-br from-sunset-50 via-white to-gold-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       <ProgressBar progress={getProgressPercentage()} />
       
+      {/* Fixed Header Bar */}
+      <div className="fixed top-0 left-0 right-0 z-40 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
+        <div className="container mx-auto px-4 sm:px-6 py-3">
+          <div className="flex items-center justify-between">
+            <h1 className="text-xl font-bold text-gray-900 dark:text-white">
+              Vibe Canvas
+            </h1>
+            <div className="text-sm text-gray-600 dark:text-gray-300">
+              {getProgress()}/{totalCategories} 완료
+            </div>
+          </div>
+        </div>
+      </div>
+      
       {/* Main Content */}
-      <div className="flex-1 pr-0 lg:pr-80">
+      <div className="flex-1 pr-0 lg:pr-80 pt-16">
         <ThemeToggle />
         <GenerateButton
           isVisible={getProgress() > 0}
@@ -63,75 +77,100 @@ export default function Home() {
 
         {/* Hero Section */}
       <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
-        {/* Animated Background Elements */}
+        {/* Abstract Background */}
         <div className="absolute inset-0">
+          {/* Animated geometric shapes */}
           <motion.div
-            className="absolute top-20 left-20 w-32 h-32 bg-gradient-to-br from-sunset-400/20 to-gold-400/20 rounded-full"
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 3, repeat: Infinity }}
+            className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-sunset-500/10 to-gold-400/10 rounded-full blur-3xl"
+            animate={{ 
+              scale: [1, 1.2, 1],
+              rotate: [0, 180, 360],
+              x: [0, 50, 0],
+              y: [0, -30, 0]
+            }}
+            transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
           />
           <motion.div
-            className="absolute top-40 right-32 w-20 h-20 bg-gradient-to-br from-gold-400/30 to-sunset-500/30 rounded-full"
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 3, repeat: Infinity, delay: 1 }}
+            className="absolute top-1/3 right-1/4 w-80 h-80 bg-gradient-to-br from-purple-500/10 to-sunset-400/10 rounded-full blur-3xl"
+            animate={{ 
+              scale: [1.2, 1, 1.2],
+              rotate: [360, 180, 0],
+              x: [0, -40, 0],
+              y: [0, 40, 0]
+            }}
+            transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
           />
           <motion.div
-            className="absolute bottom-32 left-32 w-24 h-24 bg-gradient-to-br from-sunset-500/25 to-sunset-600/25 rounded-full"
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 3, repeat: Infinity, delay: 2 }}
+            className="absolute bottom-1/4 left-1/3 w-64 h-64 bg-gradient-to-br from-gold-500/15 to-orange-400/15 rounded-full blur-2xl"
+            animate={{ 
+              scale: [1, 1.3, 1],
+              rotate: [0, -180, -360],
+              x: [0, 30, 0],
+              y: [0, -20, 0]
+            }}
+            transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+          />
+          
+          {/* Floating abstract shapes */}
+          <motion.div
+            className="absolute top-20 right-20 w-32 h-32 border-2 border-sunset-400/20 dark:border-sunset-300/20 rotate-45"
+            animate={{ rotate: [45, 225, 405] }}
+            transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+          />
+          <motion.div
+            className="absolute bottom-32 right-1/3 w-24 h-24 border-2 border-gold-400/30 dark:border-gold-300/30 rounded-full"
+            animate={{ 
+              scale: [1, 1.2, 1],
+              opacity: [0.3, 0.7, 0.3]
+            }}
+            transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div
+            className="absolute top-1/2 left-10 w-16 h-16 bg-gradient-to-r from-sunset-400/20 to-gold-400/20 dark:from-sunset-300/20 dark:to-gold-300/20 transform rotate-12"
+            animate={{ 
+              rotate: [12, 372, 732],
+              x: [0, 20, 0]
+            }}
+            transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
           />
         </div>
 
-        <div className="container mx-auto px-6 text-center relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-6xl md:text-8xl font-poppins font-bold bg-gradient-to-r from-sunset-500 via-sunset-600 to-gold-500 bg-clip-text text-transparent mb-6">
+            <h1 className="text-4xl sm:text-6xl md:text-8xl font-poppins font-bold bg-gradient-to-r from-sunset-500 via-sunset-600 to-gold-500 bg-clip-text text-transparent mb-6">
               Vibe Canvas
             </h1>
-            <p className="text-2xl md:text-3xl text-gray-700 mb-4 font-medium">
+            <p className="text-xl sm:text-2xl md:text-3xl text-gray-700 dark:text-gray-200 mb-4 font-medium">
               AI를 위한 당신의 디자인 페르소나
             </p>
-            <p className="text-lg md:text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto">
               클릭으로 완성하세요 • Your Design Persona for AI, Crafted in Clicks
             </p>
-            
-            {/* 3D Canvas Visual */}
-            <div className="relative w-64 h-64 mx-auto mb-12">
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-sunset-500 to-gold-400 rounded-3xl"
-                animate={{ rotateY: [0, 3, 0] }}
-                transition={{ duration: 3, repeat: Infinity }}
-              />
-              <motion.div
-                className="absolute inset-2 bg-white rounded-3xl shadow-xl flex items-center justify-center"
-                animate={{ rotateY: [0, -3, 0] }}
-                transition={{ duration: 3, repeat: Infinity }}
-              >
-                <Brush className="text-6xl text-sunset-500" />
-              </motion.div>
-            </div>
 
-            <button
+            <motion.button
               onClick={scrollToFirstSection}
-              className="bg-gradient-to-r from-sunset-500 to-sunset-600 hover:from-sunset-600 hover:to-sunset-700 text-white px-8 py-4 rounded-full text-lg font-semibold shadow-xl hover:shadow-sunset-500/25 transition-all duration-300 transform hover:scale-105 flex items-center space-x-2 mx-auto"
+              className="bg-gradient-to-r from-sunset-500 to-sunset-600 hover:from-sunset-600 hover:to-sunset-700 dark:from-sunset-600 dark:to-sunset-700 dark:hover:from-sunset-700 dark:hover:to-sunset-800 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full text-base sm:text-lg font-semibold shadow-xl hover:shadow-sunset-500/25 transition-all duration-300 transform hover:scale-105 flex items-center space-x-2 mx-auto"
               data-testid="start-button"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               <span>시작하기</span>
               <ArrowDown className="w-5 h-5" />
-            </button>
+            </motion.button>
           </motion.div>
         </div>
       </section>
 
       {/* Progress Overview */}
-      <section className="py-16 bg-white/50 backdrop-blur-sm">
+      <section className="py-16 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm">
         <div className="container mx-auto px-6">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-800 mb-4">10단계로 완성하는 나만의 디자인 시스템</h2>
-            <p className="text-gray-600 text-lg">각 카테고리에서 하나씩 선택하여 완벽한 디자인 페르소나를 만들어보세요</p>
+            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4">10단계로 완성하는 나만의 디자인 시스템</h2>
+            <p className="text-gray-600 dark:text-gray-300 text-lg">각 카테고리에서 하나씩 선택하여 완벽한 디자인 페르소나를 만들어보세요</p>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-4xl mx-auto">
@@ -157,7 +196,7 @@ export default function Home() {
                   `}>
                     {stepNumber}
                   </div>
-                  <p className="text-sm font-medium text-gray-700">{category.title.split(' ')[0]}</p>
+                  <p className="text-sm font-medium text-gray-700 dark:text-gray-200">{category.title.split(' ')[0]}</p>
                 </div>
               );
             })}
