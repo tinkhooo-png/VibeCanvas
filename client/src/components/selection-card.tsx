@@ -15,24 +15,44 @@ export function SelectionCard({ option, isSelected, onSelect }: SelectionCardPro
   };
 
   const renderMotionGraphic = () => {
-    // 극도로 단순하고 명확한 대비 - 100% 가시성 보장
+    // 극도로 강렬하고 명확한 색상 - 절대 놓칠 수 없는 가시성
+    const getRandomBrightColor = () => {
+      const colors = [
+        '#FF0000', // 빨강
+        '#00FF00', // 초록
+        '#0000FF', // 파랑
+        '#FF00FF', // 마젠타
+        '#FFFF00', // 노랑
+        '#00FFFF', // 시안
+        '#FF6600', // 주황
+        '#9900FF'  // 보라
+      ];
+      return colors[Math.floor(Math.random() * colors.length)];
+    };
+
+    const bgColor = getRandomBrightColor();
+    const textColor = '#FFFFFF';
+
     return (
       <div 
-        className="h-64 mb-6 flex items-center justify-center rounded-xl relative"
+        className="mb-6 flex items-center justify-center relative"
         style={{
-          backgroundColor: '#000000',
-          border: '8px solid #FFFFFF'
+          height: '300px',
+          backgroundColor: bgColor,
+          border: '10px solid #000000',
+          borderRadius: '16px'
         }}
       >
         <div 
-          className="font-black text-center leading-none"
+          className="font-black text-center leading-none select-none"
           style={{
-            fontSize: '4rem',
-            color: '#FFFFFF',
-            textShadow: '4px 4px 8px rgba(255, 255, 255, 0.3)'
+            fontSize: '5rem',
+            color: textColor,
+            textShadow: '8px 8px 16px rgba(0, 0, 0, 0.8)',
+            letterSpacing: '4px'
           }}
         >
-          {option.title.slice(0, 4).toUpperCase()}
+          {option.title.slice(0, 3).toUpperCase()}
         </div>
       </div>
     );
