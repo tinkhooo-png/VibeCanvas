@@ -58,21 +58,8 @@ export default function Home() {
             <h1 className="text-xl font-bold text-gray-900 dark:text-white">
               Vibe Canvas
             </h1>
-            <div className="flex items-center space-x-4">
-              <Link href="/admin/stats">
-                <motion.button
-                  className="flex items-center space-x-2 px-3 py-1.5 text-sm bg-sunset-100 dark:bg-sunset-900/30 text-sunset-700 dark:text-sunset-300 rounded-lg hover:bg-sunset-200 dark:hover:bg-sunset-800/50 transition-colors"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  data-testid="admin-stats-link"
-                >
-                  <BarChart3 className="w-4 h-4" />
-                  <span>관리자 통계</span>
-                </motion.button>
-              </Link>
-              <div className="text-sm text-gray-600 dark:text-white">
-                {getProgress()}/{totalCategories} 완료
-              </div>
+            <div className="text-sm text-gray-600 dark:text-white">
+              {getProgress()}/{totalCategories} 완료
             </div>
           </div>
         </div>
@@ -436,6 +423,11 @@ export default function Home() {
             </div>
             <div className="border-t border-gray-800 pt-8">
               <p className="text-gray-500 dark:text-orange-400">&copy; 2024 Vibe Canvas. All rights reserved.</p>
+              <Link href="/admin/stats">
+                <span className="text-gray-600 dark:text-gray-500 text-xs hover:text-gray-400 transition-colors cursor-pointer" data-testid="admin-stats-link">
+                  관리자
+                </span>
+              </Link>
             </div>
           </div>
         </footer>
