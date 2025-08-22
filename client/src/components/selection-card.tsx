@@ -24,7 +24,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
       // 1. 핵심 아이덴티티
       case "zen-circle":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-sunset-200 dark:border-sunset-600`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-sunset-200 dark:border-sunset-600`}>
             <motion.svg width="100" height="100" viewBox="0 0 100 100" className="absolute">
               <motion.circle
                 cx="50" cy="50" r="35" fill="none" stroke="#ea580c" strokeWidth="4"
@@ -50,7 +50,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "tech-grid":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-gradient-to-br from-gray-900 to-gray-700 rounded-xl relative overflow-hidden border-2 border-cyan-400">
+          <div className="h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center bg-gradient-to-br from-gray-900 to-gray-700 rounded-xl relative overflow-hidden border-2 border-cyan-400">
             <div className="grid grid-cols-6 gap-2">
               {Array.from({ length: 12 }).map((_, i) => (
                 <motion.div
@@ -73,7 +73,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "growing-plant":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-gradient-to-br from-green-100 to-emerald-200 dark:from-green-800 dark:to-emerald-700 rounded-xl relative overflow-hidden border-2 border-green-400">
+          <div className="h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center bg-gradient-to-br from-green-100 to-emerald-200 dark:from-green-800 dark:to-emerald-700 rounded-xl relative overflow-hidden border-2 border-green-400">
             <div className="relative">
               <motion.div
                 className="w-6 h-16 bg-gradient-to-t from-green-700 to-green-500 rounded-t-full transform origin-bottom shadow-lg"
@@ -105,7 +105,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "luxury-text":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-gradient-to-br from-gray-900 via-purple-900 to-black rounded-xl relative overflow-hidden border-2 border-gold-400">
+          <div className="h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center bg-gradient-to-br from-gray-900 via-purple-900 to-black rounded-xl relative overflow-hidden border-2 border-gold-400">
             <motion.div
               className="text-4xl font-bold text-transparent bg-gradient-to-br from-gold-300 to-gold-500 bg-clip-text relative"
               initial={{ opacity: 0, scale: 0.6, rotateY: -30 }}
@@ -131,7 +131,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "bouncing-shapes":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-gradient-to-br from-pink-200 via-yellow-200 to-blue-200 dark:from-pink-800 dark:via-yellow-800 dark:to-blue-800 rounded-xl relative overflow-hidden border-2 border-pink-400">
+          <div className="h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center bg-gradient-to-br from-pink-200 via-yellow-200 to-blue-200 dark:from-pink-800 dark:via-yellow-800 dark:to-blue-800 rounded-xl relative overflow-hidden border-2 border-pink-400">
             <div className="flex space-x-4">
               {[
                 { color: 'bg-red-500', shape: 'rounded-full', shadow: 'shadow-red-300' },
@@ -161,7 +161,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "building-blocks":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-blue-400`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-blue-400`}>
             <div className="grid grid-cols-3 gap-3">
               {Array.from({ length: 6 }).map((_, i) => (
                 <motion.div
@@ -185,7 +185,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
       // 2. 레이아웃 시스템
       case "dashboard-animation":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-sunset-400`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-sunset-400`}>
             <div className="flex w-24 h-20 border-3 border-sunset-500 rounded-lg overflow-hidden shadow-lg">
               <motion.div
                 className="w-8 bg-gradient-to-b from-sunset-500 to-sunset-600 flex flex-col justify-end p-1"
@@ -213,7 +213,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "magazine-grid":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-sunset-400`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-sunset-400`}>
             <div className="grid grid-cols-3 gap-2 w-24 h-20">
               {[
                 { cols: 2, rows: 1, color: 'from-sunset-500 to-sunset-600' }, 
@@ -241,7 +241,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "scrolling-text":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="flex flex-col space-y-2 items-center">
               {Array.from({ length: 4 }).map((_, i) => (
                 <motion.div
@@ -258,7 +258,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "grid-formation":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="grid grid-cols-4 gap-1">
               {Array.from({ length: 12 }).map((_, i) => (
                 <motion.div
@@ -275,7 +275,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "split-animation":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="flex w-20 h-16 border-2 border-gray-300 rounded-lg overflow-hidden">
               <motion.div
                 className="flex-1 bg-gradient-to-br from-sunset-400 to-sunset-500"
@@ -295,7 +295,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "hero-expand":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-12 bg-gradient-to-br from-sunset-500 to-purple-600 rounded-lg flex items-center justify-center"
               initial={{ scale: 0.6, borderRadius: "50%" }}
@@ -317,7 +317,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
       // 3. 내비게이션 스타일
       case "top-nav":
         return (
-          <div className={`h-32 mb-6 flex flex-col ${commonBg} rounded-xl relative overflow-hidden p-4`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex flex-col ${commonBg} rounded-xl relative overflow-hidden p-4`}>
             <motion.div
               className="w-full h-2 bg-gradient-to-r from-sunset-400 to-sunset-500 rounded-full mb-2"
               initial={{ width: 0 }}
@@ -340,7 +340,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "hamburger-slide":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="relative">
               <motion.div className="space-y-1">
                 {Array.from({ length: 3 }).map((_, i) => (
@@ -369,7 +369,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "mega-dropdown":
         return (
-          <div className={`h-32 mb-6 flex flex-col ${commonBg} rounded-xl relative overflow-hidden p-2`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex flex-col ${commonBg} rounded-xl relative overflow-hidden p-2`}>
             <div className="flex space-x-1 mb-1">
               {Array.from({ length: 3 }).map((_, i) => (
                 <motion.div
@@ -395,7 +395,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "sidebar-fixed":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="flex w-20 h-16 border-2 border-gray-300 rounded-lg overflow-hidden">
               <motion.div
                 className="w-6 bg-gradient-to-b from-sunset-400 to-sunset-500 flex flex-col space-y-1 p-1"
@@ -414,7 +414,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "bottom-tabs":
         return (
-          <div className={`h-32 mb-6 flex flex-col justify-end ${commonBg} rounded-xl relative overflow-hidden p-4`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex flex-col justify-end ${commonBg} rounded-xl relative overflow-hidden p-4`}>
             <motion.div
               className="w-full h-3 bg-gradient-to-r from-sunset-400 to-sunset-500 rounded-t-lg flex justify-around items-center"
               initial={{ y: 12 }}
@@ -436,7 +436,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "dot-scroll":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-end ${commonBg} rounded-xl relative overflow-hidden pr-4`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-end ${commonBg} rounded-xl relative overflow-hidden pr-4`}>
             <div className="flex flex-col space-y-2">
               {Array.from({ length: 5 }).map((_, i) => (
                 <motion.div
@@ -454,7 +454,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
       // 4. 컬러 시스템
       case "color-variations":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-gray-600`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-gray-600`}>
             <div className="flex space-x-3">
               {[
                 { color: 'bg-gray-900', shadow: 'shadow-gray-700' },
@@ -484,7 +484,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "color-wheel":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-rainbow-500`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-rainbow-500`}>
             <div className="relative w-20 h-20">
               <motion.div
                 className="absolute inset-0 w-20 h-20 border-4 border-gray-300 rounded-full"
@@ -528,7 +528,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "split-colors":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="w-20 h-16 rounded-lg overflow-hidden flex">
               <motion.div
                 className="flex-1 bg-gradient-to-br from-orange-400 to-red-500"
@@ -548,7 +548,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "soft-gradient":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-20 h-16 rounded-lg bg-gradient-to-br from-pink-200 via-purple-200 to-blue-200"
               initial={{ scale: 0.8, rotate: -5 }}
@@ -567,7 +567,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "earthy-texture":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="flex space-x-1">
               {['bg-amber-800', 'bg-yellow-700', 'bg-orange-600', 'bg-red-700'].map((color, i) => (
                 <motion.div
@@ -584,7 +584,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "contrast-text":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-black rounded-xl relative overflow-hidden">
+          <div className="h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center bg-black rounded-xl relative overflow-hidden">
             <motion.div
               className="text-white font-bold text-2xl"
               initial={{ opacity: 0, scale: 0.8 }}
@@ -605,7 +605,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
       // 5. 타이포그래피 시스템  
       case "typewriter":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="font-serif text-2xl text-sunset-600"
               initial={{ opacity: 0 }}
@@ -628,7 +628,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "clean-text":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="font-sans text-2xl font-medium text-sunset-600"
               initial={{ letterSpacing: '0.2em', opacity: 0.5 }}
@@ -642,7 +642,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "terminal-typing":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-gray-900 rounded-xl relative overflow-hidden">
+          <div className="h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center bg-gray-900 rounded-xl relative overflow-hidden">
             <div className="font-mono text-green-400 text-sm">
               {'<code>'.split('').map((char, i) => (
                 <motion.span
@@ -665,7 +665,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "bold-expand":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="font-black text-sunset-600"
               initial={{ fontSize: '16px', fontWeight: 400 }}
@@ -679,7 +679,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "geometric-formation":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="relative">
               <motion.div
                 className="w-8 h-8 border-2 border-sunset-500"
@@ -699,7 +699,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "handwritten":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.svg width="80" height="40" viewBox="0 0 80 40">
               <motion.path
                 d="M10,30 Q30,10 50,30 T70,20"
@@ -719,7 +719,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
       // 6. 공간 설계
       case "dense-grid":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="grid grid-cols-6 gap-0.5">
               {Array.from({ length: 24 }).map((_, i) => (
                 <motion.div
@@ -736,7 +736,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "spacious-layout":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="flex justify-between items-center w-20">
               {Array.from({ length: 3 }).map((_, i) => (
                 <motion.div
@@ -753,7 +753,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "minimal-focus":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-8 h-8 bg-gradient-to-br from-sunset-500 to-gold-500 rounded-lg"
               initial={{ scale: 0.5 }}
@@ -771,7 +771,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "layered-depth":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="relative">
               <motion.div
                 className="w-12 h-8 bg-sunset-200 rounded-lg"
@@ -794,7 +794,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "container-scroll":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="w-20 h-16 border-2 border-gray-300 rounded-lg overflow-hidden">
               <motion.div
                 className="w-full h-20 bg-gradient-to-b from-sunset-200 to-sunset-400 flex flex-col justify-center items-center space-y-1"
@@ -812,7 +812,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "edge-to-edge":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-gradient-to-r from-sunset-500 to-purple-600 rounded-xl relative overflow-hidden">
+          <div className="h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center bg-gradient-to-r from-sunset-500 to-purple-600 rounded-xl relative overflow-hidden">
             <motion.div
               className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
               initial={{ x: "-100%" }}
@@ -833,7 +833,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
       // 7. 컴포넌트 스타일
       case "flat-click":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-8 bg-sunset-500 rounded-lg flex items-center justify-center text-white text-sm font-medium"
               whileHover={{ backgroundColor: "#f97316" }}
@@ -847,7 +847,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "material-ripple":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white text-sm font-medium shadow-lg relative overflow-hidden"
               whileHover={{ boxShadow: "0 8px 25px -8px rgba(59, 130, 246, 0.5)" }}
@@ -866,7 +866,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "glass-blur":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-8 bg-white/20 backdrop-blur-md border border-white/30 rounded-lg flex items-center justify-center text-gray-700 text-sm font-medium"
               whileHover={{ 
@@ -882,7 +882,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "soft-press":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-gray-200 rounded-xl relative overflow-hidden">
+          <div className="h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center bg-gray-200 rounded-xl relative overflow-hidden">
             <motion.div
               className="w-16 h-8 bg-gray-200 rounded-lg flex items-center justify-center text-gray-600 text-sm font-medium"
               style={{
@@ -900,7 +900,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "clay-inflate":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-8 bg-gradient-to-br from-pink-400 to-purple-500 rounded-2xl flex items-center justify-center text-white text-sm font-bold shadow-lg"
               initial={{ borderRadius: "16px" }}
@@ -918,7 +918,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "rough-click":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-8 bg-red-600 flex items-center justify-center text-white text-sm font-black relative"
               style={{
@@ -936,7 +936,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
       // 8. 인터랙션 & 애니메이션
       case "subtle-hover":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-8 bg-white border border-gray-300 rounded-lg flex items-center justify-center text-gray-600 text-sm"
               whileHover={{ 
@@ -952,7 +952,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "scroll-reveal":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="flex flex-col space-y-2">
               {Array.from({ length: 3 }).map((_, i) => (
                 <motion.div
@@ -969,7 +969,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "elastic-bounce":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-12 h-12 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full"
               whileHover={{ 
@@ -987,7 +987,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "smooth-transition":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-8 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg"
               whileHover={{
@@ -1000,7 +1000,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "detailed-feedback":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="relative">
               <motion.div
                 className="w-12 h-12 bg-sunset-500 rounded-full flex items-center justify-center text-white"
@@ -1021,7 +1021,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "3d-exploration":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-16 bg-gradient-to-br from-purple-600 via-blue-500 to-cyan-400 rounded-lg"
               initial={{ rotateX: 0, rotateY: 0 }}
@@ -1039,7 +1039,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
       // 9. 성능 최적화
       case "lightning-fast":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="text-3xl"
               animate={{ 
@@ -1069,7 +1069,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "progressive-reveal":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="flex space-x-1">
               {Array.from({ length: 5 }).map((_, i) => (
                 <motion.div
@@ -1090,7 +1090,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "image-cascade":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="grid grid-cols-3 gap-1">
               {Array.from({ length: 6 }).map((_, i) => (
                 <motion.div
@@ -1110,7 +1110,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "mobile-optimize":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-8 h-16 bg-white border-2 border-gray-300 rounded-lg flex flex-col"
               whileHover={{ scale: 1.1 }}
@@ -1126,7 +1126,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "instant-load":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-2 bg-gray-300 rounded-full overflow-hidden"
               whileHover={{ height: "8px" }}
@@ -1143,7 +1143,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "balanced-flow":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="flex items-center space-x-2">
               <motion.div
                 className="w-4 h-4 bg-blue-500 rounded-full"
@@ -1167,7 +1167,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
       // 10. 반응형 전략
       case "scale-down":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="flex items-center space-x-2">
               <motion.div
                 className="w-12 h-8 bg-blue-500 rounded border-2 border-gray-300"
@@ -1186,7 +1186,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "scale-up":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="flex items-center space-x-2">
               <motion.div
                 className="w-6 h-4 bg-green-500 rounded border border-gray-300"
@@ -1205,7 +1205,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "device-morph":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="bg-purple-500 border-2 border-gray-300 flex items-center justify-center text-white text-xs font-bold"
               initial={{ width: "48px", height: "32px", borderRadius: "8px" }}
@@ -1219,7 +1219,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "fluid-stretch":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="h-8 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg"
               initial={{ width: "32px" }}
@@ -1234,7 +1234,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "touch-friendly":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-12 h-12 bg-gradient-to-br from-orange-400 to-red-500 rounded-xl flex items-center justify-center text-white text-lg"
               whileHover={{ scale: 1.2 }}
@@ -1248,7 +1248,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "unified-experience":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <div className="flex items-center space-x-1">
               {[
                 { width: "w-8", height: "h-12", icon: "💻" },
@@ -1270,7 +1270,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       default:
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-24 md:h-32 mb-4 md:mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-16 bg-gradient-to-br from-sunset-500 to-gold-500 rounded-full flex items-center justify-center text-white font-bold"
               whileHover={{ scale: 1.1, rotate: 5 }}
@@ -1294,7 +1294,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
     >
       <div
         className={`
-          bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl hover:shadow-2xl 
+          bg-white dark:bg-gray-800 rounded-2xl p-4 md:p-8 shadow-xl hover:shadow-2xl 
           transition-all duration-300 border-4
           ${isSelected 
             ? 'border-sunset-500 bg-sunset-50 dark:bg-sunset-900/30 transform -translate-y-2 scale-105' 
@@ -1304,8 +1304,8 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
       >
         {renderMotionGraphic()}
         
-        <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-3">{option.title}</h3>
-        <p className="text-gray-600 dark:text-white mb-4">{option.description}</p>
+        <h3 className="text-lg md:text-xl font-bold text-gray-800 dark:text-white mb-2 md:mb-3">{option.title}</h3>
+        <p className="text-sm md:text-base text-gray-600 dark:text-white mb-3 md:mb-4">{option.description}</p>
         
         <div className="text-sm text-sunset-600 dark:text-orange-400 bg-sunset-50 dark:bg-sunset-900/20 rounded-lg p-2">
           <div className="flex items-start space-x-2">
