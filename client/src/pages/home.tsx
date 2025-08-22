@@ -57,7 +57,7 @@ export default function Home() {
             <h1 className="text-xl font-bold text-gray-900 dark:text-white">
               Vibe Canvas
             </h1>
-            <div className="text-sm text-gray-600 dark:text-gray-300">
+            <div className="text-sm text-gray-600 dark:text-white">
               {getProgress()}/{totalCategories} 완료
             </div>
           </div>
@@ -284,10 +284,10 @@ export default function Home() {
             <h1 className="text-4xl sm:text-6xl md:text-8xl font-poppins font-bold bg-gradient-to-r from-sunset-500 via-sunset-600 to-gold-500 bg-clip-text text-transparent mb-6">
               Vibe Canvas
             </h1>
-            <p className="text-xl sm:text-2xl md:text-3xl text-gray-700 dark:text-gray-200 mb-4 font-medium">
+            <p className="text-xl sm:text-2xl md:text-3xl text-gray-700 dark:text-white mb-4 font-medium">
               AI를 위한 당신의 디자인 페르소나
             </p>
-            <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-white mb-12 max-w-2xl mx-auto">
               클릭으로 완성하세요 • Your Design Persona for AI, Crafted in Clicks
             </p>
 
@@ -309,8 +309,8 @@ export default function Home() {
       <section className="py-16 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm">
         <div className="container mx-auto px-6">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4">10단계로 완성하는 나만의 디자인 시스템</h2>
-            <p className="text-gray-600 dark:text-gray-300 text-lg">각 카테고리에서 하나씩 선택하여 완벽한 디자인 페르소나를 만들어보세요</p>
+            <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-4">10단계로 완성하는 나만의 디자인 시스템</h2>
+            <p className="text-gray-600 dark:text-white text-lg">각 카테고리에서 하나씩 선택하여 완벽한 디자인 페르소나를 만들어보세요</p>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-4xl mx-auto">
@@ -336,7 +336,7 @@ export default function Home() {
                   `}>
                     {stepNumber}
                   </div>
-                  <p className="text-sm font-medium text-gray-700 dark:text-gray-200">{category.title.split(' ')[0]}</p>
+                  <p className="text-sm font-medium text-gray-700 dark:text-orange-400">{category.title.split(' ')[0]}</p>
                 </div>
               );
             })}
@@ -357,10 +357,10 @@ export default function Home() {
         >
           <div className="container mx-auto px-6">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-gray-800 mb-4">
+              <h2 className="text-4xl font-bold text-gray-800 dark:text-white mb-4">
                 {category.id}. {category.title}
               </h2>
-              <p className="text-gray-600 text-lg">{category.description}</p>
+              <p className="text-gray-600 dark:text-white text-lg">{category.description}</p>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -383,7 +383,7 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold mb-4">선택된 디자인 시스템 미리보기</h2>
-            <p className="text-gray-300 text-lg">현재까지 선택한 요소들로 구성된 디자인 시스템을 확인하세요</p>
+            <p className="text-gray-300 dark:text-orange-400 text-lg font-bold">현재까지 선택한 요소들로 구성된 디자인 시스템을 확인하세요</p>
           </div>
           
           <div className="max-w-4xl mx-auto">
@@ -397,12 +397,12 @@ export default function Home() {
                     >
                       <h4 className="font-semibold text-sunset-200 mb-2">카테고리 {category}</h4>
                       <h5 className="font-bold text-white mb-1">{selection.title}</h5>
-                      <p className="text-sm text-gray-300">{selection.description}</p>
+                      <p className="text-sm text-gray-300 dark:text-white font-bold">{selection.description}</p>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-center text-gray-300">
+                <div className="text-center text-gray-300 dark:text-white">
                   <Brush className="text-6xl mb-4 opacity-50 mx-auto" />
                   <p className="text-xl">선택을 완료하면 여기서 미리보기를 확인할 수 있습니다</p>
                   <p className="text-sm mt-2 opacity-75">선택 진행률: {getProgress()}/{totalCategories}</p>
@@ -418,10 +418,10 @@ export default function Home() {
           <div className="container mx-auto px-6 text-center">
             <div className="mb-8">
               <h3 className="text-2xl font-bold mb-4">Vibe Canvas</h3>
-              <p className="text-gray-400">AI를 위한 당신의 디자인 페르소나, 클릭으로 완성하세요</p>
+              <p className="text-gray-400 dark:text-white">AI를 위한 당신의 디자인 페르소나, 클릭으로 완성하세요</p>
             </div>
             <div className="border-t border-gray-800 pt-8">
-              <p className="text-gray-500">&copy; 2024 Vibe Canvas. All rights reserved.</p>
+              <p className="text-gray-500 dark:text-orange-400">&copy; 2024 Vibe Canvas. All rights reserved.</p>
             </div>
           </div>
         </footer>

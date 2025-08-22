@@ -27,7 +27,7 @@ export function SelectionSidebar({ selections, totalCategories, onCategoryClick,
           whileTap={{ scale: 0.95 }}
           data-testid="mobile-sidebar-toggle"
         >
-          <ChevronUp className={`w-6 h-6 text-gray-600 dark:text-gray-400 transition-transform ${isMobileExpanded ? 'rotate-180' : ''}`} />
+          <ChevronUp className={`w-6 h-6 text-gray-600 dark:text-white transition-transform ${isMobileExpanded ? 'rotate-180' : ''}`} />
         </motion.button>
 
         {/* Mobile Bottom Sheet */}
@@ -42,10 +42,10 @@ export function SelectionSidebar({ selections, totalCategories, onCategoryClick,
             <div className="p-4 overflow-y-auto max-h-80">
               {/* Mobile Header */}
               <div className="mb-4">
-                <h3 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-2">
+                <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-2">
                   선택된 디자인 시스템
                 </h3>
-                <div className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                <div className="text-sm text-gray-600 dark:text-orange-400 mb-3">
                   {selectedCount}/{totalCategories} 카테고리 선택 완료
                 </div>
                 <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mb-4">
@@ -85,7 +85,7 @@ export function SelectionSidebar({ selections, totalCategories, onCategoryClick,
                       <div className="flex items-center space-x-2 mb-1">
                         <div className={`
                           w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold
-                          ${isSelected ? 'bg-sunset-500 text-white' : 'bg-gray-300 dark:bg-gray-600 text-gray-600 dark:text-gray-400'}
+                          ${isSelected ? 'bg-sunset-500 text-white' : 'bg-gray-300 dark:bg-gray-600 text-gray-600 dark:text-white'}
                         `}>
                           {isSelected ? (
                             <Check className="w-3 h-3" />
@@ -93,12 +93,12 @@ export function SelectionSidebar({ selections, totalCategories, onCategoryClick,
                             category.id
                           )}
                         </div>
-                        <span className="text-xs font-medium text-gray-700 dark:text-gray-300 truncate">
+                        <span className="text-xs font-medium text-gray-700 dark:text-white truncate">
                           {category.title.split(' ')[0]}
                         </span>
                       </div>
                       {isSelected && (
-                        <p className="text-xs text-sunset-600 dark:text-sunset-400 truncate">
+                        <p className="text-xs font-bold text-sunset-600 dark:text-orange-400 truncate">
                           {selection.title}
                         </p>
                       )}
@@ -118,10 +118,10 @@ export function SelectionSidebar({ selections, totalCategories, onCategoryClick,
       <div className="p-6 h-full overflow-y-auto">
         {/* Header */}
         <div className="mb-6">
-          <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-2">
+          <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
             선택된 디자인 시스템
           </h3>
-          <div className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+          <div className="text-sm text-gray-600 dark:text-orange-400 mb-4">
             {selectedCount}/{totalCategories} 카테고리 선택 완료
           </div>
           
@@ -163,7 +163,7 @@ export function SelectionSidebar({ selections, totalCategories, onCategoryClick,
                   <div className="flex items-center space-x-2">
                     <div className={`
                       w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold
-                      ${isSelected ? 'bg-sunset-500 text-white' : 'bg-gray-300 dark:bg-gray-600 text-gray-600 dark:text-gray-400'}
+                      ${isSelected ? 'bg-sunset-500 text-white' : 'bg-gray-300 dark:bg-gray-600 text-gray-600 dark:text-white'}
                     `}>
                       {isSelected ? (
                         <Check className="w-3 h-3" />
@@ -171,7 +171,7 @@ export function SelectionSidebar({ selections, totalCategories, onCategoryClick,
                         category.id
                       )}
                     </div>
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <span className="text-sm font-medium text-gray-700 dark:text-white">
                       {category.title.split(' ')[0]}
                     </span>
                   </div>
@@ -183,15 +183,15 @@ export function SelectionSidebar({ selections, totalCategories, onCategoryClick,
                     animate={{ opacity: 1, height: "auto" }}
                     transition={{ duration: 0.3 }}
                   >
-                    <h4 className="font-semibold text-sunset-700 dark:text-sunset-400 text-sm mb-1">
+                    <h4 className="font-bold text-sunset-700 dark:text-orange-400 text-sm mb-1">
                       {selection.title}
                     </h4>
-                    <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p className="text-xs text-gray-600 dark:text-white leading-relaxed">
                       {selection.description}
                     </p>
                   </motion.div>
                 ) : (
-                  <p className="text-xs text-gray-500 dark:text-gray-400 italic">
+                  <p className="text-xs text-gray-500 dark:text-orange-400 italic">
                     선택 대기 중...
                   </p>
                 )}
@@ -208,10 +208,10 @@ export function SelectionSidebar({ selections, totalCategories, onCategoryClick,
             className="mt-6 p-4 bg-gradient-to-r from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 border-2 border-green-300 dark:border-green-600 rounded-xl"
           >
             <div className="flex items-center space-x-2 mb-2">
-              <Check className="w-5 h-5 text-green-600 dark:text-green-400" />
-              <span className="font-bold text-green-800 dark:text-green-300">모든 선택 완료!</span>
+              <Check className="w-5 h-5 text-green-600 dark:text-orange-400" />
+              <span className="font-bold text-green-800 dark:text-white">모든 선택 완료!</span>
             </div>
-            <p className="text-sm text-green-700 dark:text-green-400">
+            <p className="text-sm text-green-700 dark:text-orange-400 font-bold">
               이제 마크다운 생성 버튼을 클릭하여 완성된 디자인 시스템을 확인하세요.
             </p>
           </motion.div>
