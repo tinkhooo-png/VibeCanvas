@@ -186,7 +186,7 @@ export function SelectionSidebar({ selections, totalCategories, onCategoryClick,
                     <h4 className="font-bold text-sunset-700 dark:text-orange-400 text-sm mb-1">
                       {selection.title}
                     </h4>
-                    <p className="text-xs text-gray-600 dark:text-white leading-relaxed">
+                    <p className="text-xs text-gray-600 dark:text-gray-800 leading-relaxed">
                       {selection.description}
                     </p>
                   </motion.div>
