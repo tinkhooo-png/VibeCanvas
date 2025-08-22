@@ -6,6 +6,7 @@ import { SelectionCard } from "@/components/selection-card";
 import { ProgressBar } from "@/components/progress-bar";
 import { GenerateButton } from "@/components/generate-button";
 import { MarkdownModal } from "@/components/markdown-modal";
+import { SelectionSidebar } from "@/components/selection-sidebar";
 import { useSelection } from "@/hooks/use-selection";
 
 export default function Home() {
@@ -21,12 +22,21 @@ export default function Home() {
 
   const [showModal, setShowModal] = useState(false);
   const [generatedMarkdown, setGeneratedMarkdown] = useState("");
+  const [sidebarVisible, setSidebarVisible] = useState(false);
 
   const handleGenerate = () => {
     if (isComplete()) {
       const markdown = generateMarkdown();
       setGeneratedMarkdown(markdown);
       setShowModal(true);
+    }
+  };
+
+  const handleSelection = (category: string, value: string, title: string, description: string) => {
+    updateSelection(category, value, title, description);
+    // 첫 번째 선택 시 사이드바 자동으로 열기
+    if (getProgress() === 0) {
+      setSidebarVisible(true);
     }
   };
 
@@ -179,7 +189,7 @@ export default function Home() {
                   option={option}
                   category={category.id}
                   isSelected={selections[category.id]?.value === option.id}
-                  onSelect={updateSelection}
+                  onSelect={handleSelection}
                 />
               ))}
             </div>
@@ -239,6 +249,13 @@ export default function Home() {
         markdown={generatedMarkdown}
         isOpen={showModal}
         onClose={() => setShowModal(false)}
+      />
+      
+      <SelectionSidebar
+        selections={selections}
+        totalCategories={totalCategories}
+        isVisible={sidebarVisible}
+        onToggle={() => setSidebarVisible(!sidebarVisible)}
       />
     </div>
   );
