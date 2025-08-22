@@ -171,7 +171,11 @@ export function SelectionSidebar({ selections, totalCategories, onCategoryClick,
                         category.id
                       )}
                     </div>
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-800">
+                    <span className={`text-sm font-medium ${
+                      isSelected 
+                        ? 'text-gray-700 dark:text-gray-800' 
+                        : 'text-gray-700 dark:text-white'
+                    }`}>
                       {category.title.split(' ')[0]}
                     </span>
                   </div>
