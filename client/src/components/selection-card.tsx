@@ -15,684 +15,281 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
   };
 
   const renderMotionGraphic = () => {
-    // 초간단하고 극도로 선명한 인포그래픽 - 큰 아이콘 중심
-    const iconBg = "bg-gradient-to-br from-white to-gray-100 dark:from-gray-800 dark:to-gray-700";
-    const iconBorder = "border-4 border-sunset-600 dark:border-sunset-400";
-    const iconShadow = "shadow-2xl";
+    // 극도로 단순한 텍스트 기반 인포그래픽 - 최대 가시성
+    const textBg = "bg-gray-900 dark:bg-white";
+    const textColor = "text-white dark:text-gray-900";
+    const accentBg = "bg-sunset-500";
     
     switch (option.motionType) {
       // 1. 핵심 아이덴티티
       case "zen-circle":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-2xl ${iconBorder} ${iconShadow} relative`}>
-            <div className="w-24 h-24 bg-sunset-500 rounded-full flex items-center justify-center relative">
-              <div className="text-4xl font-black text-white">○</div>
-              <div className="absolute -top-2 -right-2 w-6 h-6 bg-white rounded-full flex items-center justify-center">
-                <div className="w-2 h-2 bg-sunset-500 rounded-full"></div>
-              </div>
-            </div>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative`}>
+            <div className={`text-6xl font-black ${textColor}`}>ZEN</div>
           </div>
         );
 
       case "tech-grid":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-gray-900 rounded-2xl border-4 border-cyan-400 shadow-2xl relative">
-            <div className="w-24 h-24 bg-cyan-400 rounded-lg flex items-center justify-center relative">
-              <div className="text-4xl font-black text-gray-900">#</div>
-              <div className="absolute top-1 right-1 w-3 h-3 bg-white rounded-sm"></div>
-              <div className="absolute bottom-1 left-1 w-3 h-3 bg-white rounded-sm"></div>
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-blue-600 rounded-xl relative">
+            <div className="text-6xl font-black text-white">TECH</div>
           </div>
         );
 
       case "growing-plant":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-2xl ${iconBorder} ${iconShadow} relative`}>
-            <div className="w-24 h-24 bg-green-500 rounded-lg flex items-center justify-center relative">
-              <div className="text-4xl font-black text-white">🌱</div>
-              <div className="absolute -top-2 -right-2 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center">
-                <div className="w-2 h-2 bg-green-600 rounded-full"></div>
-              </div>
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-green-600 rounded-xl relative">
+            <div className="text-5xl font-black text-white">GROW</div>
           </div>
         );
 
       case "luxury-text":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-black rounded-2xl border-4 border-yellow-400 shadow-2xl relative">
-            <div className="w-24 h-24 bg-yellow-400 rounded-lg flex items-center justify-center relative">
-              <div className="text-3xl font-black text-black">💎</div>
-              <div className="absolute -top-2 -right-2 w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center">
-                <div className="w-2 h-2 bg-yellow-400 rounded-full"></div>
-              </div>
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-yellow-600 rounded-xl relative">
+            <div className="text-5xl font-black text-black">LUXE</div>
           </div>
         );
 
       case "bouncing-shapes":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-2xl ${iconBorder} ${iconShadow} relative`}>
-            <div className="w-24 h-24 bg-pink-500 rounded-lg flex items-center justify-center relative">
-              <div className="text-4xl font-black text-white">🎨</div>
-              <div className="absolute -top-2 -right-2 w-6 h-6 bg-yellow-400 rounded-full"></div>
-              <div className="absolute -bottom-2 -left-2 w-6 h-6 bg-blue-400 rounded-full"></div>
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-pink-600 rounded-xl relative">
+            <div className="text-6xl font-black text-white">PLAY</div>
           </div>
         );
 
       case "building-blocks":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-2xl ${iconBorder} ${iconShadow} relative`}>
-            <div className="w-24 h-24 bg-blue-500 rounded-lg flex items-center justify-center relative">
-              <div className="text-4xl font-black text-white">🧱</div>
-              <div className="absolute -top-2 -right-2 w-6 h-6 bg-white rounded-sm border-2 border-blue-300"></div>
-              <div className="absolute -bottom-2 -left-2 w-6 h-6 bg-white rounded-sm border-2 border-blue-300"></div>
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-blue-700 rounded-xl relative">
+            <div className="text-4xl font-black text-white">BLOCKS</div>
           </div>
         );
 
       // 2. 레이아웃 시스템
       case "dashboard-animation":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-2xl ${iconBorder} ${iconShadow} relative`}>
-            <div className="w-24 h-24 bg-sunset-500 rounded-lg flex items-center justify-center relative">
-              <div className="text-4xl font-black text-white">📊</div>
-              <div className="absolute -top-2 -right-2 w-6 h-6 bg-white rounded-full flex items-center justify-center">
-                <div className="w-2 h-2 bg-sunset-500 rounded-full"></div>
-              </div>
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-orange-600 rounded-xl relative">
+            <div className="text-4xl font-black text-white">DASH</div>
           </div>
         );
 
       case "magazine-grid":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-2xl ${iconBorder} ${iconShadow} relative`}>
-            <div className="w-24 h-24 bg-red-500 rounded-lg flex items-center justify-center relative">
-              <div className="text-4xl font-black text-white">📰</div>
-              <div className="absolute -top-2 -right-2 w-6 h-6 bg-yellow-400 rounded-sm"></div>
-              <div className="absolute -bottom-2 -left-2 w-6 h-6 bg-blue-400 rounded-sm"></div>
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-red-600 rounded-xl relative">
+            <div className="text-5xl font-black text-white">GRID</div>
           </div>
         );
 
       case "scrolling-text":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-2xl ${iconBorder} ${iconShadow} relative`}>
-            <div className="w-24 h-24 bg-purple-500 rounded-lg flex items-center justify-center relative">
-              <div className="text-4xl font-black text-white">📜</div>
-              <div className="absolute -top-2 -right-2 w-6 h-6 bg-white rounded-full flex items-center justify-center">
-                <div className="text-xs font-black text-purple-500">↓</div>
-              </div>
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-purple-600 rounded-xl relative">
+            <div className="text-4xl font-black text-white">SCROLL</div>
           </div>
         );
 
       case "grid-formation":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-2xl ${iconBorder} ${iconShadow} relative`}>
-            <div className="w-24 h-24 bg-green-500 rounded-lg flex items-center justify-center relative">
-              <div className="text-4xl font-black text-white">⬜</div>
-              <div className="absolute -top-2 -right-2 w-6 h-6 bg-white rounded-sm border-2 border-green-300"></div>
-              <div className="absolute -bottom-2 -left-2 w-6 h-6 bg-white rounded-sm border-2 border-green-300"></div>
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-green-700 rounded-xl relative">
+            <div className="text-5xl font-black text-white">GRID</div>
           </div>
         );
 
       case "split-animation":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-2xl ${iconBorder} ${iconShadow} relative`}>
-            <div className="w-24 h-24 bg-orange-500 rounded-lg flex items-center justify-center relative">
-              <div className="text-4xl font-black text-white">↗️</div>
-              <div className="absolute top-0 right-0 w-12 h-12 bg-blue-500 rounded-tr-lg"></div>
-              <div className="absolute bottom-0 left-0 w-12 h-12 bg-red-500 rounded-bl-lg"></div>
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-orange-700 rounded-xl relative">
+            <div className="text-5xl font-black text-white">SPLIT</div>
           </div>
         );
 
       case "hero-expand":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-2xl ${iconBorder} ${iconShadow} relative`}>
-            <div className="w-24 h-24 bg-purple-600 rounded-lg flex items-center justify-center relative">
-              <div className="text-4xl font-black text-white">⭐</div>
-              <div className="absolute -top-2 -right-2 w-6 h-6 bg-yellow-400 rounded-full"></div>
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-purple-700 rounded-xl relative">
+            <div className="text-5xl font-black text-white">HERO</div>
           </div>
         );
 
       // 3. 내비게이션 스타일
       case "top-nav":
         return (
-          <div className={`h-32 mb-6 flex flex-col ${iconBg} rounded-xl relative overflow-hidden p-4`}>
-            <motion.div
-              className="w-full h-2 bg-gradient-to-r from-sunset-400 to-sunset-500 rounded-full mb-2"
-              initial={{ width: 0 }}
-              whileHover={{ width: "100%" }}
-              transition={{ duration: 0.5 }}
-            />
-            <div className="flex space-x-1">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="w-8 h-1 bg-gray-300 rounded"
-                  initial={{ opacity: 0.3 }}
-                  whileHover={{ opacity: 1 }}
-                  transition={{ delay: i * 0.1, duration: 0.3 }}
-                />
-              ))}
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-indigo-600 rounded-xl relative">
+            <div className="text-6xl font-black text-white">NAV</div>
           </div>
         );
 
       case "hamburger-slide":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
-            <div className="relative">
-              <motion.div className="space-y-1">
-                {Array.from({ length: 3 }).map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="w-6 h-0.5 bg-sunset-500 rounded"
-                    initial={{ rotate: 0, y: 0 }}
-                    whileHover={{ 
-                      rotate: i === 0 ? 45 : i === 2 ? -45 : 0,
-                      y: i === 0 ? 6 : i === 2 ? -6 : 0,
-                      opacity: i === 1 ? 0 : 1
-                    }}
-                    transition={{ duration: 0.3 }}
-                  />
-                ))}
-              </motion.div>
-              <motion.div
-                className="absolute -right-8 top-0 w-16 h-16 bg-white border-2 border-gray-200 rounded-lg shadow-lg"
-                initial={{ x: 20, opacity: 0 }}
-                whileHover={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.3 }}
-              />
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-teal-600 rounded-xl relative">
+            <div className="text-5xl font-black text-white">MENU</div>
           </div>
         );
 
       case "mega-dropdown":
         return (
-          <div className={`h-32 mb-6 flex flex-col ${iconBg} rounded-xl relative overflow-hidden p-2`}>
-            <div className="flex space-x-1 mb-1">
-              {Array.from({ length: 3 }).map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="w-8 h-1 bg-sunset-400 rounded"
-                  whileHover={{ height: "4px" }}
-                  transition={{ duration: 0.2 }}
-                />
-              ))}
-            </div>
-            <motion.div
-              className="w-full h-16 bg-white border border-gray-200 rounded-md shadow-sm grid grid-cols-3 gap-1 p-1"
-              initial={{ height: 0, opacity: 0 }}
-              whileHover={{ height: "64px", opacity: 1 }}
-              transition={{ duration: 0.4 }}
-            >
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="bg-gray-100 rounded-sm" />
-              ))}
-            </motion.div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-cyan-600 rounded-xl relative">
+            <div className="text-4xl font-black text-white">MEGA</div>
           </div>
         );
 
       case "sidebar-fixed":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
-            <div className="flex w-20 h-16 border-2 border-gray-300 rounded-lg overflow-hidden">
-              <motion.div
-                className="w-6 bg-gradient-to-b from-sunset-400 to-sunset-500 flex flex-col space-y-1 p-1"
-                initial={{ x: -24 }}
-                whileHover={{ x: 0 }}
-                transition={{ duration: 0.4 }}
-              >
-                {Array.from({ length: 3 }).map((_, i) => (
-                  <div key={i} className="w-full h-1 bg-white/50 rounded" />
-                ))}
-              </motion.div>
-              <div className="flex-1 bg-gray-50" />
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-slate-600 rounded-xl relative">
+            <div className="text-4xl font-black text-white">SIDE</div>
           </div>
         );
 
       case "bottom-tabs":
         return (
-          <div className={`h-32 mb-6 flex flex-col justify-end ${iconBg} rounded-xl relative overflow-hidden p-4`}>
-            <motion.div
-              className="w-full h-3 bg-gradient-to-r from-sunset-400 to-sunset-500 rounded-t-lg flex justify-around items-center"
-              initial={{ y: 12 }}
-              whileHover={{ y: 0 }}
-              transition={{ duration: 0.4 }}
-            >
-              {Array.from({ length: 4 }).map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="w-1 h-1 bg-white rounded-full"
-                  initial={{ scale: 0 }}
-                  whileHover={{ scale: 1 }}
-                  transition={{ delay: i * 0.1, duration: 0.2 }}
-                />
-              ))}
-            </motion.div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-emerald-600 rounded-xl relative">
+            <div className="text-5xl font-black text-white">TABS</div>
           </div>
         );
 
       case "dot-scroll":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-end ${iconBg} rounded-xl relative overflow-hidden pr-4`}>
-            <div className="flex flex-col space-y-2">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <motion.div
-                  key={i}
-                  className={`w-2 h-2 rounded-full ${i === 2 ? 'bg-sunset-500' : 'bg-gray-300'}`}
-                  initial={{ scale: i === 2 ? 1 : 0.5 }}
-                  whileHover={{ scale: 1.2 }}
-                  transition={{ duration: 0.2 }}
-                />
-              ))}
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-amber-600 rounded-xl relative">
+            <div className="text-5xl font-black text-white">DOT</div>
           </div>
         );
 
       // 4. 컬러 시스템
       case "color-variations":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden border-2 border-gray-600`}>
-            <div className="flex space-x-3">
-              {[
-                { color: 'bg-gray-900', shadow: 'shadow-gray-700' },
-                { color: 'bg-gray-700', shadow: 'shadow-gray-500' },
-                { color: 'bg-gray-500', shadow: 'shadow-gray-300' },
-                { color: 'bg-gray-300', shadow: 'shadow-gray-100' }
-              ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  className={`w-6 h-20 ${item.color} ${item.shadow} rounded-full border-2 border-white`}
-                  initial={{ height: "20px", y: 20 }}
-                  whileHover={{ height: "80px", y: 0 }}
-                  transition={{ delay: i * 0.1, duration: 0.4, type: "spring" }}
-                />
-              ))}
-            </div>
-            <motion.div
-              className="absolute top-2 left-2 text-xs font-bold text-gray-600 dark:text-gray-300"
-              initial={{ opacity: 0 }}
-              whileHover={{ opacity: 1 }}
-              transition={{ duration: 0.3 }}
-            >
-              COLOR
-            </motion.div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-gray-700 rounded-xl relative">
+            <div className="text-4xl font-black text-white">COLOR</div>
           </div>
         );
 
       case "color-wheel":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden border-2 border-rainbow-500`}>
-            <div className="relative w-20 h-20">
-              <motion.div
-                className="absolute inset-0 w-20 h-20 border-4 border-gray-300 rounded-full"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-              />
-              {[
-                { color: 'bg-red-500', rotation: 0, shadow: 'shadow-red-300' },
-                { color: 'bg-blue-500', rotation: 72, shadow: 'shadow-blue-300' },
-                { color: 'bg-green-500', rotation: 144, shadow: 'shadow-green-300' },
-                { color: 'bg-yellow-500', rotation: 216, shadow: 'shadow-yellow-300' },
-                { color: 'bg-purple-500', rotation: 288, shadow: 'shadow-purple-300' }
-              ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  className={`absolute w-8 h-8 ${item.color} ${item.shadow} rounded-full border-2 border-white`}
-                  style={{
-                    top: '50%',
-                    left: '50%',
-                    transformOrigin: '16px 16px',
-                  }}
-                  initial={{ rotate: item.rotation, x: -16, y: -16, scale: 0.8 }}
-                  whileHover={{ rotate: item.rotation + 720, scale: 1.3 }}
-                  animate={{ rotate: item.rotation + 360 }}
-                  transition={{ 
-                    rotate: { duration: 10, repeat: Infinity, ease: "linear" },
-                    scale: { duration: 0.3 }
-                  }}
-                />
-              ))}
-              <motion.div
-                className="absolute inset-0 flex items-center justify-center"
-                animate={{ scale: [1, 1.1, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              >
-                <div className="w-4 h-4 bg-white rounded-full border-2 border-gray-400 shadow-lg" />
-              </motion.div>
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-rose-600 rounded-xl relative">
+            <div className="text-5xl font-black text-white">WHEEL</div>
           </div>
         );
 
       case "split-colors":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
-            <div className="w-20 h-16 rounded-lg overflow-hidden flex">
-              <motion.div
-                className="flex-1 bg-gradient-to-br from-orange-400 to-red-500"
-                initial={{ x: "50%" }}
-                whileHover={{ x: 0 }}
-                transition={{ duration: 0.5 }}
-              />
-              <motion.div
-                className="flex-1 bg-gradient-to-br from-blue-400 to-cyan-500"
-                initial={{ x: "-50%" }}
-                whileHover={{ x: 0 }}
-                transition={{ duration: 0.5 }}
-              />
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-violet-600 rounded-xl relative">
+            <div className="text-5xl font-black text-white">SPLIT</div>
           </div>
         );
 
       case "soft-gradient":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
-            <motion.div
-              className="w-20 h-16 rounded-lg bg-gradient-to-br from-pink-200 via-purple-200 to-blue-200"
-              initial={{ scale: 0.8, rotate: -5 }}
-              whileHover={{ scale: 1, rotate: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <motion.div
-                className="w-full h-full rounded-lg bg-gradient-to-tr from-transparent via-white/30 to-transparent"
-                initial={{ opacity: 0 }}
-                whileHover={{ opacity: 1 }}
-                transition={{ duration: 0.5 }}
-              />
-            </motion.div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-pink-600 rounded-xl relative">
+            <div className="text-5xl font-black text-white">SOFT</div>
           </div>
         );
 
       case "earthy-texture":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
-            <div className="flex space-x-1">
-              {['bg-amber-800', 'bg-yellow-700', 'bg-orange-600', 'bg-red-700'].map((color, i) => (
-                <motion.div
-                  key={i}
-                  className={`w-3 h-12 ${color} rounded-t-full`}
-                  initial={{ height: "24px", opacity: 0.6 }}
-                  whileHover={{ height: "48px", opacity: 1 }}
-                  transition={{ delay: i * 0.1, duration: 0.4 }}
-                />
-              ))}
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-amber-700 rounded-xl relative">
+            <div className="text-5xl font-black text-white">EARTH</div>
           </div>
         );
 
       case "contrast-text":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-black rounded-xl relative overflow-hidden">
-            <motion.div
-              className="text-white font-bold text-2xl"
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileHover={{ opacity: 1, scale: 1.2 }}
-              transition={{ duration: 0.4 }}
-            >
-              ABC
-            </motion.div>
-            <motion.div
-              className="absolute inset-0 border-4 border-white"
-              initial={{ opacity: 0 }}
-              whileHover={{ opacity: 1 }}
-              transition={{ duration: 0.4 }}
-            />
+          <div className="h-32 mb-6 flex items-center justify-center bg-black rounded-xl relative">
+            <div className="text-4xl font-black text-white">HIGH</div>
           </div>
         );
 
       // 5. 타이포그래피 시스템  
       case "typewriter":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
-            <motion.div
-              className="font-serif text-2xl text-sunset-600"
-              initial={{ opacity: 0 }}
-              whileHover={{ opacity: 1 }}
-              transition={{ duration: 0.1 }}
-            >
-              {'Serif'.split('').map((char, i) => (
-                <motion.span
-                  key={i}
-                  initial={{ opacity: 0 }}
-                  whileHover={{ opacity: 1 }}
-                  transition={{ delay: i * 0.1, duration: 0.1 }}
-                >
-                  {char}
-                </motion.span>
-              ))}
-            </motion.div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-emerald-700 rounded-xl relative">
+            <div className="text-4xl font-black text-white">TYPE</div>
           </div>
         );
 
       case "clean-text":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
-            <motion.div
-              className="font-sans text-2xl font-medium text-sunset-600"
-              initial={{ letterSpacing: '0.2em', opacity: 0.5 }}
-              whileHover={{ letterSpacing: '0em', opacity: 1 }}
-              transition={{ duration: 0.4 }}
-            >
-              Sans
-            </motion.div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-blue-800 rounded-xl relative">
+            <div className="text-5xl font-black text-white">CLEAN</div>
           </div>
         );
 
       case "terminal-typing":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-gray-900 rounded-xl relative overflow-hidden">
-            <div className="font-mono text-green-400 text-sm">
-              {'<code>'.split('').map((char, i) => (
-                <motion.span
-                  key={i}
-                  initial={{ opacity: 0 }}
-                  whileHover={{ opacity: 1 }}
-                  transition={{ delay: i * 0.1, duration: 0.1 }}
-                >
-                  {char}
-                </motion.span>
-              ))}
-              <motion.span
-                className="bg-green-400 w-1 h-4 inline-block ml-1"
-                animate={{ opacity: [1, 0, 1] }}
-                transition={{ duration: 1, repeat: Infinity }}
-              />
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-gray-900 rounded-xl relative">
+            <div className="text-4xl font-black text-green-400">CODE</div>
           </div>
         );
 
       case "bold-expand":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
-            <motion.div
-              className="font-black text-sunset-600"
-              initial={{ fontSize: '16px', fontWeight: 400 }}
-              whileHover={{ fontSize: '28px', fontWeight: 900 }}
-              transition={{ duration: 0.4 }}
-            >
-              BOLD
-            </motion.div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-red-700 rounded-xl relative">
+            <div className="text-6xl font-black text-white">BOLD</div>
           </div>
         );
 
       case "geometric-formation":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
-            <div className="relative">
-              <motion.div
-                className="w-8 h-8 border-2 border-sunset-500"
-                initial={{ rotate: 0 }}
-                whileHover={{ rotate: 45 }}
-                transition={{ duration: 0.5 }}
-              />
-              <motion.div
-                className="absolute top-2 left-2 w-4 h-4 bg-sunset-500 rounded-full"
-                initial={{ scale: 0 }}
-                whileHover={{ scale: 1 }}
-                transition={{ delay: 0.2, duration: 0.3 }}
-              />
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-orange-700 rounded-xl relative">
+            <div className="text-4xl font-black text-white">SHAPE</div>
           </div>
         );
 
       case "handwritten":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
-            <motion.svg width="80" height="40" viewBox="0 0 80 40">
-              <motion.path
-                d="M10,30 Q30,10 50,30 T70,20"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3"
-                strokeLinecap="round"
-                className="text-sunset-600 dark:text-sunset-400"
-                initial={{ pathLength: 0 }}
-                whileHover={{ pathLength: 1 }}
-                transition={{ duration: 1.5, ease: "easeInOut" }}
-              />
-            </motion.svg>
+          <div className="h-32 mb-6 flex items-center justify-center bg-purple-800 rounded-xl relative">
+            <div className="text-4xl font-black text-white">HAND</div>
           </div>
         );
 
       // 6. 공간 설계
       case "dense-grid":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
-            <div className="grid grid-cols-6 gap-0.5">
-              {Array.from({ length: 24 }).map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="w-2 h-2 bg-sunset-400 rounded-sm"
-                  initial={{ opacity: 0.3, scale: 0.8 }}
-                  whileHover={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: i * 0.02, duration: 0.2 }}
-                />
-              ))}
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-stone-700 rounded-xl relative">
+            <div className="text-5xl font-black text-white">DENSE</div>
           </div>
         );
 
       case "spacious-layout":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
-            <div className="flex justify-between items-center w-20">
-              {Array.from({ length: 3 }).map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="w-3 h-8 bg-gradient-to-b from-sunset-400 to-sunset-500 rounded"
-                  initial={{ height: "16px", opacity: 0.5 }}
-                  whileHover={{ height: "32px", opacity: 1 }}
-                  transition={{ delay: i * 0.2, duration: 0.4 }}
-                />
-              ))}
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-sky-700 rounded-xl relative">
+            <div className="text-4xl font-black text-white">SPACE</div>
           </div>
         );
 
       case "minimal-focus":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
-            <motion.div
-              className="w-8 h-8 bg-gradient-to-br from-sunset-500 to-gold-500 rounded-lg"
-              initial={{ scale: 0.5 }}
-              whileHover={{ scale: 1 }}
-              transition={{ duration: 0.5 }}
-            />
-            <motion.div
-              className="absolute inset-0 border border-gray-300 rounded-xl"
-              initial={{ borderWidth: "1px" }}
-              whileHover={{ borderWidth: "4px" }}
-              transition={{ duration: 0.3 }}
-            />
+          <div className="h-32 mb-6 flex items-center justify-center bg-gray-800 rounded-xl relative">
+            <div className="text-5xl font-black text-white">MINI</div>
           </div>
         );
 
       case "layered-depth":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
-            <div className="relative">
-              <motion.div
-                className="w-12 h-8 bg-sunset-200 rounded-lg"
-                initial={{ z: 0 }}
-                whileHover={{ z: 10 }}
-              />
-              <motion.div
-                className="absolute top-2 left-2 w-12 h-8 bg-sunset-400 rounded-lg"
-                initial={{ z: 0 }}
-                whileHover={{ z: 20 }}
-              />
-              <motion.div
-                className="absolute top-4 left-4 w-12 h-8 bg-sunset-600 rounded-lg"
-                initial={{ z: 0 }}
-                whileHover={{ z: 30 }}
-              />
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-zinc-700 rounded-xl relative">
+            <div className="text-5xl font-black text-white">LAYER</div>
           </div>
         );
 
       case "container-scroll":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
-            <div className="w-20 h-16 border-2 border-gray-300 rounded-lg overflow-hidden">
-              <motion.div
-                className="w-full h-20 bg-gradient-to-b from-sunset-200 to-sunset-400 flex flex-col justify-center items-center space-y-1"
-                initial={{ y: 0 }}
-                whileHover={{ y: -16 }}
-                transition={{ duration: 0.5 }}
-              >
-                {Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i} className="w-12 h-1 bg-white/50 rounded" />
-                ))}
-              </motion.div>
-            </div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-neutral-700 rounded-xl relative">
+            <div className="text-4xl font-black text-white">SCROLL</div>
           </div>
         );
 
       case "edge-to-edge":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-gradient-to-r from-sunset-500 to-purple-600 rounded-xl relative overflow-hidden">
-            <motion.div
-              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-              initial={{ x: "-100%" }}
-              whileHover={{ x: "100%" }}
-              transition={{ duration: 1, ease: "easeInOut" }}
-            />
-            <motion.div
-              className="text-white font-bold text-lg"
-              initial={{ scale: 0.8, opacity: 0.7 }}
-              whileHover={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.3 }}
-            >
-              FULL
-            </motion.div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-gradient-to-r from-red-600 to-purple-600 rounded-xl relative">
+            <div className="text-6xl font-black text-white">FULL</div>
           </div>
         );
 
       // 7. 컴포넌트 스타일
       case "flat-click":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
-            <motion.div
-              className="w-16 h-8 bg-sunset-500 rounded-lg flex items-center justify-center text-white text-sm font-medium"
-              whileHover={{ backgroundColor: "#f97316" }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ duration: 0.2 }}
-            >
-              Flat
-            </motion.div>
+          <div className="h-32 mb-6 flex items-center justify-center bg-orange-800 rounded-xl relative">
+            <div className="text-6xl font-black text-white">FLAT</div>
           </div>
         );
 
       case "material-ripple":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white text-sm font-medium shadow-lg relative overflow-hidden"
               whileHover={{ boxShadow: "0 8px 25px -8px rgba(59, 130, 246, 0.5)" }}
@@ -711,7 +308,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "glass-blur":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-8 bg-white/20 backdrop-blur-md border border-white/30 rounded-lg flex items-center justify-center text-gray-700 text-sm font-medium"
               whileHover={{ 
@@ -745,7 +342,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "clay-inflate":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-8 bg-gradient-to-br from-pink-400 to-purple-500 rounded-2xl flex items-center justify-center text-white text-sm font-bold shadow-lg"
               initial={{ borderRadius: "16px" }}
@@ -763,7 +360,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "rough-click":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-8 bg-red-600 flex items-center justify-center text-white text-sm font-black relative"
               style={{
@@ -781,7 +378,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
       // 8. 인터랙션 & 애니메이션
       case "subtle-hover":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-8 bg-white border border-gray-300 rounded-lg flex items-center justify-center text-gray-600 text-sm"
               whileHover={{ 
@@ -797,7 +394,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "scroll-reveal":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <div className="flex flex-col space-y-2">
               {Array.from({ length: 3 }).map((_, i) => (
                 <motion.div
@@ -814,7 +411,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "elastic-bounce":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-12 h-12 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full"
               whileHover={{ 
@@ -832,7 +429,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "smooth-transition":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-8 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg"
               whileHover={{
@@ -845,7 +442,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "detailed-feedback":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <div className="relative">
               <motion.div
                 className="w-12 h-12 bg-sunset-500 rounded-full flex items-center justify-center text-white"
@@ -866,7 +463,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "3d-exploration":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-16 bg-gradient-to-br from-purple-600 via-blue-500 to-cyan-400 rounded-lg"
               initial={{ rotateX: 0, rotateY: 0 }}
@@ -884,7 +481,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
       // 9. 성능 최적화
       case "lightning-fast":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="text-3xl"
               animate={{ 
@@ -914,7 +511,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "progressive-reveal":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <div className="flex space-x-1">
               {Array.from({ length: 5 }).map((_, i) => (
                 <motion.div
@@ -935,7 +532,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "image-cascade":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <div className="grid grid-cols-3 gap-1">
               {Array.from({ length: 6 }).map((_, i) => (
                 <motion.div
@@ -955,7 +552,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "mobile-optimize":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-8 h-16 bg-white border-2 border-gray-300 rounded-lg flex flex-col"
               whileHover={{ scale: 1.1 }}
@@ -971,7 +568,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "instant-load":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-2 bg-gray-300 rounded-full overflow-hidden"
               whileHover={{ height: "8px" }}
@@ -988,7 +585,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "balanced-flow":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <div className="flex items-center space-x-2">
               <motion.div
                 className="w-4 h-4 bg-blue-500 rounded-full"
@@ -1012,7 +609,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
       // 10. 반응형 전략
       case "scale-down":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <div className="flex items-center space-x-2">
               <motion.div
                 className="w-12 h-8 bg-blue-500 rounded border-2 border-gray-300"
@@ -1031,7 +628,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "scale-up":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <div className="flex items-center space-x-2">
               <motion.div
                 className="w-6 h-4 bg-green-500 rounded border border-gray-300"
@@ -1050,7 +647,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "device-morph":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="bg-purple-500 border-2 border-gray-300 flex items-center justify-center text-white text-xs font-bold"
               initial={{ width: "48px", height: "32px", borderRadius: "8px" }}
@@ -1064,7 +661,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "fluid-stretch":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="h-8 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg"
               initial={{ width: "32px" }}
@@ -1079,7 +676,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "touch-friendly":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-12 h-12 bg-gradient-to-br from-orange-400 to-red-500 rounded-xl flex items-center justify-center text-white text-lg"
               whileHover={{ scale: 1.2 }}
@@ -1093,7 +690,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "unified-experience":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <div className="flex items-center space-x-1">
               {[
                 { width: "w-8", height: "h-12", icon: "💻" },
@@ -1115,7 +712,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       default:
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${iconBg} rounded-xl relative overflow-hidden`}>
+          <div className={`h-32 mb-6 flex items-center justify-center ${textBg} rounded-xl relative overflow-hidden`}>
             <motion.div
               className="w-16 h-16 bg-gradient-to-br from-sunset-500 to-gold-500 rounded-full flex items-center justify-center text-white font-bold"
               whileHover={{ scale: 1.1, rotate: 5 }}
