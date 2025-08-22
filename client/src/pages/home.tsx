@@ -26,7 +26,7 @@ export default function Home() {
   const [generatedMarkdown, setGeneratedMarkdown] = useState("");
 
   const handleGenerate = () => {
-    if (isComplete()) {
+    if (getProgress() > 0) {
       const markdown = generateMarkdown();
       setGeneratedMarkdown(markdown);
       setShowModal(true);

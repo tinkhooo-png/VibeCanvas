@@ -48,26 +48,33 @@ export function useSelection() {
   };
 
   const isComplete = () => {
-    return getProgress() === totalCategories;
+    return getProgress() >= 1; // 최소 1개 선택하면 완료
   };
 
   const generateMarkdown = () => {
-    if (!isComplete()) {
-      throw new Error("All categories must be selected before generating markdown");
+    if (getProgress() === 0) {
+      throw new Error("최소 하나의 카테고리를 선택해야 마크다운을 생성할 수 있습니다");
     }
 
     const now = new Date();
     const dateStr = now.toLocaleDateString('ko-KR');
     const timeStr = now.toLocaleTimeString('ko-KR');
     
+    const selectionCount = getProgress();
     let markdown = `# UI 마크다운 - ${dateStr} ${timeStr}\n\n`;
-    markdown += `## 최종 선택된 UI 디자인 시스템\n\n`;
+    markdown += `## 선택된 UI 디자인 시스템 (${selectionCount}/${totalCategories})\n\n`;
     markdown += `--- \n\n`;
     
     Object.entries(selections).forEach(([category, selection]) => {
       markdown += `### ${selection.title}\n\n`;
       markdown += `## ${selection.description}\n\n`;
     });
+    
+    if (selectionCount < totalCategories) {
+      markdown += `\n### 💡 팁\n\n`;
+      markdown += `현재 ${selectionCount}개의 카테고리를 선택했습니다. `;
+      markdown += `더 완성도 높은 디자인 시스템을 위해 나머지 ${totalCategories - selectionCount}개 카테고리도 선택해보세요!\n\n`;
+    }
     
     return markdown;
   };
