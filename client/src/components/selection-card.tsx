@@ -15,30 +15,34 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
   };
 
   const renderMotionGraphic = () => {
-    // 공통 스타일 및 색상 정의
-    const commonBg = "bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600";
-    const accentColor = "text-sunset-500 dark:text-sunset-400";
-    const secondaryColor = "text-sunset-300 dark:text-sunset-200";
+    // 공통 스타일 및 색상 정의 - 더 선명하고 잘 보이도록 개선
+    const commonBg = "bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-700";
+    const accentColor = "text-sunset-600 dark:text-sunset-400";
+    const secondaryColor = "text-sunset-400 dark:text-sunset-300";
     
     switch (option.motionType) {
       // 1. 핵심 아이덴티티
       case "zen-circle":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
-            <motion.svg width="80" height="80" viewBox="0 0 80 80" className="absolute">
+          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-sunset-200 dark:border-sunset-600`}>
+            <motion.svg width="100" height="100" viewBox="0 0 100 100" className="absolute">
               <motion.circle
-                cx="40" cy="40" r="30" fill="none" stroke="currentColor" strokeWidth="2"
-                className={accentColor}
+                cx="50" cy="50" r="35" fill="none" stroke="#ea580c" strokeWidth="4"
                 initial={{ pathLength: 0, rotate: 0 }}
                 whileHover={{ pathLength: 1, rotate: 360 }}
                 transition={{ duration: 2, ease: "easeInOut" }}
               />
               <motion.circle
-                cx="40" cy="20" r="3" fill="currentColor"
-                className={accentColor}
-                initial={{ opacity: 0 }}
-                whileHover={{ opacity: 1 }}
+                cx="50" cy="20" r="5" fill="#ea580c"
+                initial={{ opacity: 0, scale: 0 }}
+                whileHover={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 1, duration: 0.5 }}
+              />
+              <motion.circle
+                cx="50" cy="50" r="8" fill="#fb923c" 
+                initial={{ scale: 0 }}
+                whileHover={{ scale: 1 }}
+                transition={{ delay: 0.5, duration: 0.5 }}
               />
             </motion.svg>
           </div>
@@ -46,20 +50,20 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "tech-grid":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-gradient-to-br from-slate-900 to-slate-800 rounded-xl relative overflow-hidden">
-            <div className="grid grid-cols-8 gap-1">
-              {Array.from({ length: 16 }).map((_, i) => (
+          <div className="h-32 mb-6 flex items-center justify-center bg-gradient-to-br from-gray-900 to-gray-700 rounded-xl relative overflow-hidden border-2 border-cyan-400">
+            <div className="grid grid-cols-6 gap-2">
+              {Array.from({ length: 12 }).map((_, i) => (
                 <motion.div
                   key={i}
-                  className="w-2 h-2 bg-cyan-400 rounded-sm"
-                  initial={{ opacity: 0.2, scale: 0.8 }}
-                  whileHover={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: i * 0.05, duration: 0.3 }}
+                  className="w-4 h-4 bg-cyan-400 rounded border border-cyan-300 shadow-sm"
+                  initial={{ opacity: 0.3, scale: 0.5, rotate: 45 }}
+                  whileHover={{ opacity: 1, scale: 1, rotate: 0 }}
+                  transition={{ delay: i * 0.08, duration: 0.4 }}
                 />
               ))}
             </div>
             <motion.div
-              className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-blue-500/10"
+              className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-blue-500/20"
               initial={{ opacity: 0 }}
               whileHover={{ opacity: 1 }}
               transition={{ duration: 0.5 }}
@@ -69,25 +73,31 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "growing-plant":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-gradient-to-br from-green-50 to-emerald-100 rounded-xl relative overflow-hidden">
+          <div className="h-32 mb-6 flex items-center justify-center bg-gradient-to-br from-green-100 to-emerald-200 dark:from-green-800 dark:to-emerald-700 rounded-xl relative overflow-hidden border-2 border-green-400">
             <div className="relative">
               <motion.div
-                className="w-3 h-12 bg-gradient-to-t from-green-600 to-green-400 rounded-t-full transform origin-bottom"
-                initial={{ scaleY: 0.3 }}
+                className="w-6 h-16 bg-gradient-to-t from-green-700 to-green-500 rounded-t-full transform origin-bottom shadow-lg"
+                initial={{ scaleY: 0.2 }}
                 whileHover={{ scaleY: 1 }}
                 transition={{ duration: 0.8 }}
               />
               <motion.div
-                className="absolute -top-1 -left-2 w-6 h-3 bg-green-400 rounded-full transform rotate-45"
-                initial={{ opacity: 0, scale: 0 }}
-                whileHover={{ opacity: 1, scale: 1 }}
+                className="absolute -top-2 -left-3 w-8 h-4 bg-green-500 rounded-full transform rotate-45 shadow-md"
+                initial={{ opacity: 0, scale: 0, x: 10 }}
+                whileHover={{ opacity: 1, scale: 1, x: 0 }}
                 transition={{ delay: 0.4, duration: 0.5 }}
               />
               <motion.div
-                className="absolute -top-1 -right-2 w-6 h-3 bg-green-400 rounded-full transform -rotate-45"
-                initial={{ opacity: 0, scale: 0 }}
-                whileHover={{ opacity: 1, scale: 1 }}
+                className="absolute -top-2 -right-3 w-8 h-4 bg-green-500 rounded-full transform -rotate-45 shadow-md"
+                initial={{ opacity: 0, scale: 0, x: -10 }}
+                whileHover={{ opacity: 1, scale: 1, x: 0 }}
                 transition={{ delay: 0.6, duration: 0.5 }}
+              />
+              <motion.div
+                className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-4 h-2 bg-amber-600 rounded-full"
+                initial={{ scale: 0 }}
+                whileHover={{ scale: 1 }}
+                transition={{ delay: 0.8, duration: 0.3 }}
               />
             </div>
           </div>
@@ -95,45 +105,52 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "luxury-text":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-gradient-to-br from-purple-900 via-slate-900 to-black rounded-xl relative overflow-hidden">
+          <div className="h-32 mb-6 flex items-center justify-center bg-gradient-to-br from-gray-900 via-purple-900 to-black rounded-xl relative overflow-hidden border-2 border-gold-400">
             <motion.div
-              className="text-5xl font-serif text-transparent bg-gradient-to-br from-gold-400 to-gold-600 bg-clip-text"
-              initial={{ opacity: 0, scale: 0.8, rotateY: -15 }}
-              whileHover={{ opacity: 1, scale: 1.1, rotateY: 0 }}
+              className="text-4xl font-bold text-transparent bg-gradient-to-br from-gold-300 to-gold-500 bg-clip-text relative"
+              initial={{ opacity: 0, scale: 0.6, rotateY: -30 }}
+              whileHover={{ opacity: 1, scale: 1.2, rotateY: 0 }}
               transition={{ duration: 0.8 }}
+              style={{ textShadow: '0 0 20px rgba(251, 191, 36, 0.5)' }}
             >
-              Luxe
+              LUXE
             </motion.div>
             <motion.div
-              className="absolute inset-0 bg-gradient-to-t from-gold-400/10 via-transparent to-purple-500/10"
+              className="absolute inset-0 bg-gradient-to-t from-gold-400/20 via-purple-500/10 to-gold-400/20"
               initial={{ opacity: 0 }}
               whileHover={{ opacity: 1 }}
               transition={{ duration: 0.8 }}
+            />
+            <motion.div
+              className="absolute top-2 right-2 w-3 h-3 bg-gold-400 rounded-full"
+              animate={{ opacity: [0.3, 1, 0.3] }}
+              transition={{ duration: 2, repeat: Infinity }}
             />
           </div>
         );
 
       case "bouncing-shapes":
         return (
-          <div className="h-32 mb-6 flex items-center justify-center bg-gradient-to-br from-pink-100 via-yellow-100 to-blue-100 rounded-xl relative overflow-hidden">
-            <div className="flex space-x-3">
+          <div className="h-32 mb-6 flex items-center justify-center bg-gradient-to-br from-pink-200 via-yellow-200 to-blue-200 dark:from-pink-800 dark:via-yellow-800 dark:to-blue-800 rounded-xl relative overflow-hidden border-2 border-pink-400">
+            <div className="flex space-x-4">
               {[
-                { color: 'bg-red-400', shape: 'rounded-full' },
-                { color: 'bg-blue-400', shape: 'rounded-sm' },
-                { color: 'bg-green-400', shape: 'rounded-full' },
-                { color: 'bg-yellow-400', shape: 'rounded-sm' }
+                { color: 'bg-red-500', shape: 'rounded-full', shadow: 'shadow-red-300' },
+                { color: 'bg-blue-500', shape: 'rounded-lg', shadow: 'shadow-blue-300' },
+                { color: 'bg-green-500', shape: 'rounded-full', shadow: 'shadow-green-300' },
+                { color: 'bg-yellow-500', shape: 'rounded-lg', shadow: 'shadow-yellow-300' }
               ].map((item, i) => (
                 <motion.div
                   key={i}
-                  className={`w-6 h-6 ${item.color} ${item.shape}`}
+                  className={`w-8 h-8 ${item.color} ${item.shape} ${item.shadow} border-2 border-white`}
                   animate={{ 
-                    y: [0, -15, 0],
-                    rotate: [0, 360, 0]
+                    y: [0, -20, 0],
+                    rotate: [0, 180, 360],
+                    scale: [1, 1.2, 1]
                   }}
                   transition={{
-                    duration: 1.2,
+                    duration: 1.5,
                     repeat: Infinity,
-                    delay: i * 0.2,
+                    delay: i * 0.3,
                     ease: "easeInOut"
                   }}
                 />
@@ -144,40 +161,49 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "building-blocks":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
-            <div className="grid grid-cols-3 gap-2">
+          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-blue-400`}>
+            <div className="grid grid-cols-3 gap-3">
               {Array.from({ length: 6 }).map((_, i) => (
                 <motion.div
                   key={i}
-                  className="w-8 h-6 bg-gradient-to-br from-blue-500 to-blue-600 rounded-sm shadow-sm"
-                  initial={{ opacity: 0, y: 10 }}
-                  whileHover={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1, duration: 0.4 }}
+                  className="w-10 h-8 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg shadow-lg border border-blue-400"
+                  initial={{ opacity: 0, y: 20, scale: 0.5 }}
+                  whileHover={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ delay: i * 0.15, duration: 0.5, type: "spring" }}
                 />
               ))}
             </div>
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-br from-blue-100/20 to-blue-300/20"
+              initial={{ opacity: 0 }}
+              whileHover={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+            />
           </div>
         );
 
       // 2. 레이아웃 시스템
       case "dashboard-animation":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
-            <div className="flex w-20 h-16 border-2 border-gray-300 rounded-lg overflow-hidden">
+          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-sunset-400`}>
+            <div className="flex w-24 h-20 border-3 border-sunset-500 rounded-lg overflow-hidden shadow-lg">
               <motion.div
-                className="w-6 bg-gradient-to-b from-sunset-400 to-sunset-500"
-                initial={{ height: 0 }}
+                className="w-8 bg-gradient-to-b from-sunset-500 to-sunset-600 flex flex-col justify-end p-1"
+                initial={{ height: "20%" }}
                 whileHover={{ height: "100%" }}
-                transition={{ duration: 0.5 }}
-              />
-              <div className="flex-1 p-1 space-y-1">
-                {Array.from({ length: 3 }).map((_, i) => (
+                transition={{ duration: 0.6, type: "spring" }}
+              >
+                <div className="w-full h-2 bg-white/80 rounded mb-1" />
+                <div className="w-full h-1 bg-white/60 rounded" />
+              </motion.div>
+              <div className="flex-1 p-2 space-y-2 bg-white dark:bg-gray-100">
+                {Array.from({ length: 4 }).map((_, i) => (
                   <motion.div
                     key={i}
-                    className="h-1 bg-gray-300 rounded"
-                    initial={{ width: "30%" }}
-                    whileHover={{ width: "100%" }}
-                    transition={{ delay: i * 0.1, duration: 0.3 }}
+                    className="h-2 bg-gradient-to-r from-gray-400 to-gray-500 rounded-full"
+                    initial={{ width: "40%", opacity: 0.5 }}
+                    whileHover={{ width: "100%", opacity: 1 }}
+                    transition={{ delay: i * 0.1, duration: 0.4 }}
                   />
                 ))}
               </div>
@@ -187,21 +213,27 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
 
       case "magazine-grid":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
-            <div className="grid grid-cols-3 gap-1 w-20 h-16">
+          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-sunset-400`}>
+            <div className="grid grid-cols-3 gap-2 w-24 h-20">
               {[
-                { cols: 2, rows: 1 }, { cols: 1, rows: 2 }, { cols: 1, rows: 1 },
-                { cols: 1, rows: 1 }, {}, { cols: 1, rows: 1 }
+                { cols: 2, rows: 1, color: 'from-sunset-500 to-sunset-600' }, 
+                { cols: 1, rows: 2, color: 'from-orange-500 to-orange-600' }, 
+                { cols: 1, rows: 1, color: 'from-red-500 to-red-600' },
+                { cols: 1, rows: 1, color: 'from-pink-500 to-pink-600' }, 
+                {}, 
+                { cols: 1, rows: 1, color: 'from-purple-500 to-purple-600' }
               ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  className={`bg-gradient-to-br from-sunset-400 to-sunset-500 rounded-sm ${
-                    item.cols === 2 ? 'col-span-2' : ''
-                  } ${item.rows === 2 ? 'row-span-2' : ''}`}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileHover={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: i * 0.1, duration: 0.3 }}
-                />
+                item.color ? (
+                  <motion.div
+                    key={i}
+                    className={`bg-gradient-to-br ${item.color} rounded-md shadow-lg border border-white ${
+                      item.cols === 2 ? 'col-span-2' : ''
+                    } ${item.rows === 2 ? 'row-span-2' : ''}`}
+                    initial={{ opacity: 0, scale: 0.5, rotate: 10 }}
+                    whileHover={{ opacity: 1, scale: 1, rotate: 0 }}
+                    transition={{ delay: i * 0.15, duration: 0.4, type: "spring" }}
+                  />
+                ) : null
               ))}
             </div>
           </div>
@@ -422,43 +454,74 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
       // 4. 컬러 시스템
       case "color-variations":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
-            <div className="flex space-x-1">
-              {['bg-gray-800', 'bg-gray-600', 'bg-gray-400', 'bg-gray-200'].map((color, i) => (
+          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-gray-600`}>
+            <div className="flex space-x-3">
+              {[
+                { color: 'bg-gray-900', shadow: 'shadow-gray-700' },
+                { color: 'bg-gray-700', shadow: 'shadow-gray-500' },
+                { color: 'bg-gray-500', shadow: 'shadow-gray-300' },
+                { color: 'bg-gray-300', shadow: 'shadow-gray-100' }
+              ].map((item, i) => (
                 <motion.div
                   key={i}
-                  className={`w-4 h-16 ${color} rounded-full`}
-                  initial={{ height: "16px" }}
-                  whileHover={{ height: "64px" }}
-                  transition={{ delay: i * 0.1, duration: 0.3 }}
+                  className={`w-6 h-20 ${item.color} ${item.shadow} rounded-full border-2 border-white`}
+                  initial={{ height: "20px", y: 20 }}
+                  whileHover={{ height: "80px", y: 0 }}
+                  transition={{ delay: i * 0.1, duration: 0.4, type: "spring" }}
                 />
               ))}
             </div>
+            <motion.div
+              className="absolute top-2 left-2 text-xs font-bold text-gray-600 dark:text-gray-300"
+              initial={{ opacity: 0 }}
+              whileHover={{ opacity: 1 }}
+              transition={{ duration: 0.3 }}
+            >
+              COLOR
+            </motion.div>
           </div>
         );
 
       case "color-wheel":
         return (
-          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden`}>
-            <div className="relative w-16 h-16">
+          <div className={`h-32 mb-6 flex items-center justify-center ${commonBg} rounded-xl relative overflow-hidden border-2 border-rainbow-500`}>
+            <div className="relative w-20 h-20">
+              <motion.div
+                className="absolute inset-0 w-20 h-20 border-4 border-gray-300 rounded-full"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+              />
               {[
-                { color: 'bg-blue-400', rotation: 0 },
-                { color: 'bg-green-400', rotation: 120 },
-                { color: 'bg-purple-400', rotation: 240 }
+                { color: 'bg-red-500', rotation: 0, shadow: 'shadow-red-300' },
+                { color: 'bg-blue-500', rotation: 72, shadow: 'shadow-blue-300' },
+                { color: 'bg-green-500', rotation: 144, shadow: 'shadow-green-300' },
+                { color: 'bg-yellow-500', rotation: 216, shadow: 'shadow-yellow-300' },
+                { color: 'bg-purple-500', rotation: 288, shadow: 'shadow-purple-300' }
               ].map((item, i) => (
                 <motion.div
                   key={i}
-                  className={`absolute w-6 h-6 ${item.color} rounded-full`}
+                  className={`absolute w-8 h-8 ${item.color} ${item.shadow} rounded-full border-2 border-white`}
                   style={{
                     top: '50%',
                     left: '50%',
-                    transformOrigin: '12px 12px',
+                    transformOrigin: '16px 16px',
                   }}
-                  initial={{ rotate: item.rotation, x: -12, y: -12 }}
-                  whileHover={{ rotate: item.rotation + 360, scale: 1.2 }}
-                  transition={{ duration: 1 }}
+                  initial={{ rotate: item.rotation, x: -16, y: -16, scale: 0.8 }}
+                  whileHover={{ rotate: item.rotation + 720, scale: 1.3 }}
+                  animate={{ rotate: item.rotation + 360 }}
+                  transition={{ 
+                    rotate: { duration: 10, repeat: Infinity, ease: "linear" },
+                    scale: { duration: 0.3 }
+                  }}
                 />
               ))}
+              <motion.div
+                className="absolute inset-0 flex items-center justify-center"
+                animate={{ scale: [1, 1.1, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              >
+                <div className="w-4 h-4 bg-white rounded-full border-2 border-gray-400 shadow-lg" />
+              </motion.div>
             </div>
           </div>
         );
