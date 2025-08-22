@@ -1,7 +1,11 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { BarChart3, TrendingUp, Users, Eye } from "lucide-react";
+import { BarChart3, TrendingUp, Users, Eye, Lock, LogOut } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { useAdminAuth } from "@/hooks/use-admin-auth";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 interface SelectionStat {
   category: string;
@@ -11,9 +15,31 @@ interface SelectionStat {
 }
 
 export default function AdminStats() {
+  const [password, setPassword] = useState("");
+  const { isAdmin, isLoading: authLoading, login, logout, loginError, isLoggingIn } = useAdminAuth();
+  
   const { data: stats, isLoading, error } = useQuery<SelectionStat[]>({
     queryKey: ["/api/analytics/stats"],
+    enabled: isAdmin, // Only fetch stats if admin is authenticated
   });
+  
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      await login(password);
+      setPassword("");
+    } catch (error) {
+      // Error is handled by the hook
+    }
+  };
+  
+  const handleLogout = async () => {
+    try {
+      await logout();
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
+  };
 
   const totalSelections = stats?.reduce((sum, stat) => sum + stat.count, 0) || 0;
 
@@ -27,6 +53,87 @@ export default function AdminStats() {
 
   const topSelections = stats?.slice(0, 10) || [];
 
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-sunset-50 via-white to-gold-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
+        <motion.div
+          className="text-2xl font-bold text-gray-600 dark:text-white"
+          animate={{ opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+        >
+          인증 확인 중...
+        </motion.div>
+      </div>
+    );
+  }
+  
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-sunset-50 via-white to-gold-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
+        <ThemeToggle />
+        <motion.div
+          className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700 w-full max-w-md"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="text-center mb-6">
+            <div className="p-4 bg-sunset-100 dark:bg-sunset-900/30 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+              <Lock className="w-8 h-8 text-sunset-600 dark:text-sunset-400" />
+            </div>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+              관리자 로그인
+            </h1>
+            <p className="text-gray-600 dark:text-gray-300">
+              통계 대시보드에 접근하려면 관리자 비밀번호를 입력하세요
+            </p>
+          </div>
+          
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div>
+              <Input
+                type="password"
+                placeholder="관리자 비밀번호"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full"
+                data-testid="admin-password-input"
+              />
+            </div>
+            
+            {loginError && (
+              <motion.div
+                className="text-red-500 text-sm text-center p-2 bg-red-50 dark:bg-red-900/20 rounded"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+              >
+                {(loginError as any).message || "로그인에 실패했습니다"}
+              </motion.div>
+            )}
+            
+            <Button
+              type="submit"
+              className="w-full bg-sunset-500 hover:bg-sunset-600 text-white"
+              disabled={isLoggingIn || !password.trim()}
+              data-testid="admin-login-button"
+            >
+              {isLoggingIn ? (
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                >
+                  ⏳
+                </motion.div>
+              ) : (
+                "로그인"
+              )}
+            </Button>
+          </form>
+        </motion.div>
+      </div>
+    );
+  }
+  
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-sunset-50 via-white to-gold-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
@@ -73,14 +180,26 @@ export default function AdminStats() {
                 사용자들의 디자인 선택 패턴을 분석해보세요
               </p>
             </div>
-            <motion.div
-              className="flex items-center space-x-2 text-sunset-600 dark:text-sunset-400"
-              animate={{ scale: [1, 1.05, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
-            >
-              <BarChart3 className="w-8 h-8" />
-              <span className="text-sm font-medium">실시간 분석</span>
-            </motion.div>
+            <div className="flex items-center space-x-4">
+              <motion.div
+                className="flex items-center space-x-2 text-sunset-600 dark:text-sunset-400"
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              >
+                <BarChart3 className="w-8 h-8" />
+                <span className="text-sm font-medium">실시간 분석</span>
+              </motion.div>
+              <Button
+                onClick={handleLogout}
+                variant="outline"
+                size="sm"
+                className="flex items-center space-x-2"
+                data-testid="admin-logout-button"
+              >
+                <LogOut className="w-4 h-4" />
+                <span>로그아웃</span>
+              </Button>
+            </div>
           </div>
         </div>
       </div>
