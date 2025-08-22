@@ -5,7 +5,7 @@ import { insertAnalyticsSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Admin authentication
-  const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin123";
+  const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "Pinwheel";
   
   app.post("/api/admin/login", async (req, res) => {
     try {
