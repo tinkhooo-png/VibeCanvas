@@ -105,8 +105,8 @@ export function SelectionCard({ option, isSelected, onSelect }: SelectionCardPro
     const info = getDisplayInfo(option.id);
     
     return (
-      <div className={`h-32 mb-6 flex items-center justify-center ${info.bgColor} rounded-xl relative`}>
-        <div className={`text-6xl font-black ${info.textColor}`}>{info.text}</div>
+      <div className={`h-48 mb-6 flex items-center justify-center ${info.bgColor} rounded-xl relative border-4 border-gray-900 dark:border-white`}>
+        <div className={`text-8xl font-black ${info.textColor} drop-shadow-2xl`}>{info.text}</div>
       </div>
     );
   };
