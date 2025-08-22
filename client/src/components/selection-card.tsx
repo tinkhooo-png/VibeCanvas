@@ -15,11 +15,31 @@ export function SelectionCard({ option, isSelected, onSelect }: SelectionCardPro
   };
 
   const renderMotionGraphic = () => {
-    // 가장 기본적이고 확실한 방법 - 절대 안보일 수 없음
+    // 순수 HTML 기본 스타일만 사용 - 절대 실패할 수 없음
     return (
-      <div className="w-full h-80 mb-6 bg-red-600 border-8 border-black rounded-2xl flex items-center justify-center">
-        <div className="text-white text-8xl font-black tracking-widest animate-pulse">
-          ★★★
+      <div 
+        style={{
+          width: '100%',
+          height: '400px',
+          marginBottom: '24px',
+          backgroundColor: '#FF0000',
+          border: '10px solid #000000',
+          borderRadius: '16px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center'
+        }}
+      >
+        <div 
+          style={{
+            color: '#FFFFFF',
+            fontSize: '120px',
+            fontWeight: '900',
+            textAlign: 'center',
+            fontFamily: 'Arial, sans-serif'
+          }}
+        >
+          TEST
         </div>
       </div>
     );
