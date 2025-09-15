@@ -1,0 +1,249 @@
+import { motion } from "framer-motion";
+import { ArrowDown } from "lucide-react";
+import { useLocation } from "wouter";
+import { ThemeToggle } from "@/components/theme-toggle";
+
+function StartPage() {
+  const [, setLocation] = useLocation();
+
+  const handleStartClick = () => {
+    setLocation("/wizard/1");
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-sunset-50 via-white to-gold-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 relative overflow-hidden" data-testid="start-page">
+      <ThemeToggle />
+      
+      {/* Unique & Gorgeous Abstract Motion Graphics */}
+      <div className="absolute inset-0 overflow-hidden">
+        {/* Dynamic Gradient Orbs - Layer 1 */}
+        <motion.div
+          className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-pink-500/15 via-sunset-500/20 to-gold-400/15 rounded-full blur-3xl"
+          animate={{ 
+            scale: [1, 1.4, 0.8, 1.2, 1],
+            rotate: [0, 120, 240, 360],
+            x: [0, 100, -50, 50, 0],
+            y: [0, -50, 80, -30, 0]
+          }}
+          transition={{ duration: 30, repeat: Infinity, ease: "easeInOut" }}
+        />
+        
+        <motion.div
+          className="absolute top-1/3 right-1/5 w-80 h-80 bg-gradient-to-br from-purple-500/20 via-indigo-500/15 to-sunset-400/20 rounded-full blur-2xl"
+          animate={{ 
+            scale: [1.2, 0.9, 1.5, 1],
+            rotate: [360, 180, 90, 0],
+            x: [0, -80, 60, 0],
+            y: [0, 70, -40, 0]
+          }}
+          transition={{ duration: 35, repeat: Infinity, ease: "easeInOut" }}
+        />
+
+        <motion.div
+          className="absolute bottom-1/4 left-1/3 w-72 h-72 bg-gradient-to-br from-cyan-500/15 via-blue-500/20 to-purple-400/15 rounded-full blur-xl"
+          animate={{ 
+            scale: [1, 1.6, 1.1, 1.3, 1],
+            rotate: [0, -150, -300, -450],
+            x: [0, 40, -70, 30, 0],
+            y: [0, -60, 50, -20, 0]
+          }}
+          transition={{ duration: 28, repeat: Infinity, ease: "easeInOut" }}
+        />
+
+        {/* Orbital Motion System - Layer 2 */}
+        <motion.div
+          className="absolute top-1/2 left-1/2 w-1 h-1"
+          animate={{ rotate: [0, 360] }}
+          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+        >
+          <motion.div
+            className="absolute w-32 h-32 bg-gradient-to-r from-gold-400/25 to-orange-500/25 rounded-full blur-xl"
+            style={{ x: -200, y: -16 }}
+            animate={{ 
+              scale: [1, 1.5, 1],
+              opacity: [0.3, 0.8, 0.3]
+            }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </motion.div>
+
+        <motion.div
+          className="absolute top-1/2 left-1/2 w-1 h-1"
+          animate={{ rotate: [360, 0] }}
+          transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
+        >
+          <motion.div
+            className="absolute w-24 h-24 bg-gradient-to-r from-pink-400/30 to-rose-500/30 rounded-full blur-lg"
+            style={{ x: 250, y: -12 }}
+            animate={{ 
+              scale: [0.8, 1.2, 0.8],
+              opacity: [0.4, 0.9, 0.4]
+            }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </motion.div>
+
+        {/* Complex Geometric Patterns - Layer 3 */}
+        <motion.div
+          className="absolute top-16 right-16 w-40 h-40"
+          animate={{ 
+            rotate: [0, 360],
+            scale: [1, 1.1, 1]
+          }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        >
+          <div className="relative w-full h-full">
+            {[...Array(8)].map((_, i) => (
+              <motion.div
+                key={i}
+                className="absolute w-4 h-4 bg-gradient-to-r from-sunset-400/40 to-gold-400/40 dark:from-sunset-300/40 dark:to-gold-300/40"
+                style={{
+                  left: `${50 + 40 * Math.cos((i * Math.PI * 2) / 8)}%`,
+                  top: `${50 + 40 * Math.sin((i * Math.PI * 2) / 8)}%`,
+                  transform: 'translate(-50%, -50%)'
+                }}
+                animate={{ 
+                  rotate: [0, 360],
+                  scale: [1, 1.5, 1]
+                }}
+                transition={{ 
+                  duration: 15 + i * 2, 
+                  repeat: Infinity, 
+                  ease: "easeInOut",
+                  delay: i * 0.5
+                }}
+              />
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Flowing Wave Patterns - Layer 4 */}
+        <motion.div
+          className="absolute bottom-20 left-20 w-60 h-2 bg-gradient-to-r from-transparent via-sunset-400/30 to-transparent dark:via-sunset-300/30"
+          animate={{
+            scaleX: [1, 2, 0.5, 1.5, 1],
+            x: [0, 100, -50, 75, 0],
+            rotateZ: [0, 15, -15, 10, 0]
+          }}
+          transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
+        />
+
+        <motion.div
+          className="absolute top-32 left-32 w-48 h-2 bg-gradient-to-r from-transparent via-purple-400/25 to-transparent dark:via-purple-300/25"
+          animate={{
+            scaleX: [0.8, 1.8, 1.2, 0.6, 0.8],
+            x: [0, -80, 60, -40, 0],
+            rotateZ: [0, -20, 20, -10, 0]
+          }}
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+        />
+
+        {/* Particle-like Elements - Layer 5 */}
+        {[...Array(12)].map((_, i) => (
+          <motion.div
+            key={i}
+            className={`absolute w-3 h-3 rounded-full ${
+              i % 4 === 0 ? 'bg-sunset-400/60 dark:bg-sunset-300/60' :
+              i % 4 === 1 ? 'bg-gold-400/60 dark:bg-gold-300/60' :
+              i % 4 === 2 ? 'bg-purple-400/60 dark:bg-purple-300/60' :
+              'bg-pink-400/60 dark:bg-pink-300/60'
+            }`}
+            style={{
+              left: `${10 + (i * 7) % 80}%`,
+              top: `${15 + (i * 11) % 70}%`
+            }}
+            animate={{
+              y: [0, -30, 0, 20, 0],
+              x: [0, 20, -15, 10, 0],
+              opacity: [0.3, 0.9, 0.5, 1, 0.3],
+              scale: [0.5, 1.2, 0.8, 1.5, 0.5]
+            }}
+            transition={{
+              duration: 15 + (i % 5) * 3,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: i * 0.8
+            }}
+          />
+        ))}
+
+        {/* Morphing Abstract Shapes - Layer 6 */}
+        <motion.div
+          className="absolute bottom-1/3 right-1/4 w-28 h-28 border-3 border-gradient-to-r from-sunset-400/40 to-gold-400/40 dark:from-sunset-300/40 dark:to-gold-300/40"
+          animate={{
+            borderRadius: ["0%", "50%", "25%", "75%", "0%"],
+            rotate: [0, 90, 180, 270, 360],
+            scale: [1, 1.3, 0.9, 1.2, 1]
+          }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+          style={{
+            background: 'linear-gradient(45deg, rgba(251, 146, 60, 0.1) 0%, rgba(245, 158, 11, 0.1) 100%)',
+            border: '2px solid',
+            borderImage: 'linear-gradient(45deg, rgba(251, 146, 60, 0.4), rgba(245, 158, 11, 0.4)) 1'
+          }}
+        />
+
+        {/* Spiral Motion Elements - Layer 7 */}
+        <motion.div
+          className="absolute top-1/2 left-1/2"
+          animate={{ rotate: [0, 360] }}
+          transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
+        >
+          {[...Array(6)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-6 h-6 bg-gradient-to-r from-cyan-400/50 to-blue-400/50 dark:from-cyan-300/50 dark:to-blue-300/50 rounded-full blur-sm"
+              style={{
+                left: `${(i * 30) - 180}px`,
+                top: `${Math.sin(i * 0.5) * 50}px`,
+              }}
+              animate={{
+                scale: [0.5, 1.5, 0.8, 1.2, 0.5],
+                opacity: [0.3, 0.8, 0.5, 0.9, 0.3]
+              }}
+              transition={{
+                duration: 12 + i * 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: i * 1.2
+              }}
+            />
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Main Content */}
+      <div className="container mx-auto px-4 sm:px-6 text-center relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <h1 className="text-4xl sm:text-6xl md:text-8xl font-poppins font-bold bg-gradient-to-r from-sunset-500 via-sunset-600 to-gold-500 bg-clip-text text-transparent mb-6" data-testid="text-page-title">
+            Vibe Canvas
+          </h1>
+          <p className="text-xl sm:text-2xl md:text-3xl text-gray-700 dark:text-white mb-4 font-medium" data-testid="text-subtitle">
+            AI를 위한 당신의 디자인 페르소나
+          </p>
+          <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-white mb-12 max-w-2xl mx-auto" data-testid="text-description">
+            클릭으로 완성하세요 • Your Design Persona for AI, Crafted in Clicks
+          </p>
+
+          <motion.button
+            onClick={handleStartClick}
+            className="bg-gradient-to-r from-sunset-500 to-sunset-600 hover:from-sunset-600 hover:to-sunset-700 dark:from-sunset-600 dark:to-sunset-700 dark:hover:from-sunset-700 dark:hover:to-sunset-800 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full text-base sm:text-lg font-semibold shadow-xl hover:shadow-sunset-500/25 transition-all duration-300 transform hover:scale-105 flex items-center space-x-2 mx-auto"
+            data-testid="button-start"
+            aria-label="디자인 페르소나 생성 시작하기"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <span>시작하기</span>
+            <ArrowDown className="w-5 h-5" />
+          </motion.button>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+export default StartPage;
