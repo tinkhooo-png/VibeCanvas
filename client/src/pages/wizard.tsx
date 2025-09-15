@@ -68,7 +68,7 @@ function WizardPage() {
   const canGoBack = stepNumber > 1;
 
   // Check if next button should be enabled
-  const canGoNext = stepNumber < totalCategories && hasCurrentSelection();
+  const canGoNext = stepNumber < totalCategories;
 
   // Check if we're on the last step
   const isLastStep = stepNumber === totalCategories;
@@ -80,7 +80,7 @@ function WizardPage() {
   }, [canGoBack, stepNumber, setLocation]);
 
   const handleNext = useCallback(() => {
-    if (isLastStep && hasCurrentSelection()) {
+    if (isLastStep) {
       // On last step, generate markdown instead of navigating
       try {
         const markdown = generateMarkdown();
@@ -92,7 +92,7 @@ function WizardPage() {
     } else if (canGoNext) {
       setLocation(`/wizard/${stepNumber + 1}`);
     }
-  }, [isLastStep, hasCurrentSelection, canGoNext, stepNumber, setLocation, generateMarkdown]);
+  }, [isLastStep, canGoNext, stepNumber, setLocation, generateMarkdown]);
 
   const handleCloseMarkdownModal = () => {
     setShowMarkdownModal(false);
@@ -116,9 +116,7 @@ function WizardPage() {
           break;
         case 'ArrowRight':
           event.preventDefault();
-          if (isLastStep && hasCurrentSelection()) {
-            handleNext();
-          } else if (canGoNext) {
+          if (canGoNext || isLastStep) {
             handleNext();
           }
           break;
@@ -128,7 +126,7 @@ function WizardPage() {
           if (document.activeElement?.getAttribute('data-testid') === 'button-previous' && canGoBack) {
             event.preventDefault();
             handlePrevious();
-          } else if (document.activeElement?.getAttribute('data-testid') === 'button-next' && (canGoNext || (isLastStep && hasCurrentSelection()))) {
+          } else if (document.activeElement?.getAttribute('data-testid') === 'button-next' && (canGoNext || isLastStep)) {
             event.preventDefault();
             handleNext();
           }
@@ -145,7 +143,7 @@ function WizardPage() {
       <ProgressBar progress={getProgressPercentage()} />
       
       {/* Fixed Header Bar */}
-      <div className="fixed top-0 left-0 right-0 z-40 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
+      <div className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
         <div className="container mx-auto px-4 sm:px-6 py-3">
           <div className="flex items-center justify-between">
             <h1 className="text-xl font-bold text-gray-900 dark:text-white" data-testid="text-wizard-title">
@@ -159,12 +157,12 @@ function WizardPage() {
       </div>
       
       {/* Theme Toggle */}
-      <div className="fixed top-20 right-4 z-30">
+      <div className="fixed top-4 right-4 z-50">
         <ThemeToggle />
       </div>
 
       {/* Main Content */}
-      <div className="pt-20 pb-20">
+      <div className="pt-28 pb-20">
         <div className="container mx-auto px-6">
           {/* Category Header */}
           <div className="text-center mb-12 pt-8">
@@ -177,7 +175,7 @@ function WizardPage() {
           </div>
           
           {/* Selection Cards Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 max-w-6xl mx-auto mb-16" data-testid="grid-selection-cards">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3 md:gap-4 max-w-7xl mx-auto mb-16" data-testid="grid-selection-cards">
             {currentCategory.options.map((option) => (
               <SelectionCard
                 key={option.id}
@@ -237,25 +235,23 @@ function WizardPage() {
             
             <Button
               onClick={handleNext}
-              disabled={!(canGoNext || (isLastStep && hasCurrentSelection()))}
-              aria-disabled={!(canGoNext || (isLastStep && hasCurrentSelection()))}
+              disabled={!(canGoNext || isLastStep)}
+              aria-disabled={!(canGoNext || isLastStep)}
               aria-label={
-                isLastStep && hasCurrentSelection() 
+                isLastStep 
                   ? "마크다운 생성하기" 
-                  : canGoNext 
-                    ? "다음 단계로 이동" 
-                    : "현재 단계에서 선택을 완료해주세요"
+                  : "다음 단계로 이동"
               }
               className={`flex items-center gap-2 transition-all duration-200 ${
-                !(canGoNext || (isLastStep && hasCurrentSelection()))
+                !(canGoNext || isLastStep)
                   ? 'opacity-50 cursor-not-allowed' 
-                  : isLastStep && hasCurrentSelection()
+                  : isLastStep
                     ? 'bg-green-600 hover:bg-green-700 text-white hover:scale-105'
                     : 'hover:bg-blue-600 hover:scale-105'
               }`}
               data-testid="button-next"
             >
-              {isLastStep && hasCurrentSelection() ? (
+              {isLastStep ? (
                 <>
                   완료
                   <Check className="w-4 h-4" />
