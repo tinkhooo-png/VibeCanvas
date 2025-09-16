@@ -11,6 +11,8 @@ interface SelectionContextType {
   isComplete: () => boolean;
   generateMarkdown: () => string;
   totalCategories: number;
+  projectDescription: string;
+  updateProjectDescription: (description: string) => void;
 }
 
 const SelectionContext = createContext<SelectionContextType | undefined>(undefined);
@@ -23,7 +25,8 @@ interface SelectionProviderProps {
 
 export function SelectionProvider({ children }: SelectionProviderProps) {
   const [selections, setSelections] = useState<Record<string, DesignSelection>>({});
-  const totalCategories = 7;
+  const [projectDescription, setProjectDescription] = useState<string>("");
+  const totalCategories = 8;
 
   // Load selections from localStorage on mount
   useEffect(() => {
@@ -32,6 +35,11 @@ export function SelectionProvider({ children }: SelectionProviderProps) {
       if (saved) {
         const parsedSelections = JSON.parse(saved);
         setSelections(parsedSelections);
+      }
+      
+      const savedDescription = localStorage.getItem(STORAGE_KEY + "-description");
+      if (savedDescription) {
+        setProjectDescription(savedDescription);
       }
     } catch (error) {
       console.error("Failed to load selections from localStorage:", error);
@@ -46,6 +54,15 @@ export function SelectionProvider({ children }: SelectionProviderProps) {
       console.error("Failed to save selections to localStorage:", error);
     }
   }, [selections]);
+
+  // Save project description to localStorage whenever it changes
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY + "-description", projectDescription);
+    } catch (error) {
+      console.error("Failed to save project description to localStorage:", error);
+    }
+  }, [projectDescription]);
 
   const updateSelection = async (category: string, value: string, title: string, description: string) => {
     setSelections(prev => ({
@@ -80,12 +97,18 @@ export function SelectionProvider({ children }: SelectionProviderProps) {
     });
   };
 
+  const updateProjectDescription = (description: string) => {
+    setProjectDescription(description);
+  };
+
   const getProgress = () => {
     return Object.keys(selections).length;
   };
 
   const getProgressPercentage = () => {
-    return (getProgress() / totalCategories) * 100;
+    // Progress is based on the 7 selectable categories, not including the description page
+    const selectableCategories = totalCategories - 1; // 7 categories
+    return (getProgress() / selectableCategories) * 100;
   };
 
   const isComplete = () => {
@@ -316,10 +339,15 @@ export function SelectionProvider({ children }: SelectionProviderProps) {
       }
     });
     
-    if (selectionCount < totalCategories) {
+    // Add project description if provided
+    if (projectDescription.trim()) {
+      markdown += `### 프로젝트 설명\n\n${projectDescription.trim()}\n\n`;
+    }
+    
+    if (selectionCount < totalCategories - 1) { // -1 because the last page is for description
       markdown += `\n### 💡 팁\n\n`;
       markdown += `현재 ${selectionCount}개의 카테고리를 선택했습니다. `;
-      markdown += `더 완성도 높은 디자인 시스템을 위해 나머지 ${totalCategories - selectionCount}개 카테고리도 선택해보세요!\n\n`;
+      markdown += `더 완성도 높은 디자인 시스템을 위해 나머지 ${totalCategories - 1 - selectionCount}개 카테고리도 선택해보세요!\n\n`;
     }
     
     return markdown;
@@ -333,7 +361,9 @@ export function SelectionProvider({ children }: SelectionProviderProps) {
     getProgressPercentage,
     isComplete,
     generateMarkdown,
-    totalCategories
+    totalCategories,
+    projectDescription,
+    updateProjectDescription
   };
 
   return (
