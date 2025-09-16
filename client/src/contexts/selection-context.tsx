@@ -23,7 +23,7 @@ interface SelectionProviderProps {
 
 export function SelectionProvider({ children }: SelectionProviderProps) {
   const [selections, setSelections] = useState<Record<string, DesignSelection>>({});
-  const totalCategories = 10;
+  const totalCategories = 7;
 
   // Load selections from localStorage on mount
   useEffect(() => {

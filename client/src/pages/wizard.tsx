@@ -29,7 +29,7 @@ function WizardPage() {
     // Validate step parameter
     const stepNumber = parseInt(step || "1", 10);
     
-    // If step is not a number or outside 1-10 range, redirect to step 1
+    // If step is not a number or outside valid range, redirect to step 1
     if (isNaN(stepNumber) || stepNumber < 1 || stepNumber > totalCategories) {
       setLocation("/wizard/1", { replace: true });
       return;
@@ -60,9 +60,9 @@ function WizardPage() {
   }
 
   // Check if current step has a selection
-  const hasCurrentSelection = useCallback(() => {
+  const hasCurrentSelection = () => {
     return !!selections[currentCategory?.id];
-  }, [selections, currentCategory]);
+  };
 
   // Check if previous button should be enabled
   const canGoBack = stepNumber > 1;
