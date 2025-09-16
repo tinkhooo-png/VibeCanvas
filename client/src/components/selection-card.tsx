@@ -15,11 +15,18 @@ interface SelectionCardProps {
   category: string;
   isSelected: boolean;
   onSelect: (category: string, value: string, title: string, description: string) => void;
+  onClearSelection: (category: string) => void;
 }
 
-export function SelectionCard({ option, category, isSelected, onSelect }: SelectionCardProps) {
+export function SelectionCard({ option, category, isSelected, onSelect, onClearSelection }: SelectionCardProps) {
   const handleClick = () => {
-    onSelect(category, option.id, option.title, option.description);
+    if (isSelected) {
+      // If already selected, clear the selection
+      onClearSelection(category);
+    } else {
+      // If not selected, make the selection
+      onSelect(category, option.id, option.title, option.description);
+    }
   };
 
   const getIconForMotionType = () => {
@@ -166,6 +173,18 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
           <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
           </svg>
+        </motion.div>
+      )}
+      
+      {/* Deselect hint for selected cards */}
+      {isSelected && (
+        <motion.div
+          className="absolute bottom-2 left-2 right-2 bg-sunset-500/90 text-white text-xs px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-center"
+          initial={{ opacity: 0, y: 5 }}
+          animate={{ opacity: 0, y: 0 }}
+          whileHover={{ opacity: 1 }}
+        >
+          다시 클릭하여 취소
         </motion.div>
       )}
     </motion.div>

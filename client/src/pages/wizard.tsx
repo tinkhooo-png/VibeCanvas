@@ -17,6 +17,7 @@ function WizardPage() {
   const {
     selections,
     updateSelection,
+    clearSelection,
     getProgress,
     getProgressPercentage,
     totalCategories,
@@ -219,6 +220,7 @@ function WizardPage() {
                     category={currentCategory.id}
                     isSelected={selections[currentCategory.id]?.value === option.id}
                     onSelect={updateSelection}
+                    onClearSelection={clearSelection}
                   />
                 ))}
               </div>
