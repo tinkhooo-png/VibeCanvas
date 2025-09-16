@@ -114,7 +114,7 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
     <motion.div
       className={`
         group cursor-pointer bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg
-        transition-all duration-300 border-2 overflow-hidden p-3 h-40
+        transition-all duration-300 border-2 overflow-hidden p-4 h-48 w-full max-w-sm
         ${isSelected 
           ? 'border-sunset-400 ring-2 ring-sunset-200 dark:ring-sunset-800 scale-[1.02]' 
           : 'border-gray-200 dark:border-gray-600 hover:border-sunset-300 dark:hover:border-sunset-600'
@@ -153,10 +153,6 @@ export function SelectionCard({ option, category, isSelected, onSelect }: Select
           {option.description}
         </p>
         
-        <div className="text-xs text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-700 rounded-md p-1.5">
-          <span className="font-semibold text-sunset-600 dark:text-sunset-400">추천: </span>
-          <span className="line-clamp-2">{option.recommendation}</span>
-        </div>
       </div>
       
       {/* Selection indicator */}

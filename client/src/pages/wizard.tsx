@@ -163,7 +163,7 @@ function WizardPage() {
 
       {/* Main Content */}
       <div className="pt-28 pb-20">
-        <div className="container mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-4">
           {/* Category Header */}
           <div className="text-center mb-12 pt-8">
             <h2 className="text-4xl font-bold text-gray-800 dark:text-white mb-4" data-testid="text-category-title">
@@ -175,7 +175,7 @@ function WizardPage() {
           </div>
           
           {/* Selection Cards Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3 md:gap-4 max-w-7xl mx-auto mb-16" data-testid="grid-selection-cards">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 justify-items-center mb-16" data-testid="grid-selection-cards">
             {currentCategory.options.map((option) => (
               <SelectionCard
                 key={option.id}
@@ -183,7 +183,6 @@ function WizardPage() {
                 category={currentCategory.id}
                 isSelected={selections[currentCategory.id]?.value === option.id}
                 onSelect={updateSelection}
-                data-testid={`card-option-${option.id}`}
               />
             ))}
           </div>

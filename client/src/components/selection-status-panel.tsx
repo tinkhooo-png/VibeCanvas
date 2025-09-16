@@ -74,8 +74,8 @@ export function SelectionStatusPanel({ className = "" }: SelectionStatusPanelPro
                     className={`
                       px-2 py-1 rounded-full text-xs font-medium transition-all duration-200 flex items-center space-x-1
                       ${isSelected 
-                        ? 'bg-sunset-500 text-white shadow-md' 
-                        : 'bg-gray-200 dark:bg-gray-600 text-gray-500 dark:text-gray-400 hover:bg-gray-300 dark:hover:bg-gray-500'
+                        ? 'bg-sunset-500 text-white shadow-md hover:bg-sunset-600' 
+                        : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 border border-gray-300 dark:border-gray-500'
                       }
                     `}
                     whileHover={{ scale: 1.05 }}
@@ -107,7 +107,7 @@ export function SelectionStatusPanel({ className = "" }: SelectionStatusPanelPro
                       w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center transition-all duration-200 flex-shrink-0
                       ${isSelected 
                         ? 'bg-sunset-500 text-white shadow-md' 
-                        : 'bg-gray-200 dark:bg-gray-600 text-gray-500 dark:text-gray-400'
+                        : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 border border-gray-300 dark:border-gray-500'
                       }
                     `}
                     whileHover={{ scale: 1.1 }}
