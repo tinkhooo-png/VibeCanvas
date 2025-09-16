@@ -7,9 +7,10 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { MarkdownModal } from "@/components/markdown-modal";
 import { SelectionStatusPanel } from "@/components/selection-status-panel";
 import { useSelection } from "@/hooks/use-selection";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { motion } from "framer-motion";
 
 function WizardPage() {
   const { step } = useParams<{ step: string }>();
@@ -107,6 +108,16 @@ function WizardPage() {
     setGeneratedMarkdown("");
   };
 
+  const handleFloatingMarkdown = () => {
+    try {
+      const markdown = generateMarkdown();
+      setGeneratedMarkdown(markdown);
+      setShowMarkdownModal(true);
+    } catch (error) {
+      console.error("Failed to generate markdown:", error);
+    }
+  };
+
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -168,6 +179,45 @@ function WizardPage() {
       <div className="fixed top-4 right-4 z-50">
         <ThemeToggle />
       </div>
+
+      {/* Floating Markdown Button */}
+      {getProgress() > 0 && (
+        <motion.div
+          className="fixed bottom-24 sm:bottom-28 right-6 z-50 group"
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.3 }}
+        >
+          <motion.button
+            onClick={handleFloatingMarkdown}
+            className="bg-sunset-500 hover:bg-sunset-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center focus-visible:ring-2 focus-visible:ring-sunset-300 focus-visible:outline-none"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            aria-label="현재 선택으로 마크다운 생성"
+            aria-describedby="floating-md-tooltip"
+            data-testid="floating-markdown-button"
+          >
+            {/* Button core */}
+            <div className="w-14 h-14 flex items-center justify-center">
+              <FileText className="w-6 h-6" />
+            </div>
+            
+            {/* Expandable text on hover and focus - CSS based for better UX */}
+            <div className="max-w-0 opacity-0 group-hover:max-w-[8rem] group-hover:opacity-100 group-focus-visible:max-w-[8rem] group-focus-visible:opacity-100 transition-all duration-300 overflow-hidden whitespace-nowrap">
+              <span className="px-4 text-sm font-medium">마크다운 생성</span>
+            </div>
+          </motion.button>
+          
+          {/* Tooltip */}
+          <div 
+            id="floating-md-tooltip"
+            role="tooltip"
+            className="absolute bottom-full right-0 mb-2 px-3 py-1 bg-gray-800 dark:bg-gray-700 text-white text-xs rounded-md opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 whitespace-nowrap pointer-events-none"
+          >
+            현재 선택사항으로 마크다운 생성
+          </div>
+        </motion.div>
+      )}
 
       {/* Main Content */}
       <div className="pt-28 pb-20">

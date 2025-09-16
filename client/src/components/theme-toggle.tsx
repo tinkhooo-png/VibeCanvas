@@ -1,4 +1,3 @@
-import { Moon, Sun } from 'lucide-react';
 import { useTheme } from './theme-provider';
 
 export function ThemeToggle() {
@@ -11,15 +10,13 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="fixed top-4 right-20 lg:right-96 z-50 p-3 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
+      className="fixed top-4 right-20 z-50 px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 focus-visible:ring-2 focus-visible:ring-sunset-300 focus-visible:outline-none"
       data-testid="theme-toggle"
-      aria-label="테마 변경"
+      aria-label={`${theme === 'dark' ? '라이트' : '다크'} 모드로 변경`}
     >
-      {theme === 'dark' ? (
-        <Sun className="h-5 w-5 text-yellow-500" />
-      ) : (
-        <Moon className="h-5 w-5 text-gray-600" />
-      )}
+      <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
+        {theme === 'dark' ? 'Light' : 'Dark'}
+      </span>
     </button>
   );
 }
