@@ -165,11 +165,11 @@ function WizardPage() {
       <div className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
         <div className="container mx-auto px-4 sm:px-6 py-3">
           <div className="flex items-center justify-between">
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white" data-testid="text-wizard-title">
+            <h1 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white truncate" data-testid="text-wizard-title">
               Vibe Canvas - 단계별 설정
             </h1>
-            <div className="text-sm text-gray-600 dark:text-white" data-testid="text-step-indicator">
-              {stepNumber}/{totalCategories} 단계
+            <div className="text-xs sm:text-sm text-gray-600 dark:text-white flex-shrink-0" data-testid="text-step-indicator">
+              {stepNumber}/{totalCategories}
             </div>
           </div>
         </div>
@@ -252,17 +252,17 @@ function WizardPage() {
           ) : currentCategory ? (
             <>
               {/* Category Header */}
-              <div className="text-center mb-12 pt-8">
-                <h2 className="text-4xl font-bold text-gray-800 dark:text-white mb-4" data-testid="text-category-title">
+              <div className="text-center mb-8 sm:mb-12 pt-6 sm:pt-8">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-800 dark:text-white mb-3 sm:mb-4" data-testid="text-category-title">
                   {currentCategory.id}. {currentCategory.title}
                 </h2>
-                <p className="text-gray-600 dark:text-white text-lg max-w-2xl mx-auto" data-testid="text-category-description">
+                <p className="text-gray-600 dark:text-white text-sm sm:text-base lg:text-lg max-w-2xl mx-auto px-4" data-testid="text-category-description">
                   {currentCategory.description}
                 </p>
               </div>
               
               {/* Selection Cards Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 justify-items-center mb-16" data-testid="grid-selection-cards">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 lg:gap-6 justify-items-center mb-12 sm:mb-16 px-4" data-testid="grid-selection-cards">
                 {currentCategory.options.map((option) => (
                   <SelectionCard
                     key={option.id}
@@ -297,28 +297,29 @@ function WizardPage() {
 
       {/* Navigation Footer */}
       <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-t border-gray-200 dark:border-gray-700">
-        <div className="container mx-auto px-4 sm:px-6 py-4">
-          <div className="flex items-center justify-between">
+        <div className="container mx-auto px-4 sm:px-6 py-3 sm:py-4">
+          <div className="flex items-center justify-between gap-2">
             <Button
               variant="outline"
               onClick={handlePrevious}
               disabled={!canGoBack}
               aria-disabled={!canGoBack}
               aria-label={canGoBack ? "이전 단계로 이동" : "첫 번째 단계입니다"}
-              className={`flex items-center gap-2 transition-all duration-200 ${
+              size="sm"
+              className={`flex items-center gap-1 sm:gap-2 transition-all duration-200 text-xs sm:text-sm px-2 sm:px-4 py-1 sm:py-2 ${
                 !canGoBack 
                   ? 'opacity-50 cursor-not-allowed' 
                   : 'hover:bg-gray-100 dark:hover:bg-gray-800 hover:scale-105'
               }`}
               data-testid="button-previous"
             >
-              <ArrowLeft className="w-4 h-4" />
-              이전
+              <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4" />
+              <span className="hidden sm:inline">이전</span>
             </Button>
             
-            <div className="text-center">
-              <p className="text-sm text-gray-600 dark:text-gray-300" data-testid="text-progress-status">
-                전체 진행률: {getProgress()}/{totalCategories - 1} 완료
+            <div className="text-center flex-1 max-w-32 sm:max-w-none">
+              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300" data-testid="text-progress-status">
+                <span className="hidden sm:inline">전체 진행률: </span>{getProgress()}/{totalCategories - 1}
               </p>
             </div>
             
@@ -331,7 +332,8 @@ function WizardPage() {
                   ? "마크다운 생성하기" 
                   : "다음 단계로 이동"
               }
-              className={`flex items-center gap-2 transition-all duration-200 ${
+              size="sm"
+              className={`flex items-center gap-1 sm:gap-2 transition-all duration-200 text-xs sm:text-sm px-2 sm:px-4 py-1 sm:py-2 ${
                 !(canGoNext || isLastStep)
                   ? 'opacity-50 cursor-not-allowed' 
                   : isLastStep
@@ -342,13 +344,14 @@ function WizardPage() {
             >
               {isLastStep ? (
                 <>
-                  완료
-                  <Check className="w-4 h-4" />
+                  <span className="hidden sm:inline">완료</span>
+                  <span className="sm:hidden">✓</span>
+                  <Check className="w-3 h-3 sm:w-4 sm:h-4" />
                 </>
               ) : (
                 <>
-                  다음
-                  <ArrowRight className="w-4 h-4" />
+                  <span className="hidden sm:inline">다음</span>
+                  <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
                 </>
               )}
             </Button>

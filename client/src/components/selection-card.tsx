@@ -121,7 +121,7 @@ export function SelectionCard({ option, category, isSelected, onSelect, onClearS
     <motion.div
       className={`
         group cursor-pointer bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg
-        transition-all duration-300 border-2 overflow-hidden p-4 h-48 w-full max-w-sm
+        transition-all duration-300 border-2 overflow-hidden p-3 sm:p-4 h-32 sm:h-36 lg:h-40 w-full max-w-xs sm:max-w-sm
         ${isSelected 
           ? 'border-sunset-400 ring-2 ring-sunset-200 dark:ring-sunset-800 scale-[1.02]' 
           : 'border-gray-200 dark:border-gray-600 hover:border-sunset-300 dark:hover:border-sunset-600'
@@ -138,7 +138,7 @@ export function SelectionCard({ option, category, isSelected, onSelect, onClearS
       {/* Icon */}
       <motion.div
         className={`
-          w-12 h-12 rounded-lg flex items-center justify-center mb-2 transition-all duration-200
+          w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-lg flex items-center justify-center mb-1 sm:mb-2 transition-all duration-200
           ${isSelected 
             ? 'bg-gradient-to-br from-sunset-100 to-sunset-200 dark:from-sunset-800 dark:to-sunset-700 border-2 border-sunset-400' 
             : 'bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700 border-2 border-gray-200 dark:border-gray-600 hover:border-sunset-300'
@@ -152,11 +152,11 @@ export function SelectionCard({ option, category, isSelected, onSelect, onClearS
       
       {/* Content */}
       <div className="flex-1">
-        <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-1 group-hover:text-sunset-600 dark:group-hover:text-sunset-400 transition-colors line-clamp-2">
+        <h3 className="text-xs sm:text-sm font-bold text-gray-900 dark:text-white mb-1 group-hover:text-sunset-600 dark:group-hover:text-sunset-400 transition-colors line-clamp-2">
           {option.title}
         </h3>
         
-        <p className="text-xs text-gray-600 dark:text-gray-300 mb-2 line-clamp-3">
+        <p className="text-[10px] sm:text-xs text-gray-600 dark:text-gray-300 mb-2 line-clamp-3">
           {option.description}
         </p>
         

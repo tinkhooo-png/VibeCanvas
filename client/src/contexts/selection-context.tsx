@@ -344,11 +344,6 @@ export function SelectionProvider({ children }: SelectionProviderProps) {
       markdown += `### 프로젝트 설명\n\n${projectDescription.trim()}\n\n`;
     }
     
-    if (selectionCount < totalCategories - 1) { // -1 because the last page is for description
-      markdown += `\n### 💡 팁\n\n`;
-      markdown += `현재 ${selectionCount}개의 카테고리를 선택했습니다. `;
-      markdown += `더 완성도 높은 디자인 시스템을 위해 나머지 ${totalCategories - 1 - selectionCount}개 카테고리도 선택해보세요!\n\n`;
-    }
     
     return markdown;
   };
