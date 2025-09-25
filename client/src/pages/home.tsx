@@ -307,20 +307,15 @@ export default function Home() {
             </p>
 
             {/* Project Description Input */}
-            <motion.div
-              className="max-w-2xl mx-auto mb-8"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-xl p-6 border border-gray-200/50 dark:border-gray-700/50 shadow-xl">
+            <div className="max-w-2xl mx-auto mb-8">
+              <div className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-xl p-6 border border-gray-200 dark:border-gray-700 shadow-lg">
                 <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-3 text-center">
                   어떤 사이트를 만들고 싶으신가요?
                 </h3>
                 <div className="space-y-3">
                   <Textarea
-                    value={projectDescription}
-                    onChange={(e) => updateProjectDescription(e.target.value)}
+                    value={projectDescription || ""}
+                    onChange={(e) => updateProjectDescription && updateProjectDescription(e.target.value)}
                     placeholder="예: 개인 포트폴리오 웹사이트를 만들고 싶습니다..."
                     className="min-h-24 text-sm sm:text-base leading-relaxed resize-none"
                     data-testid="textarea-home-project-description"
@@ -329,7 +324,16 @@ export default function Home() {
                     <span>선택사항: 나중에 수정할 수 있어요</span>
                     <div className="flex space-x-2">
                       <Button
-                        onClick={generateRandomDescription}
+                        onClick={() => {
+                          const examples = [
+                            "개인 포트폴리오 웹사이트를 만들고 싶습니다.",
+                            "온라인 쇼핑몰을 만들고 싶습니다.",
+                            "회사 홈페이지를 만들고 싶습니다.",
+                            "블로그 사이트를 만들고 싶습니다."
+                          ];
+                          const randomIndex = Math.floor(Math.random() * examples.length);
+                          updateProjectDescription && updateProjectDescription(examples[randomIndex]);
+                        }}
                         variant="ghost"
                         size="sm"
                         className="h-7 px-2 text-xs text-sunset-600 dark:text-sunset-400 hover:text-sunset-700 dark:hover:text-sunset-300"
@@ -338,23 +342,11 @@ export default function Home() {
                         <Shuffle className="w-3 h-3 mr-1" />
                         랜덤 생성
                       </Button>
-                      {previousProjectDescription && previousProjectDescription !== projectDescription && (
-                        <Button
-                          onClick={undoProjectDescription}
-                          variant="ghost"
-                          size="sm"
-                          className="h-7 px-2 text-xs text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300"
-                          data-testid="button-undo-description"
-                        >
-                          <RefreshCw className="w-3 h-3 mr-1 scale-x-[-1]" />
-                          되돌리기
-                        </Button>
-                      )}
                     </div>
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             <motion.button
               onClick={scrollToFirstSection}
