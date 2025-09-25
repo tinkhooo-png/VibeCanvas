@@ -7,10 +7,11 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { MarkdownModal } from "@/components/markdown-modal";
 import { SelectionStatusPanel } from "@/components/selection-status-panel";
 import { useSelection } from "@/hooks/use-selection";
-import { ArrowLeft, ArrowRight, Check, FileText } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, FileText, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { motion } from "framer-motion";
+import { projectExamples } from "@/data/project-examples";
 
 function WizardPage() {
   const { step } = useParams<{ step: string }>();
@@ -235,16 +236,44 @@ function WizardPage() {
               </div>
               
               <div className="max-w-4xl mx-auto">
-                <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-xl p-8 border border-gray-200 dark:border-gray-700">
+                <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-lg font-semibold text-gray-800 dark:text-white">프로젝트 설명</h3>
+                    <Button
+                      onClick={() => {
+                        const randomIndex = Math.floor(Math.random() * projectExamples.length);
+                        updateProjectDescription(projectExamples[randomIndex]);
+                      }}
+                      variant="outline"
+                      size="sm"
+                      className="h-8 px-3 text-xs text-sunset-600 dark:text-sunset-400 border-sunset-300 dark:border-sunset-600 hover:bg-sunset-50 dark:hover:bg-sunset-900"
+                      data-testid="button-wizard-random-description"
+                    >
+                      <RefreshCw className="w-3 h-3 mr-1" />
+                      랜덤 생성
+                    </Button>
+                  </div>
                   <Textarea
                     value={projectDescription}
                     onChange={(e) => updateProjectDescription(e.target.value)}
                     placeholder="예: 개인 포트폴리오 웹사이트를 만들고 싶습니다. UI/UX 디자이너로서 제 작업물들을 깔끔하게 보여주고, 연락처와 이력서도 함께 제공하고 싶어요. 모던하고 미니멀한 느낌으로 만들어주세요."
-                    className="min-h-40 text-base leading-relaxed"
+                    className="min-h-32 sm:min-h-40 text-sm sm:text-base leading-relaxed"
                     data-testid="textarea-project-description"
                   />
-                  <div className="mt-4 text-sm text-gray-500 dark:text-gray-400">
-                    선택사항: 빈칸으로 두어도 마크다운이 생성됩니다.
+                  <div className="mt-4 text-xs sm:text-sm text-gray-500 dark:text-gray-400 flex justify-between items-center">
+                    <span>선택사항: 빈칸으로 두어도 마크다운이 생성됩니다.</span>
+                    <div className="flex items-center space-x-2" aria-live="polite" aria-atomic="true">
+                      {projectDescription && (
+                        <span className="text-sunset-600 dark:text-sunset-400 font-medium">
+                          {projectDescription.length.toLocaleString()}자
+                        </span>
+                      )}
+                      {projectDescription.length > 500 && (
+                        <span className="text-amber-600 dark:text-amber-400 text-xs">
+                          충분히 상세해요!
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>

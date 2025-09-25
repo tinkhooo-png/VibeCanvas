@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Brush, ArrowDown, BarChart3 } from "lucide-react";
+import { Brush, ArrowDown, BarChart3, Shuffle, RefreshCw } from "lucide-react";
 import { Link } from "wouter";
 import { designCategories } from "@/data/design-options";
 import { SelectionCard } from "@/components/selection-card";
@@ -9,17 +9,24 @@ import { GenerateButton } from "@/components/generate-button";
 import { MarkdownModal } from "@/components/markdown-modal";
 import { SelectionSidebar } from "@/components/selection-sidebar";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
 import { useSelection } from "@/hooks/use-selection";
+
+import { projectExamples } from "@/data/project-examples";
 
 export default function Home() {
   const {
     selections,
     updateSelection,
+    clearSelection,
     getProgress,
     getProgressPercentage,
     isComplete,
     generateMarkdown,
-    totalCategories
+    totalCategories,
+    projectDescription,
+    updateProjectDescription
   } = useSelection();
 
   const [showModal, setShowModal] = useState(false);
@@ -31,6 +38,11 @@ export default function Home() {
       setGeneratedMarkdown(markdown);
       setShowModal(true);
     }
+  };
+
+  const generateRandomDescription = () => {
+    const randomIndex = Math.floor(Math.random() * projectExamples.length);
+    updateProjectDescription(projectExamples[randomIndex]);
   };
 
   const scrollToFirstSection = () => {
@@ -288,9 +300,45 @@ export default function Home() {
             <p className="text-xl sm:text-2xl md:text-3xl text-gray-700 dark:text-white mb-4 font-medium">
               AI를 위한 당신의 디자인 페르소나
             </p>
-            <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-white mb-12 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-white mb-8 max-w-2xl mx-auto">
               클릭으로 완성하세요 • Your Design Persona for AI, Crafted in Clicks
             </p>
+
+            {/* Project Description Input */}
+            <motion.div
+              className="max-w-2xl mx-auto mb-8"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-xl p-6 border border-gray-200/50 dark:border-gray-700/50 shadow-xl">
+                <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-3 text-center">
+                  어떤 사이트를 만들고 싶으신가요?
+                </h3>
+                <div className="space-y-3">
+                  <Textarea
+                    value={projectDescription}
+                    onChange={(e) => updateProjectDescription(e.target.value)}
+                    placeholder="예: 개인 포트폴리오 웹사이트를 만들고 싶습니다..."
+                    className="min-h-24 text-sm sm:text-base leading-relaxed resize-none"
+                    data-testid="textarea-home-project-description"
+                  />
+                  <div className="flex justify-between items-center text-xs text-gray-500 dark:text-gray-400">
+                    <span>선택사항: 나중에 수정할 수 있어요</span>
+                    <Button
+                      onClick={generateRandomDescription}
+                      variant="ghost"
+                      size="sm"
+                      className="h-7 px-2 text-xs text-sunset-600 dark:text-sunset-400 hover:text-sunset-700 dark:hover:text-sunset-300"
+                      data-testid="button-random-description"
+                    >
+                      <Shuffle className="w-3 h-3 mr-1" />
+                      랜덤 생성
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
 
             <motion.button
               onClick={scrollToFirstSection}
@@ -372,6 +420,7 @@ export default function Home() {
                   category={category.id}
                   isSelected={selections[category.id]?.value === option.id}
                   onSelect={updateSelection}
+                  onClearSelection={clearSelection}
                 />
               ))}
             </div>
