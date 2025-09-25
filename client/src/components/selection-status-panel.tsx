@@ -8,7 +8,7 @@ interface SelectionStatusPanelProps {
 }
 
 export function SelectionStatusPanel({ className = "" }: SelectionStatusPanelProps) {
-  const { selections, getProgress, totalCategories } = useSelection();
+  const { selections, getProgress, totalCategories, projectDescription } = useSelection();
   const [, setLocation] = useLocation();
 
   const progress = getProgress();
@@ -91,6 +91,28 @@ export function SelectionStatusPanel({ className = "" }: SelectionStatusPanelPro
                   </motion.button>
                 );
               })}
+              
+              {/* 8번 프로젝트 설명 버튼 */}
+              <motion.button
+                onClick={() => setLocation('/wizard/8')}
+                className={`
+                  px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 flex items-center space-x-1.5 min-w-fit
+                  ${projectDescription.trim() 
+                    ? 'bg-sunset-500 text-white shadow-md hover:bg-sunset-600' 
+                    : 'bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600'
+                  }
+                `}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                title={projectDescription.trim() ? "8. 프로젝트 설명: 작성됨" : "8. 프로젝트 설명 (선택사항)"}
+                aria-label={projectDescription.trim() ? "프로젝트 설명 작성됨. 클릭하여 수정" : "프로젝트 설명 작성하러 가기"}
+                data-testid="status-chip-8"
+              >
+                <span className="font-bold">8</span>
+                <span className="hidden lg:inline-block truncate max-w-32">
+                  {projectDescription.trim() ? '프로젝트 설명' : '설명'}
+                </span>
+              </motion.button>
             </div>
             
             {/* Mobile compact chips */}

@@ -25,7 +25,9 @@ function WizardPage() {
     totalCategories,
     generateMarkdown,
     projectDescription,
-    updateProjectDescription
+    updateProjectDescription,
+    previousProjectDescription,
+    undoProjectDescription
   } = useSelection();
 
   const [showMarkdownModal, setShowMarkdownModal] = useState(false);
@@ -239,19 +241,33 @@ function WizardPage() {
                 <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="text-lg font-semibold text-gray-800 dark:text-white">프로젝트 설명</h3>
-                    <Button
-                      onClick={() => {
-                        const randomIndex = Math.floor(Math.random() * projectExamples.length);
-                        updateProjectDescription(projectExamples[randomIndex]);
-                      }}
-                      variant="outline"
-                      size="sm"
-                      className="h-8 px-3 text-xs text-sunset-600 dark:text-sunset-400 border-sunset-300 dark:border-sunset-600 hover:bg-sunset-50 dark:hover:bg-sunset-900"
-                      data-testid="button-wizard-random-description"
-                    >
-                      <RefreshCw className="w-3 h-3 mr-1" />
-                      랜덤 생성
-                    </Button>
+                    <div className="flex space-x-2">
+                      <Button
+                        onClick={() => {
+                          const randomIndex = Math.floor(Math.random() * projectExamples.length);
+                          updateProjectDescription(projectExamples[randomIndex]);
+                        }}
+                        variant="outline"
+                        size="sm"
+                        className="h-8 px-3 text-xs text-sunset-600 dark:text-sunset-400 border-sunset-300 dark:border-sunset-600 hover:bg-sunset-50 dark:hover:bg-sunset-900"
+                        data-testid="button-wizard-random-description"
+                      >
+                        <RefreshCw className="w-3 h-3 mr-1" />
+                        랜덤 생성
+                      </Button>
+                      {previousProjectDescription && previousProjectDescription !== projectDescription && (
+                        <Button
+                          onClick={undoProjectDescription}
+                          variant="outline"
+                          size="sm"
+                          className="h-8 px-3 text-xs text-amber-600 dark:text-amber-400 border-amber-300 dark:border-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900"
+                          data-testid="button-wizard-undo-description"
+                        >
+                          <RefreshCw className="w-3 h-3 mr-1 scale-x-[-1]" />
+                          되돌리기
+                        </Button>
+                      )}
+                    </div>
                   </div>
                   <Textarea
                     value={projectDescription}

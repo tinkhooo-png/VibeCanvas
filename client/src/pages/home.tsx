@@ -26,7 +26,9 @@ export default function Home() {
     generateMarkdown,
     totalCategories,
     projectDescription,
-    updateProjectDescription
+    updateProjectDescription,
+    previousProjectDescription,
+    undoProjectDescription
   } = useSelection();
 
   const [showModal, setShowModal] = useState(false);
@@ -325,16 +327,30 @@ export default function Home() {
                   />
                   <div className="flex justify-between items-center text-xs text-gray-500 dark:text-gray-400">
                     <span>선택사항: 나중에 수정할 수 있어요</span>
-                    <Button
-                      onClick={generateRandomDescription}
-                      variant="ghost"
-                      size="sm"
-                      className="h-7 px-2 text-xs text-sunset-600 dark:text-sunset-400 hover:text-sunset-700 dark:hover:text-sunset-300"
-                      data-testid="button-random-description"
-                    >
-                      <Shuffle className="w-3 h-3 mr-1" />
-                      랜덤 생성
-                    </Button>
+                    <div className="flex space-x-2">
+                      <Button
+                        onClick={generateRandomDescription}
+                        variant="ghost"
+                        size="sm"
+                        className="h-7 px-2 text-xs text-sunset-600 dark:text-sunset-400 hover:text-sunset-700 dark:hover:text-sunset-300"
+                        data-testid="button-random-description"
+                      >
+                        <Shuffle className="w-3 h-3 mr-1" />
+                        랜덤 생성
+                      </Button>
+                      {previousProjectDescription && previousProjectDescription !== projectDescription && (
+                        <Button
+                          onClick={undoProjectDescription}
+                          variant="ghost"
+                          size="sm"
+                          className="h-7 px-2 text-xs text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300"
+                          data-testid="button-undo-description"
+                        >
+                          <RefreshCw className="w-3 h-3 mr-1 scale-x-[-1]" />
+                          되돌리기
+                        </Button>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>

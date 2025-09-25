@@ -13,6 +13,8 @@ interface SelectionContextType {
   totalCategories: number;
   projectDescription: string;
   updateProjectDescription: (description: string) => void;
+  previousProjectDescription: string;
+  undoProjectDescription: () => void;
 }
 
 const SelectionContext = createContext<SelectionContextType | undefined>(undefined);
@@ -26,6 +28,7 @@ interface SelectionProviderProps {
 export function SelectionProvider({ children }: SelectionProviderProps) {
   const [selections, setSelections] = useState<Record<string, DesignSelection>>({});
   const [projectDescription, setProjectDescription] = useState<string>("");
+  const [previousProjectDescription, setPreviousProjectDescription] = useState<string>("");
   const totalCategories = 8;
 
   // Load selections from localStorage on mount
@@ -98,7 +101,16 @@ export function SelectionProvider({ children }: SelectionProviderProps) {
   };
 
   const updateProjectDescription = (description: string) => {
+    setPreviousProjectDescription(projectDescription); // Save current before updating
     setProjectDescription(description);
+  };
+
+  const undoProjectDescription = () => {
+    if (previousProjectDescription !== projectDescription) {
+      const temp = projectDescription;
+      setProjectDescription(previousProjectDescription);
+      setPreviousProjectDescription(temp);
+    }
   };
 
   const getProgress = () => {
@@ -358,7 +370,9 @@ export function SelectionProvider({ children }: SelectionProviderProps) {
     generateMarkdown,
     totalCategories,
     projectDescription,
-    updateProjectDescription
+    updateProjectDescription,
+    previousProjectDescription,
+    undoProjectDescription
   };
 
   return (
