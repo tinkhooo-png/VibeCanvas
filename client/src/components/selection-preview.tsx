@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { User, Mail, Github, Linkedin, ExternalLink, ShoppingCart, Star, MessageCircle, ThumbsUp, Play, Pause, Heart, Eye, Calendar, BarChart3, TrendingUp, Camera, Circle, Square, Triangle, Zap, Flower, Palette, Gem, Sparkles, ChevronLeft, ChevronRight, ChevronDown, Menu, MousePointer, ArrowUp, ArrowDown } from "lucide-react";
+import { User, Mail, Github, Linkedin, ExternalLink, ShoppingCart, Star, MessageCircle, ThumbsUp, Play, Pause, Heart, Eye, Calendar, BarChart3, TrendingUp, Camera, Circle, Square, Triangle, Zap, Flower, Palette, Gem, Sparkles, ChevronLeft, ChevronRight, ChevronDown, Menu, MousePointer, ArrowUp, ArrowDown, Grid, AlignJustify, Filter } from "lucide-react";
 import { useState, useEffect } from "react";
 
 interface SelectionPreviewProps {
@@ -2166,6 +2166,418 @@ function InteractivePreview() {
   );
 }
 
+// Menu Bar preview component  
+function MenuBarPreview() {
+  const [activeMenuItem, setActiveMenuItem] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const menuItems = ["홈", "소개", "서비스", "포트폴리오", "연락처"];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPlaying) {
+        setActiveMenuItem((prev) => (prev + 1) % menuItems.length);
+      }
+    }, 1500);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  return (
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header with controls */}
+      <div className="bg-blue-50 dark:bg-blue-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-blue-200 dark:border-blue-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <motion.div 
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-blue-500 rounded-sm flex items-center justify-center"
+              animate={{ x: [0, 2, -2, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            >
+              <Menu className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+            </motion.div>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">메뉴 바형 사이트</span>
+          </div>
+          
+          <button 
+            onClick={() => setIsPlaying(!isPlaying)}
+            className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-blue-500 text-white text-xs rounded-lg hover:bg-blue-600"
+          >
+            {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Menu Bar Demo */}
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20">
+        {/* Top Menu Bar */}
+        <div className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 px-3 sm:px-6 py-2 sm:py-3">
+          <div className="flex items-center justify-between">
+            <div className="font-bold text-sm sm:text-lg text-blue-600 dark:text-blue-400">LOGO</div>
+            <div className="flex space-x-2 sm:space-x-6">
+              {menuItems.map((item, index) => (
+                <motion.div
+                  key={item}
+                  className={`text-xs sm:text-sm cursor-pointer px-2 py-1 rounded transition-all ${
+                    activeMenuItem === index 
+                      ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30' 
+                      : 'text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400'
+                  }`}
+                  animate={activeMenuItem === index ? { scale: [1, 1.05, 1] } : {}}
+                  transition={{ duration: 0.3 }}
+                >
+                  {item}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Content Area */}
+        <div className="flex flex-col items-center justify-center h-[calc(100%-60px)] p-4 sm:p-8">
+          <motion.div
+            key={activeMenuItem}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="text-center"
+          >
+            <h2 className="text-lg sm:text-2xl font-bold text-gray-800 dark:text-white mb-2">
+              {menuItems[activeMenuItem]} 페이지
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+              상단 메뉴를 클릭하면 바로 이동할 수 있어요
+            </p>
+          </motion.div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Bento Menu preview component  
+function BentoMenuPreview() {
+  const [hoveredCard, setHoveredCard] = useState(-1);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const cards = [
+    { title: "홈", icon: "🏠", color: "#3b82f6" },
+    { title: "갤러리", icon: "🖼️", color: "#10b981" },
+    { title: "소개", icon: "👤", color: "#f59e0b" },
+    { title: "블로그", icon: "📝", color: "#ef4444" },
+    { title: "연락", icon: "📞", color: "#8b5cf6" },
+    { title: "서비스", icon: "⚡", color: "#06b6d4" }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPlaying) {
+        setHoveredCard((prev) => (prev + 1) % cards.length);
+      }
+    }, 1200);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  return (
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-green-50 dark:bg-green-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-green-200 dark:border-green-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <motion.div 
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-green-500 rounded-sm flex items-center justify-center"
+              animate={{ rotate: [0, 90, 180, 270, 360] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+            >
+              <Grid className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+            </motion.div>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">벤토 메뉴형 사이트</span>
+          </div>
+          
+          <button 
+            onClick={() => setIsPlaying(!isPlaying)}
+            className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-green-500 text-white text-xs rounded-lg hover:bg-green-600"
+          >
+            {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Bento Grid */}
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] p-3 sm:p-6 bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-4 h-full">
+          {cards.map((card, index) => (
+            <motion.div
+              key={card.title}
+              className="rounded-lg p-3 sm:p-4 cursor-pointer transition-all duration-300 flex flex-col items-center justify-center text-center shadow-sm"
+              style={{ 
+                backgroundColor: hoveredCard === index ? card.color + '20' : '#ffffff',
+                borderColor: hoveredCard === index ? card.color : '#e5e7eb'
+              }}
+              animate={hoveredCard === index ? { 
+                scale: [1, 1.05, 1],
+                boxShadow: [
+                  '0 1px 3px rgba(0,0,0,0.1)',
+                  '0 10px 25px rgba(0,0,0,0.15)',
+                  '0 1px 3px rgba(0,0,0,0.1)'
+                ]
+              } : {}}
+              transition={{ duration: 0.6 }}
+            >
+              <div className="text-2xl sm:text-3xl mb-1 sm:mb-2">{card.icon}</div>
+              <div className="text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300">
+                {card.title}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+        
+        <motion.div 
+          className="text-center mt-2 sm:mt-4 text-xs text-gray-500"
+          animate={{ opacity: [1, 0.5, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          💡 각 블록을 클릭해서 메뉴 이동
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+// Hamburger Menu preview component  
+function HamburgerMenuPreview() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const menuItems = ["홈", "소개", "서비스", "갤러리", "연락처"];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPlaying) {
+        setIsMenuOpen((prev) => !prev);
+      }
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  return (
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-purple-50 dark:bg-purple-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-purple-200 dark:border-purple-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <motion.div 
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-purple-500 rounded-sm flex items-center justify-center"
+              animate={{ rotateY: [0, 180, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              <AlignJustify className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+            </motion.div>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">햄버거 메뉴형 사이트</span>
+          </div>
+          
+          <button 
+            onClick={() => setIsPlaying(!isPlaying)}
+            className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-purple-500 text-white text-xs rounded-lg hover:bg-purple-600"
+          >
+            {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Hamburger Demo */}
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 relative">
+        {/* Top Bar with Hamburger */}
+        <div className="bg-white dark:bg-gray-800 shadow-sm px-3 sm:px-6 py-2 sm:py-3 flex items-center justify-between">
+          <div className="font-bold text-sm sm:text-lg text-purple-600 dark:text-purple-400">LOGO</div>
+          <motion.button
+            className="w-6 h-6 sm:w-8 sm:h-8 flex flex-col justify-center items-center space-y-1"
+            animate={isMenuOpen ? { rotate: 90 } : { rotate: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <motion.div 
+              className="w-4 h-0.5 sm:w-5 sm:h-0.5 bg-gray-600 dark:bg-gray-300 rounded"
+              animate={isMenuOpen ? { rotate: 45, y: 1.5 } : { rotate: 0, y: 0 }}
+            />
+            <motion.div 
+              className="w-4 h-0.5 sm:w-5 sm:h-0.5 bg-gray-600 dark:bg-gray-300 rounded"
+              animate={isMenuOpen ? { opacity: 0 } : { opacity: 1 }}
+            />
+            <motion.div 
+              className="w-4 h-0.5 sm:w-5 sm:h-0.5 bg-gray-600 dark:bg-gray-300 rounded"
+              animate={isMenuOpen ? { rotate: -45, y: -1.5 } : { rotate: 0, y: 0 }}
+            />
+          </motion.button>
+        </div>
+
+        {/* Main Content */}
+        <div className="flex items-center justify-center h-[calc(100%-60px)] p-4 sm:p-8">
+          <div className="text-center">
+            <h2 className="text-lg sm:text-2xl font-bold text-gray-800 dark:text-white mb-2">
+              메인 콘텐츠 영역
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+              햄버거 메뉴로 공간을 효율적으로 활용
+            </p>
+          </div>
+        </div>
+
+        {/* Slide Menu */}
+        <AnimatePresence>
+          {isMenuOpen && (
+            <>
+              <motion.div
+                className="absolute inset-0 bg-black bg-opacity-30"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+              />
+              <motion.div
+                className="absolute top-0 right-0 w-48 sm:w-64 h-full bg-white dark:bg-gray-800 shadow-2xl"
+                initial={{ x: "100%" }}
+                animate={{ x: 0 }}
+                exit={{ x: "100%" }}
+                transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              >
+                <div className="p-4 sm:p-6">
+                  <div className="text-sm sm:text-lg font-bold text-gray-800 dark:text-white mb-4 sm:mb-6">메뉴</div>
+                  <div className="space-y-3 sm:space-y-4">
+                    {menuItems.map((item, index) => (
+                      <motion.div
+                        key={item}
+                        className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 cursor-pointer hover:text-purple-600 dark:hover:text-purple-400 transition-colors"
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: index * 0.1 }}
+                      >
+                        {item}
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+// Filter Menu preview component  
+function FilterMenuPreview() {
+  const [selectedFilter, setSelectedFilter] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const filters = ["전체", "디자인", "개발", "마케팅", "사진"];
+  const items = [
+    { title: "웹사이트 디자인", category: 1, color: "#3b82f6" },
+    { title: "모바일 앱 개발", category: 2, color: "#10b981" },
+    { title: "브랜드 마케팅", category: 3, color: "#f59e0b" },
+    { title: "제품 사진촬영", category: 4, color: "#ef4444" },
+    { title: "UI/UX 디자인", category: 1, color: "#8b5cf6" },
+    { title: "백엔드 개발", category: 2, color: "#06b6d4" }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPlaying) {
+        setSelectedFilter((prev) => (prev + 1) % filters.length);
+      }
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  const filteredItems = selectedFilter === 0 ? items : items.filter(item => item.category === selectedFilter);
+
+  return (
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-orange-50 dark:bg-orange-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-orange-200 dark:border-orange-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <motion.div 
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-orange-500 rounded-sm flex items-center justify-center"
+              animate={{ scale: [1, 1.2, 1] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            >
+              <Filter className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+            </motion.div>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">도너 메뉴형 사이트</span>
+          </div>
+          
+          <button 
+            onClick={() => setIsPlaying(!isPlaying)}
+            className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-orange-500 text-white text-xs rounded-lg hover:bg-orange-600"
+          >
+            {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Filter Demo */}
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] bg-gradient-to-br from-orange-50 to-amber-50 dark:from-orange-900/20 dark:to-amber-900/20">
+        {/* Filter Bar */}
+        <div className="bg-white dark:bg-gray-800 shadow-sm px-3 sm:px-6 py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
+          <div className="flex flex-wrap gap-1 sm:gap-2">
+            {filters.map((filter, index) => (
+              <motion.button
+                key={filter}
+                className={`px-2 sm:px-3 py-1 text-xs sm:text-sm rounded-full transition-all ${
+                  selectedFilter === index
+                    ? 'bg-orange-500 text-white'
+                    : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-orange-100 dark:hover:bg-orange-900/30'
+                }`}
+                animate={selectedFilter === index ? { scale: [1, 1.05, 1] } : {}}
+                transition={{ duration: 0.3 }}
+              >
+                {filter}
+              </motion.button>
+            ))}
+          </div>
+        </div>
+
+        {/* Filtered Content */}
+        <div className="p-3 sm:p-6">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selectedFilter}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3"
+            >
+              {filteredItems.map((item, index) => (
+                <motion.div
+                  key={`${selectedFilter}-${index}`}
+                  className="bg-white dark:bg-gray-800 rounded-lg p-3 sm:p-4 shadow-sm border border-gray-200 dark:border-gray-700"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  <div 
+                    className="w-full h-12 sm:h-16 rounded mb-2 flex items-center justify-center text-white text-xs sm:text-sm font-medium"
+                    style={{ backgroundColor: item.color }}
+                  >
+                    {item.title}
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <motion.div 
+          className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-xs text-gray-500 text-center"
+          animate={{ opacity: [1, 0.5, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          💡 필터로 원하는 콘텐츠만 선별
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
 const previewComponents: Record<string, React.ComponentType> = {
   portfolio: PortfolioPreview,
   store: StorePreview,
@@ -2184,7 +2596,11 @@ const previewComponents: Record<string, React.ComponentType> = {
   scroll: ScrollPreview,
   blog: BlogPreview,
   slide: SlidePreview,
-  interactive: InteractivePreview
+  interactive: InteractivePreview,
+  "menu-bar": MenuBarPreview,
+  "bento-menu": BentoMenuPreview,
+  "hamburger-menu": HamburgerMenuPreview,
+  "filter-menu": FilterMenuPreview
 };
 
 export function SelectionPreview({ optionId, title }: SelectionPreviewProps) {
