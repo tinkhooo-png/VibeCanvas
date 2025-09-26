@@ -2578,6 +2578,442 @@ function FilterMenuPreview() {
   );
 }
 
+// Grid Layout preview component  
+function GridPreview() {
+  const [currentView, setCurrentView] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const gridItems = [
+    { title: "기사 1", type: "article", color: "#3b82f6", size: "large" },
+    { title: "사진 1", type: "image", color: "#10b981", size: "medium" },
+    { title: "광고", type: "ad", color: "#f59e0b", size: "small" },
+    { title: "기사 2", type: "article", color: "#ef4444", size: "medium" },
+    { title: "사진 2", type: "image", color: "#8b5cf6", size: "large" },
+    { title: "뉴스", type: "news", color: "#06b6d4", size: "small" },
+    { title: "기사 3", type: "article", color: "#84cc16", size: "medium" },
+    { title: "사진 3", type: "image", color: "#f97316", size: "small" }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPlaying) {
+        setCurrentView((prev) => (prev + 1) % 3); // 3 different grid arrangements
+      }
+    }, 2500);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  return (
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-blue-50 dark:bg-blue-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-blue-200 dark:border-blue-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <motion.div 
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-blue-500 rounded-sm flex items-center justify-center"
+              animate={{ rotate: [0, 90, 180, 270, 360] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+            >
+              <Grid className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+            </motion.div>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">격자형 레이아웃</span>
+          </div>
+          
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <div className="text-xs text-gray-600 dark:text-gray-400">
+              배치 {currentView + 1}/3
+            </div>
+            <button 
+              onClick={() => setIsPlaying(!isPlaying)}
+              className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-blue-500 text-white text-xs rounded-lg hover:bg-blue-600"
+            >
+              {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+              <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Grid Demo */}
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] p-3 sm:p-6 bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentView}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.05 }}
+            transition={{ duration: 0.6 }}
+            className="grid gap-2 sm:gap-3 h-full"
+            style={{
+              gridTemplateColumns: currentView === 0 
+                ? 'repeat(3, 1fr)' 
+                : currentView === 1 
+                ? '2fr 1fr 1fr' 
+                : '1fr 2fr 1fr',
+              gridTemplateRows: 'repeat(3, 1fr)'
+            }}
+          >
+            {gridItems.slice(0, 6).map((item, index) => (
+              <motion.div
+                key={`${currentView}-${index}`}
+                className="rounded-lg p-2 sm:p-3 text-white text-center flex flex-col justify-center shadow-sm"
+                style={{ 
+                  backgroundColor: item.color,
+                  gridColumn: currentView === 0 && index === 0 ? 'span 2' : 
+                             currentView === 1 && index === 1 ? 'span 1' :
+                             currentView === 2 && index === 2 ? 'span 2' : 'span 1',
+                  gridRow: currentView === 1 && index === 0 ? 'span 2' : 
+                          currentView === 2 && index === 1 ? 'span 2' : 'span 1'
+                }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <div className="text-xs sm:text-sm font-semibold">{item.title}</div>
+                <div className="text-xs opacity-75 mt-1">{item.type}</div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
+        
+        <motion.div 
+          className="text-center mt-2 sm:mt-4 text-xs text-gray-500"
+          animate={{ opacity: [1, 0.5, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          📐 잡지 스타일의 유연한 격자 배치
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+// Card Layout preview component  
+function CardPreview() {
+  const [flippedCard, setFlippedCard] = useState(-1);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const cards = [
+    { title: "프로젝트 A", subtitle: "웹 디자인", color: "#3b82f6", icon: "🎨" },
+    { title: "프로젝트 B", subtitle: "모바일 앱", color: "#10b981", icon: "📱" },
+    { title: "프로젝트 C", subtitle: "브랜딩", color: "#f59e0b", icon: "✨" },
+    { title: "프로젝트 D", subtitle: "사진", color: "#ef4444", icon: "📸" },
+    { title: "프로젝트 E", subtitle: "영상", color: "#8b5cf6", icon: "🎬" },
+    { title: "프로젝트 F", subtitle: "일러스트", color: "#06b6d4", icon: "🖌️" }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPlaying) {
+        setFlippedCard((prev) => (prev + 1) % cards.length);
+      }
+    }, 1800);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  return (
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-green-50 dark:bg-green-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-green-200 dark:border-green-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <motion.div 
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-green-500 rounded-sm flex items-center justify-center"
+              animate={{ scale: [1, 1.1, 1] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              <Square className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+            </motion.div>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">카드형 레이아웃</span>
+          </div>
+          
+          <button 
+            onClick={() => setIsPlaying(!isPlaying)}
+            className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-green-500 text-white text-xs rounded-lg hover:bg-green-600"
+          >
+            {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Card Demo */}
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] p-3 sm:p-6 bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-4 h-full">
+          {cards.map((card, index) => (
+            <motion.div
+              key={card.title}
+              className="relative rounded-lg shadow-sm cursor-pointer overflow-hidden"
+              style={{ 
+                backgroundColor: flippedCard === index ? card.color : '#ffffff',
+                transformStyle: 'preserve-3d'
+              }}
+              animate={flippedCard === index ? { 
+                rotateY: [0, 180, 360],
+                scale: [1, 1.05, 1]
+              } : {}}
+              transition={{ duration: 1.5 }}
+            >
+              {/* Front of card */}
+              <div className="h-full p-2 sm:p-4 flex flex-col justify-center items-center text-center">
+                <div className="text-2xl sm:text-3xl mb-1 sm:mb-2">{card.icon}</div>
+                <div className={`text-xs sm:text-sm font-semibold mb-1 ${
+                  flippedCard === index ? 'text-white' : 'text-gray-800 dark:text-gray-200'
+                }`}>
+                  {card.title}
+                </div>
+                <div className={`text-xs ${
+                  flippedCard === index ? 'text-white/80' : 'text-gray-500 dark:text-gray-400'
+                }`}>
+                  {card.subtitle}
+                </div>
+              </div>
+              
+              {/* Highlight effect */}
+              {flippedCard === index && (
+                <motion.div
+                  className="absolute inset-0 bg-white bg-opacity-20 rounded-lg"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: [0, 1, 0] }}
+                  transition={{ duration: 1.5 }}
+                />
+              )}
+            </motion.div>
+          ))}
+        </div>
+        
+        <motion.div 
+          className="text-center mt-2 sm:mt-4 text-xs text-gray-500"
+          animate={{ opacity: [1, 0.5, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          🃏 카드 스타일로 정보를 깔끔하게 정리
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+// Fullscreen Layout preview component  
+function FullscreenPreview() {
+  const [currentSection, setCurrentSection] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const sections = [
+    { title: "웅장한 시작", subtitle: "임팩트 있는 첫 화면", color: "#3b82f6", bg: "from-blue-600 to-purple-600" },
+    { title: "몰입감 있는 콘텐츠", subtitle: "화면을 가득 채운 경험", color: "#10b981", bg: "from-green-600 to-blue-600" },
+    { title: "강렬한 마무리", subtitle: "기억에 남는 결말", color: "#f59e0b", bg: "from-orange-600 to-red-600" }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPlaying) {
+        setCurrentSection((prev) => (prev + 1) % sections.length);
+      }
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  return (
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-purple-50 dark:bg-purple-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-purple-200 dark:border-purple-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <motion.div 
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-purple-500 rounded-sm flex items-center justify-center"
+              animate={{ scale: [1, 1.3, 1] }}
+              transition={{ duration: 3, repeat: Infinity }}
+            >
+              <Square className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+            </motion.div>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">풀스크린 레이아웃</span>
+          </div>
+          
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <div className="text-xs text-gray-600 dark:text-gray-400">
+              섹션 {currentSection + 1}/{sections.length}
+            </div>
+            <button 
+              onClick={() => setIsPlaying(!isPlaying)}
+              className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-purple-500 text-white text-xs rounded-lg hover:bg-purple-600"
+            >
+              {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+              <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Fullscreen Demo */}
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] relative overflow-hidden">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentSection}
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            transition={{ duration: 1 }}
+            className={`absolute inset-0 bg-gradient-to-br ${sections[currentSection].bg} flex flex-col items-center justify-center text-white text-center p-4 sm:p-8`}
+          >
+            <motion.h1
+              className="text-lg sm:text-3xl font-bold mb-2 sm:mb-4"
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.3 }}
+            >
+              {sections[currentSection].title}
+            </motion.h1>
+            
+            <motion.p
+              className="text-xs sm:text-lg opacity-90"
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.5 }}
+            >
+              {sections[currentSection].subtitle}
+            </motion.p>
+
+            {/* Decorative elements */}
+            <motion.div
+              className="absolute top-4 right-4 w-16 h-16 sm:w-24 sm:h-24 border border-white/30 rounded-full"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            />
+            
+            <motion.div
+              className="absolute bottom-4 left-4 w-8 h-8 sm:w-12 sm:h-12 bg-white/20 rounded-lg"
+              animate={{ 
+                scale: [1, 1.2, 1],
+                rotate: [0, 90, 0]
+              }}
+              transition={{ duration: 4, repeat: Infinity }}
+            />
+          </motion.div>
+        </AnimatePresence>
+        
+        <motion.div 
+          className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-xs text-white/70 text-center"
+          animate={{ opacity: [1, 0.5, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          🖥️ 화면 전체를 활용한 임팩트
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+// Center Layout preview component  
+function CenterPreview() {
+  const [contentType, setContentType] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const contentTypes = [
+    { type: "text", title: "깔끔한 텍스트", content: "중요한 내용만 중앙에", icon: "📝" },
+    { type: "image", title: "포커스 이미지", content: "시선을 집중시키는 비주얼", icon: "🖼️" },
+    { type: "form", title: "간단한 폼", content: "사용자의 입력을 받는 공간", icon: "📋" }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPlaying) {
+        setContentType((prev) => (prev + 1) % contentTypes.length);
+      }
+    }, 2200);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  return (
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-yellow-50 dark:bg-yellow-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-yellow-200 dark:border-yellow-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <motion.div 
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-yellow-500 rounded-sm flex items-center justify-center"
+              animate={{ x: [0, 5, 0, -5, 0] }}
+              transition={{ duration: 3, repeat: Infinity }}
+            >
+              <Circle className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+            </motion.div>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">가운데 정렬 레이아웃</span>
+          </div>
+          
+          <button 
+            onClick={() => setIsPlaying(!isPlaying)}
+            className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-yellow-500 text-white text-xs rounded-lg hover:bg-yellow-600"
+          >
+            {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Center Demo */}
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] bg-gradient-to-br from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 flex items-center justify-center p-4 sm:p-8">
+        <div className="w-full max-w-xs sm:max-w-md">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={contentType}
+              initial={{ opacity: 0, y: 30, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -30, scale: 1.1 }}
+              transition={{ duration: 0.8 }}
+              className="bg-white dark:bg-gray-800 rounded-lg p-4 sm:p-6 shadow-lg text-center"
+            >
+              <motion.div
+                className="text-3xl sm:text-4xl mb-2 sm:mb-4"
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ delay: 0.2, type: "spring" }}
+              >
+                {contentTypes[contentType].icon}
+              </motion.div>
+              
+              <motion.h3
+                className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-white mb-1 sm:mb-2"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4 }}
+              >
+                {contentTypes[contentType].title}
+              </motion.h3>
+              
+              <motion.p
+                className="text-xs sm:text-sm text-gray-600 dark:text-gray-300"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.6 }}
+              >
+                {contentTypes[contentType].content}
+              </motion.p>
+
+              {/* Interactive elements based on content type */}
+              {contentType === 2 && (
+                <motion.div
+                  className="mt-3 sm:mt-4 space-y-2"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.8 }}
+                >
+                  <div className="w-full h-6 sm:h-8 bg-gray-100 dark:bg-gray-700 rounded"></div>
+                  <div className="w-full h-6 sm:h-8 bg-gray-100 dark:bg-gray-700 rounded"></div>
+                  <div className="w-1/2 h-6 sm:h-8 bg-yellow-400 rounded mx-auto"></div>
+                </motion.div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        
+        <motion.div 
+          className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-xs text-gray-500 text-center"
+          animate={{ opacity: [1, 0.5, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          🎯 콘텐츠에 집중하는 중앙 배치
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
 const previewComponents: Record<string, React.ComponentType> = {
   portfolio: PortfolioPreview,
   store: StorePreview,
@@ -2600,7 +3036,11 @@ const previewComponents: Record<string, React.ComponentType> = {
   "menu-bar": MenuBarPreview,
   "bento-menu": BentoMenuPreview,
   "hamburger-menu": HamburgerMenuPreview,
-  "filter-menu": FilterMenuPreview
+  "filter-menu": FilterMenuPreview,
+  grid: GridPreview,
+  card: CardPreview,
+  fullscreen: FullscreenPreview,
+  center: CenterPreview
 };
 
 export function SelectionPreview({ optionId, title }: SelectionPreviewProps) {
