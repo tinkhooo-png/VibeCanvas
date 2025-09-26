@@ -161,7 +161,7 @@ function WizardPage() {
   }, [handlePrevious, handleNext, canGoBack, canGoNext, isLastStep, hasCurrentSelection]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-sunset-50 via-white to-gold-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900" data-testid="wizard-page">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-purple-900 dark:to-blue-900" data-testid="wizard-page">
       <ProgressBar progress={getProgressPercentage()} />
       
       {/* Fixed Header Bar */}
@@ -200,7 +200,7 @@ function WizardPage() {
         >
           <motion.button
             onClick={handleFloatingMarkdown}
-            className="bg-sunset-500 hover:bg-sunset-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center focus-visible:ring-2 focus-visible:ring-sunset-300 focus-visible:outline-none"
+            className="bg-purple-500 hover:bg-purple-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center focus-visible:ring-2 focus-visible:ring-purple-300 focus-visible:outline-none"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             aria-label="현재 선택으로 마크다운 생성"
@@ -245,7 +245,7 @@ function WizardPage() {
               </div>
               
               <div className="max-w-4xl mx-auto">
-                <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700">
+                <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-gray-200/50 dark:border-gray-700/50 shadow-2xl shadow-purple-500/10">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="text-lg font-semibold text-gray-800 dark:text-white">프로젝트 설명</h3>
                     <div className="flex space-x-2">
@@ -256,7 +256,7 @@ function WizardPage() {
                         }}
                         variant="outline"
                         size="sm"
-                        className="h-8 px-3 text-xs text-sunset-600 dark:text-sunset-400 border-sunset-300 dark:border-sunset-600 hover:bg-sunset-50 dark:hover:bg-sunset-900"
+                        className="h-8 px-3 text-xs text-purple-600 dark:text-purple-400 border-purple-300 dark:border-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900"
                         data-testid="button-wizard-random-description"
                       >
                         <RefreshCw className="w-3 h-3 mr-1" />
@@ -287,7 +287,7 @@ function WizardPage() {
                     <span>선택사항: 빈칸으로 두어도 마크다운이 생성됩니다.</span>
                     <div className="flex items-center space-x-2" aria-live="polite" aria-atomic="true">
                       {projectDescription && (
-                        <span className="text-sunset-600 dark:text-sunset-400 font-medium">
+                        <span className="text-purple-600 dark:text-purple-400 font-medium">
                           {projectDescription.length.toLocaleString()}자
                         </span>
                       )}
