@@ -6,6 +6,7 @@ import { ProgressBar } from "@/components/progress-bar";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { MarkdownModal } from "@/components/markdown-modal";
 import { SelectionStatusPanel } from "@/components/selection-status-panel";
+import { SelectionPreview } from "@/components/selection-preview";
 import { useSelection } from "@/hooks/use-selection";
 import { ArrowLeft, ArrowRight, Check, FileText, RefreshCw, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -327,20 +328,12 @@ function WizardPage() {
                 ))}
               </div>
 
-              {/* Selection Status */}
+              {/* Selection Preview */}
               {selections[currentCategory.id] && (
-                <div className="max-w-4xl mx-auto mb-8">
-                  <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-xl p-6 border border-gray-200 dark:border-gray-700">
-                    <div className="text-center">
-                      <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-2" data-testid="text-selected-title">
-                        선택됨: {selections[currentCategory.id].title}
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300" data-testid="text-selected-description">
-                        {selections[currentCategory.id].description}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                <SelectionPreview
+                  optionId={selections[currentCategory.id].value}
+                  title={selections[currentCategory.id].title}
+                />
               )}
             </>
           ) : null}
