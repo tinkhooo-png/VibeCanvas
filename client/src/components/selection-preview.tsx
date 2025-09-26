@@ -3014,6 +3014,477 @@ function CenterPreview() {
   );
 }
 
+// Parallax Effect preview component  
+function ParallaxPreview() {
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPlaying) {
+        setScrollProgress((prev) => (prev + 0.5) % 100);
+      }
+    }, 50);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  return (
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-indigo-50 dark:bg-indigo-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-indigo-200 dark:border-indigo-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <motion.div 
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-indigo-500 rounded-sm flex items-center justify-center"
+              animate={{ y: [0, -3, 0, 3, 0] }}
+              transition={{ duration: 3, repeat: Infinity }}
+            >
+              <ArrowUp className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+            </motion.div>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">패럴랙스 스크롤</span>
+          </div>
+          
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <div className="text-xs text-gray-600 dark:text-gray-400">
+              스크롤 {Math.round(scrollProgress)}%
+            </div>
+            <button 
+              onClick={() => setIsPlaying(!isPlaying)}
+              className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-indigo-500 text-white text-xs rounded-lg hover:bg-indigo-600"
+              data-testid="button-parallax-play-pause"
+            >
+              {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+              <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Parallax Demo */}
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] relative overflow-hidden bg-gradient-to-b from-sky-400 to-blue-600">
+        {/* Background Layer (moves slower) */}
+        <motion.div 
+          className="absolute inset-0 bg-gradient-to-b from-purple-400 to-pink-400"
+          style={{
+            y: scrollProgress * -0.3
+          }}
+        >
+          <div className="absolute top-4 right-4 text-4xl sm:text-6xl opacity-30">🌄</div>
+          <div className="absolute top-12 left-4 text-2xl sm:text-4xl opacity-40">☁️</div>
+          <div className="absolute bottom-8 right-8 text-3xl sm:text-5xl opacity-35">🌊</div>
+        </motion.div>
+
+        {/* Middle Layer (normal speed) */}
+        <motion.div 
+          className="absolute inset-0 flex items-center justify-center"
+          style={{
+            y: scrollProgress * -0.6
+          }}
+        >
+          <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 sm:p-8 text-white text-center">
+            <h2 className="text-lg sm:text-2xl font-bold mb-2">패럴랙스 효과</h2>
+            <p className="text-xs sm:text-sm opacity-90">서로 다른 속도로 움직이는 레이어들</p>
+          </div>
+        </motion.div>
+
+        {/* Foreground Layer (moves faster) */}
+        <motion.div 
+          className="absolute bottom-0 left-0 right-0 h-16 sm:h-24 bg-gradient-to-t from-black/30 to-transparent"
+          style={{
+            y: scrollProgress * -1
+          }}
+        >
+          <div className="absolute bottom-2 left-4 text-lg sm:text-2xl">🌿</div>
+          <div className="absolute bottom-3 right-8 text-xl sm:text-3xl">🦋</div>
+        </motion.div>
+
+        {/* Scroll Indicator */}
+        <div className="absolute right-2 sm:right-4 top-1/2 transform -translate-y-1/2">
+          <div className="w-1 h-16 sm:h-24 bg-white/30 rounded-full overflow-hidden">
+            <motion.div
+              className="w-full bg-white rounded-full"
+              style={{
+                height: `${scrollProgress}%`
+              }}
+            />
+          </div>
+        </div>
+        
+        <motion.div 
+          className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-xs text-white/70 text-center"
+          animate={{ opacity: [1, 0.5, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          📜 다층 스크롤로 입체감 연출
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+// Interaction Button Effect preview component  
+function InteractionButtonPreview() {
+  const [hoveredButton, setHoveredButton] = useState(-1);
+  const [clickedButton, setClickedButton] = useState(-1);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const buttons = [
+    { label: "호버 효과", color: "#3b82f6", effect: "hover" },
+    { label: "클릭 반응", color: "#10b981", effect: "click" },
+    { label: "리플 효과", color: "#f59e0b", effect: "ripple" },
+    { label: "모프 버튼", color: "#ef4444", effect: "morph" }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPlaying) {
+        const randomButton = Math.floor(Math.random() * buttons.length);
+        setHoveredButton(randomButton);
+        setTimeout(() => {
+          setClickedButton(randomButton);
+          setTimeout(() => {
+            setClickedButton(-1);
+            setHoveredButton(-1);
+          }, 500);
+        }, 800);
+      }
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  return (
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-emerald-50 dark:bg-emerald-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-emerald-200 dark:border-emerald-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <motion.div 
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-emerald-500 rounded-sm flex items-center justify-center"
+              animate={{ scale: [1, 1.2, 1], rotate: [0, 5, -5, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              <MousePointer className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+            </motion.div>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">인터랙션 버튼</span>
+          </div>
+          
+          <button 
+            onClick={() => setIsPlaying(!isPlaying)}
+            className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-emerald-500 text-white text-xs rounded-lg hover:bg-emerald-600"
+            data-testid="button-interaction-play-pause"
+          >
+            {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Button Demo */}
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] p-3 sm:p-6 bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6 h-full">
+          {buttons.map((button, index) => (
+            <motion.div
+              key={button.label}
+              className="flex items-center justify-center"
+            >
+              <motion.button
+                className="relative px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold text-white text-xs sm:text-sm overflow-hidden cursor-pointer shadow-lg"
+                style={{ backgroundColor: button.color }}
+                animate={hoveredButton === index ? {
+                  scale: [1, 1.05, 1.02],
+                  boxShadow: [
+                    '0 4px 6px rgba(0,0,0,0.1)',
+                    '0 20px 25px rgba(0,0,0,0.25)',
+                    '0 10px 15px rgba(0,0,0,0.15)'
+                  ]
+                } : clickedButton === index ? {
+                  scale: [1, 0.95, 1.05, 1],
+                  rotateX: [0, -10, 10, 0]
+                } : {}}
+                transition={{ duration: 0.6, type: "spring" }}
+                data-testid={`button-demo-${index}`}
+              >
+                {button.label}
+                
+                {/* Ripple Effect */}
+                {clickedButton === index && button.effect === "ripple" && (
+                  <motion.div
+                    className="absolute inset-0 bg-white rounded-lg"
+                    initial={{ scale: 0, opacity: 0.5 }}
+                    animate={{ scale: 2, opacity: 0 }}
+                    transition={{ duration: 0.6 }}
+                  />
+                )}
+                
+                {/* Hover Glow */}
+                {hoveredButton === index && button.effect === "hover" && (
+                  <motion.div
+                    className="absolute inset-0 bg-white/20 rounded-lg"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: [0, 1, 0] }}
+                    transition={{ duration: 1.5 }}
+                  />
+                )}
+                
+                {/* Morph Effect */}
+                {(hoveredButton === index || clickedButton === index) && button.effect === "morph" && (
+                  <motion.div
+                    className="absolute inset-0 border-2 border-white/50 rounded-lg"
+                    animate={{
+                      borderRadius: ["0.5rem", "2rem", "0.5rem"],
+                      scale: [1, 1.1, 1]
+                    }}
+                    transition={{ duration: 1 }}
+                  />
+                )}
+              </motion.button>
+            </motion.div>
+          ))}
+        </div>
+        
+        <motion.div 
+          className="text-center mt-2 sm:mt-4 text-xs text-gray-500"
+          animate={{ opacity: [1, 0.5, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          🎮 다양한 버튼 인터랙션 효과
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+// Smooth Transition Effect preview component  
+function SmoothTransitionPreview() {
+  const [currentPage, setCurrentPage] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const pages = [
+    { title: "홈페이지", subtitle: "시작하는 곳", color: "from-blue-500 to-purple-600", icon: "🏠" },
+    { title: "소개페이지", subtitle: "우리에 대해", color: "from-green-500 to-blue-500", icon: "👋" },
+    { title: "서비스", subtitle: "제공하는 것", color: "from-orange-500 to-red-500", icon: "⚡" },
+    { title: "연락처", subtitle: "소통하는 곳", color: "from-purple-500 to-pink-500", icon: "📞" }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPlaying) {
+        setCurrentPage((prev) => (prev + 1) % pages.length);
+      }
+    }, 2500);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  return (
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-pink-50 dark:bg-pink-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-pink-200 dark:border-pink-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <motion.div 
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-pink-500 rounded-sm flex items-center justify-center"
+              animate={{ rotateY: [0, 180, 360] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+            </motion.div>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">자연스러운 페이지 전환</span>
+          </div>
+          
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <div className="text-xs text-gray-600 dark:text-gray-400">
+              {pages[currentPage].title}
+            </div>
+            <button 
+              onClick={() => setIsPlaying(!isPlaying)}
+              className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-pink-500 text-white text-xs rounded-lg hover:bg-pink-600"
+              data-testid="button-transition-play-pause"
+            >
+              {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+              <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Transition Demo */}
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] relative overflow-hidden">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentPage}
+            initial={{ x: 300, opacity: 0, rotateY: 15 }}
+            animate={{ x: 0, opacity: 1, rotateY: 0 }}
+            exit={{ x: -300, opacity: 0, rotateY: -15 }}
+            transition={{ 
+              duration: 1.2, 
+              ease: [0.4, 0, 0.2, 1],
+              type: "spring",
+              stiffness: 100
+            }}
+            className={`absolute inset-0 bg-gradient-to-br ${pages[currentPage].color} flex flex-col items-center justify-center text-white`}
+          >
+            <motion.div
+              initial={{ scale: 0, rotate: 180 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ delay: 0.3, duration: 0.8, type: "spring" }}
+              className="text-4xl sm:text-6xl mb-3 sm:mb-6"
+            >
+              {pages[currentPage].icon}
+            </motion.div>
+            
+            <motion.h1
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.5, duration: 0.6 }}
+              className="text-xl sm:text-3xl font-bold mb-1 sm:mb-2"
+            >
+              {pages[currentPage].title}
+            </motion.h1>
+            
+            <motion.p
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.7, duration: 0.6 }}
+              className="text-sm sm:text-lg opacity-90"
+            >
+              {pages[currentPage].subtitle}
+            </motion.p>
+
+            {/* Page Dots */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1 }}
+              className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2"
+            >
+              {pages.map((_, index) => (
+                <div
+                  key={index}
+                  className={`w-2 h-2 rounded-full transition-all ${
+                    index === currentPage ? 'bg-white' : 'bg-white/40'
+                  }`}
+                />
+              ))}
+            </motion.div>
+          </motion.div>
+        </AnimatePresence>
+        
+        <motion.div 
+          className="absolute bottom-2 right-4 text-xs text-white/70 text-center"
+          animate={{ opacity: [1, 0.5, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          🎬 부드러운 페이지 전환
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+// Minimal Effect preview component  
+function MinimalPreview() {
+  const [focusedElement, setFocusedElement] = useState(-1);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const elements = [
+    { type: "title", text: "깔끔한 제목", position: "top" },
+    { type: "text", text: "간결한 설명", position: "center" },
+    { type: "button", text: "단순한 버튼", position: "bottom" }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPlaying) {
+        setFocusedElement((prev) => (prev + 1) % (elements.length + 1) - 1);
+      }
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  return (
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-6 py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <motion.div 
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-gray-500 rounded-sm flex items-center justify-center"
+              animate={{ opacity: [1, 0.5, 1] }}
+              transition={{ duration: 4, repeat: Infinity }}
+            >
+              <Circle className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+            </motion.div>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">미니멀 효과</span>
+          </div>
+          
+          <button 
+            onClick={() => setIsPlaying(!isPlaying)}
+            className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-gray-500 text-white text-xs rounded-lg hover:bg-gray-600"
+            data-testid="button-minimal-play-pause"
+          >
+            {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Minimal Demo */}
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] bg-gradient-to-br from-gray-50 to-slate-100 dark:from-gray-900 dark:to-slate-800 flex flex-col items-center justify-center p-6 sm:p-12 space-y-6 sm:space-y-8">
+        {elements.map((element, index) => (
+          <motion.div
+            key={element.type}
+            className="text-center"
+            animate={{
+              opacity: focusedElement === -1 ? 1 : focusedElement === index ? 1 : 0.3,
+              scale: focusedElement === index ? 1.05 : 1,
+              y: focusedElement === index ? -5 : 0
+            }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            {element.type === "title" && (
+              <h1 className="text-lg sm:text-2xl font-light text-gray-800 dark:text-gray-200 tracking-wide">
+                {element.text}
+              </h1>
+            )}
+            
+            {element.type === "text" && (
+              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 max-w-xs leading-relaxed">
+                {element.text}
+              </p>
+            )}
+            
+            {element.type === "button" && (
+              <motion.button
+                className="px-4 sm:px-6 py-2 border border-gray-300 dark:border-gray-600 text-xs sm:text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-300 rounded-sm"
+                whileHover={{ borderColor: "#6b7280" }}
+                whileTap={{ scale: 0.98 }}
+              >
+                {element.text}
+              </motion.button>
+            )}
+            
+            {/* Subtle focus indicator */}
+            {focusedElement === index && (
+              <motion.div
+                className="absolute -inset-2 border border-gray-300 dark:border-gray-600 rounded-sm"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 0.3, scale: 1 }}
+                exit={{ opacity: 0, scale: 1.2 }}
+                transition={{ duration: 0.5 }}
+              />
+            )}
+          </motion.div>
+        ))}
+        
+        <motion.div 
+          className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-xs text-gray-400 text-center"
+          animate={{ opacity: [1, 0.3, 1] }}
+          transition={{ duration: 3, repeat: Infinity }}
+        >
+          ✨ 절제된 우아함
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
 const previewComponents: Record<string, React.ComponentType> = {
   portfolio: PortfolioPreview,
   store: StorePreview,
@@ -3040,7 +3511,11 @@ const previewComponents: Record<string, React.ComponentType> = {
   grid: GridPreview,
   card: CardPreview,
   fullscreen: FullscreenPreview,
-  center: CenterPreview
+  center: CenterPreview,
+  parallax: ParallaxPreview,
+  "interaction-button": InteractionButtonPreview,
+  "smooth-transition": SmoothTransitionPreview,
+  minimal: MinimalPreview
 };
 
 export function SelectionPreview({ optionId, title }: SelectionPreviewProps) {
