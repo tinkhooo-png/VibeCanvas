@@ -32,7 +32,7 @@ export function SelectionStatusPanel({ className = "" }: SelectionStatusPanelPro
             {/* Progress indicator */}
             <div className="flex items-center space-x-3">
               <div className="flex items-center space-x-2">
-                <div className="w-2 h-2 rounded-full bg-gradient-to-r from-sunset-500 to-gold-400" />
+                <div className="w-2 h-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-400" />
                 <span className="text-sm font-medium text-gray-700 dark:text-white">
                   진행률: {progress}/{totalCategories}
                 </span>
@@ -41,7 +41,7 @@ export function SelectionStatusPanel({ className = "" }: SelectionStatusPanelPro
               {/* Progress bar */}
               <div className="w-24 bg-gray-200 dark:bg-gray-600 rounded-full h-2">
                 <motion.div
-                  className="h-2 bg-gradient-to-r from-sunset-500 to-gold-400 rounded-full"
+                  className="h-2 bg-gradient-to-r from-purple-500 to-pink-400 rounded-full"
                   initial={{ width: 0 }}
                   animate={{ width: `${progressPercentage}%` }}
                   transition={{ duration: 0.5 }}
@@ -74,7 +74,7 @@ export function SelectionStatusPanel({ className = "" }: SelectionStatusPanelPro
                     className={`
                       px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 flex items-center space-x-1.5 min-w-fit
                       ${isSelected 
-                        ? 'bg-sunset-500 text-white shadow-md hover:bg-sunset-600' 
+                        ? 'bg-purple-500 text-white shadow-md hover:bg-purple-600' 
                         : 'bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600'
                       }
                     `}
@@ -98,7 +98,7 @@ export function SelectionStatusPanel({ className = "" }: SelectionStatusPanelPro
                 className={`
                   px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 flex items-center space-x-1.5 min-w-fit
                   ${projectDescription.trim() 
-                    ? 'bg-sunset-500 text-white shadow-md hover:bg-sunset-600' 
+                    ? 'bg-purple-500 text-white shadow-md hover:bg-purple-600' 
                     : 'bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600'
                   }
                 `}
@@ -128,7 +128,7 @@ export function SelectionStatusPanel({ className = "" }: SelectionStatusPanelPro
                     className={`
                       w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center transition-all duration-200 flex-shrink-0
                       ${isSelected 
-                        ? 'bg-sunset-500 text-white shadow-md' 
+                        ? 'bg-purple-500 text-white shadow-md' 
                         : 'bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-600'
                       }
                     `}
