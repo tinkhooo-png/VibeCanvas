@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { User, Mail, Github, Linkedin, ExternalLink, ShoppingCart, Star, MessageCircle, ThumbsUp, Play, Pause, Heart, Eye, Calendar, BarChart3, TrendingUp, Camera } from "lucide-react";
+import { User, Mail, Github, Linkedin, ExternalLink, ShoppingCart, Star, MessageCircle, ThumbsUp, Play, Pause, Heart, Eye, Calendar, BarChart3, TrendingUp, Camera, Circle, Square, Triangle, Zap, Flower, Palette, Gem, Sparkles } from "lucide-react";
 import { useState, useEffect } from "react";
 
 interface SelectionPreviewProps {
@@ -566,13 +566,1088 @@ function PortfolioPreview() {
   );
 }
 
+// Simple design preview component
+function SimplePreview() {
+  const [currentSection, setCurrentSection] = useState(0);
+  const sections = ["홈", "소개", "서비스", "연락"];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSection((prev) => (prev + 1) % sections.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="w-full aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-white dark:bg-gray-900 px-8 py-4 border-b border-gray-100 dark:border-gray-800">
+        <div className="flex items-center justify-between">
+          <div className="w-2 h-2 bg-black dark:bg-white rounded-full"></div>
+          <div className="flex space-x-12 text-sm text-gray-600 dark:text-gray-400">
+            {sections.map((section, i) => (
+              <span 
+                key={section}
+                className={`cursor-pointer transition-colors ${
+                  currentSection === i ? 'text-black dark:text-white font-medium' : 'hover:text-gray-800 dark:hover:text-gray-200'
+                }`}
+              >
+                {section}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="h-[calc(100%-64px)] bg-white dark:bg-gray-900">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentSection}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.6 }}
+            className="h-full flex flex-col justify-center items-center text-center px-16"
+          >
+            <motion.div
+              className="w-16 h-16 border border-gray-300 dark:border-gray-600 rounded-sm mb-8"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+            >
+              <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-600"></div>
+            </motion.div>
+            <h1 className="text-3xl font-light text-black dark:text-white mb-6 tracking-wide">
+              {sections[currentSection] === "홈" && "미니멀 디자인"}
+              {sections[currentSection] === "소개" && "심플한 아름다움"}
+              {sections[currentSection] === "서비스" && "깔끔한 구성"}
+              {sections[currentSection] === "연락" && "간단한 소통"}
+            </h1>
+            <p className="text-sm text-gray-500 dark:text-gray-500 max-w-md leading-relaxed">
+              {sections[currentSection] === "홈" && "필요한 것만 담은 깔끔한 웹사이트"}
+              {sections[currentSection] === "소개" && "불필요한 장식을 제거한 순수한 콘텐츠"}
+              {sections[currentSection] === "서비스" && "명확하고 직관적인 정보 전달"}
+              {sections[currentSection] === "연락" && "effortless@minimal.com"}
+            </p>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+// Colorful design preview component
+function ColorfulPreview() {
+  const [isAnimating, setIsAnimating] = useState(true);
+  const colors = ["#FF6B6B", "#4ECDC4", "#45B7D1", "#96CEB4", "#FFEAA7", "#DDA0DD"];
+  const [currentColorIndex, setCurrentColorIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isAnimating) {
+        setCurrentColorIndex((prev) => (prev + 1) % colors.length);
+      }
+    }, 1500);
+    return () => clearInterval(interval);
+  }, [isAnimating]);
+
+  return (
+    <div className="w-full aspect-video bg-white rounded-lg overflow-hidden shadow-lg border border-gray-200">
+      {/* Header */}
+      <div className="px-6 py-3 border-b border-gray-200" style={{ backgroundColor: colors[currentColorIndex] + "20" }}>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <motion.div 
+              className="w-6 h-6 rounded-full"
+              style={{ backgroundColor: colors[currentColorIndex] }}
+              animate={{ scale: [1, 1.2, 1] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            >
+              <Palette className="w-4 h-4 text-white m-1" />
+            </motion.div>
+            <span className="text-sm font-bold text-gray-800">컬러풀 웹사이트</span>
+          </div>
+          <button 
+            onClick={() => setIsAnimating(!isAnimating)}
+            className="flex items-center space-x-1 px-3 py-1 text-xs rounded-full text-white"
+            style={{ backgroundColor: colors[currentColorIndex] }}
+          >
+            {isAnimating ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span>{isAnimating ? '일시정지' : '재생'}</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="h-[calc(100%-56px)] p-6" style={{ backgroundColor: colors[currentColorIndex] + "10" }}>
+        <div className="grid grid-cols-3 gap-6 h-full">
+          {/* Left Panel */}
+          <div className="space-y-4">
+            <motion.div 
+              className="h-24 rounded-xl p-4 text-white flex items-center justify-center font-bold"
+              style={{ backgroundColor: colors[(currentColorIndex + 1) % colors.length] }}
+              whileHover={{ scale: 1.05 }}
+            >
+              활기찬 헤더
+            </motion.div>
+            <motion.div 
+              className="h-16 rounded-xl p-3 text-white flex items-center justify-center text-sm"
+              style={{ backgroundColor: colors[(currentColorIndex + 2) % colors.length] }}
+              whileHover={{ scale: 1.05 }}
+            >
+              생동감 넘치는 카드
+            </motion.div>
+          </div>
+
+          {/* Center Panel */}
+          <div className="flex flex-col justify-center items-center">
+            <motion.div
+              className="w-24 h-24 rounded-full mb-4 flex items-center justify-center"
+              style={{ backgroundColor: colors[currentColorIndex] }}
+              animate={isAnimating ? { rotate: 360, scale: [1, 1.1, 1] } : {}}
+              transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+            >
+              <span className="text-2xl">🎨</span>
+            </motion.div>
+            <h2 className="text-xl font-bold text-gray-800 mb-2">다채로운 경험</h2>
+            <p className="text-sm text-gray-600 text-center">
+              밝고 즐거운 색상으로<br />
+              방문자의 시선을 사로잡습니다
+            </p>
+          </div>
+
+          {/* Right Panel */}
+          <div className="space-y-3">
+            {colors.slice(0, 4).map((color, i) => (
+              <motion.div
+                key={i}
+                className="h-8 rounded-lg flex items-center justify-center text-white text-xs font-medium"
+                style={{ backgroundColor: color }}
+                initial={{ width: 0 }}
+                animate={{ width: '100%' }}
+                transition={{ delay: i * 0.3, duration: 0.8 }}
+                whileHover={{ scale: 1.02 }}
+              >
+                색상 요소 {i + 1}
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Retro design preview component
+function RetroPreview() {
+  const [currentLine, setCurrentLine] = useState(0);
+  const [isTyping, setIsTyping] = useState(true);
+  const lines = ["RETRO WEBSITE", "EST. 1985", "VINTAGE DESIGN", "CLASSIC STYLE"];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isTyping) {
+        setCurrentLine((prev) => (prev + 1) % lines.length);
+      }
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isTyping]);
+
+  return (
+    <div className="w-full aspect-video bg-black rounded-lg overflow-hidden shadow-lg border border-gray-700" style={{ backgroundColor: '#1a1a1a' }}>
+      {/* Header */}
+      <div className="px-6 py-3 border-b border-yellow-600" style={{ backgroundColor: '#2d2d00', borderColor: '#ffeb3b' }}>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <div className="w-6 h-6 bg-yellow-500 rounded-sm flex items-center justify-center">
+              <span className="text-xs font-bold text-black">R</span>
+            </div>
+            <span className="text-sm font-bold text-yellow-400 font-mono">RETRO.COM</span>
+          </div>
+          <button 
+            onClick={() => setIsTyping(!isTyping)}
+            className="flex items-center space-x-1 px-3 py-1 bg-yellow-500 text-black text-xs rounded font-mono"
+          >
+            {isTyping ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span>{isTyping ? 'PAUSE' : 'PLAY'}</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="h-[calc(100%-56px)] flex">
+        {/* Left Side - Terminal Style */}
+        <div className="flex-1 p-6" style={{ backgroundColor: '#0f0f0f' }}>
+          <div className="border-2 border-green-500 h-full p-4 font-mono">
+            <div className="text-green-400 text-xs mb-4">
+              <span className="animate-pulse">█</span> SYSTEM LOADING...
+            </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentLine}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="text-green-400 font-mono text-lg mb-4"
+              >
+                <motion.span
+                  initial={{ width: 0 }}
+                  animate={{ width: 'auto' }}
+                  transition={{ duration: 1, ease: "linear" }}
+                  className="inline-block overflow-hidden whitespace-nowrap"
+                >
+                  &gt; {lines[currentLine]}
+                </motion.span>
+                <motion.span
+                  animate={{ opacity: [1, 0] }}
+                  transition={{ duration: 0.8, repeat: Infinity }}
+                  className="text-green-400"
+                >
+                  _
+                </motion.span>
+              </motion.div>
+            </AnimatePresence>
+            <div className="space-y-2 text-green-400 text-xs">
+              <div>WELCOME TO THE PAST</div>
+              <div>LOADING NOSTALGIA.EXE...</div>
+              <div>PIXEL ART ACTIVATED</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Side - Retro Graphics */}
+        <div className="w-48 p-4" style={{ backgroundColor: '#1a0033', background: 'linear-gradient(45deg, #1a0033, #330066)' }}>
+          <div className="h-full flex flex-col justify-center items-center">
+            <motion.div
+              className="grid grid-cols-4 gap-1 mb-6"
+              animate={isTyping ? { rotate: [0, 90, 180, 270, 360] } : {}}
+              transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+            >
+              {Array.from({ length: 16 }).map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="w-3 h-3"
+                  style={{ 
+                    backgroundColor: i % 2 === 0 ? '#ff00ff' : '#00ffff'
+                  }}
+                  animate={isTyping ? { 
+                    scale: [1, 1.2, 1],
+                    backgroundColor: [
+                      i % 2 === 0 ? '#ff00ff' : '#00ffff',
+                      i % 2 === 0 ? '#ffff00' : '#ff0000',
+                      i % 2 === 0 ? '#ff00ff' : '#00ffff'
+                    ]
+                  } : {}}
+                  transition={{ 
+                    duration: 1,
+                    repeat: Infinity,
+                    delay: i * 0.1
+                  }}
+                />
+              ))}
+            </motion.div>
+            <div className="text-center">
+              <div className="text-yellow-400 font-mono text-xs mb-2">RETRO</div>
+              <div className="text-pink-500 font-mono text-xs">VIBES</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Futuristic design preview component
+function FuturisticPreview() {
+  const [isScanning, setIsScanning] = useState(true);
+  const [scanLine, setScanLine] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isScanning) {
+        setScanLine((prev) => (prev + 1) % 100);
+      }
+    }, 50);
+    return () => clearInterval(interval);
+  }, [isScanning]);
+
+  return (
+    <div className="w-full aspect-video bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-cyan-500/30">
+      {/* Header */}
+      <div className="px-6 py-3 border-b border-cyan-500/30 bg-gray-800/50 backdrop-blur-sm">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <motion.div 
+              className="w-6 h-6 bg-cyan-500 rounded-sm flex items-center justify-center"
+              animate={{ boxShadow: ['0 0 0 0 rgba(6, 182, 212, 0.7)', '0 0 0 10px rgba(6, 182, 212, 0)'] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            >
+              <Zap className="w-4 h-4 text-black" />
+            </motion.div>
+            <span className="text-sm font-bold text-cyan-400 font-mono">CYBER.NET</span>
+          </div>
+          <button 
+            onClick={() => setIsScanning(!isScanning)}
+            className="flex items-center space-x-1 px-3 py-1 bg-cyan-500 text-black text-xs rounded font-mono hover:bg-cyan-400"
+          >
+            {isScanning ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span>{isScanning ? 'PAUSE' : 'SCAN'}</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="h-[calc(100%-56px)] flex relative">
+        {/* Scanning Line Effect */}
+        {isScanning && (
+          <motion.div
+            className="absolute w-full h-0.5 bg-gradient-to-r from-transparent via-cyan-400 to-transparent z-10"
+            style={{ top: `${scanLine}%` }}
+            animate={{ opacity: [0, 1, 0] }}
+            transition={{ duration: 0.5, repeat: Infinity }}
+          />
+        )}
+
+        {/* Left Panel - Tech Interface */}
+        <div className="flex-1 p-6 bg-gradient-to-br from-gray-900 to-gray-800">
+          <div className="grid grid-cols-2 gap-4 h-full">
+            <div className="space-y-4">
+              <motion.div
+                className="bg-gray-800 border border-cyan-500/30 rounded-lg p-3"
+                whileHover={{ borderColor: 'rgb(6 182 212 / 0.8)', scale: 1.02 }}
+              >
+                <div className="text-cyan-400 text-xs font-mono mb-2">NEURAL LINK</div>
+                <div className="flex items-center space-x-2">
+                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                  <span className="text-white text-xs">CONNECTED</span>
+                </div>
+              </motion.div>
+              
+              <motion.div
+                className="bg-gray-800 border border-purple-500/30 rounded-lg p-3"
+                whileHover={{ borderColor: 'rgb(168 85 247 / 0.8)', scale: 1.02 }}
+              >
+                <div className="text-purple-400 text-xs font-mono mb-2">AI CORE</div>
+                <div className="flex items-center space-x-2">
+                  <motion.div 
+                    className="w-2 h-2 bg-purple-500 rounded-full"
+                    animate={{ scale: [1, 1.5, 1] }}
+                    transition={{ duration: 1, repeat: Infinity }}
+                  ></motion.div>
+                  <span className="text-white text-xs">PROCESSING</span>
+                </div>
+              </motion.div>
+            </div>
+
+            <div className="flex flex-col justify-center items-center">
+              <motion.div
+                className="w-24 h-24 border-2 border-cyan-400 rounded-full mb-4 flex items-center justify-center relative"
+                animate={isScanning ? { rotate: 360 } : {}}
+                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+              >
+                <motion.div
+                  className="w-16 h-16 border border-purple-400 rounded-full flex items-center justify-center"
+                  animate={isScanning ? { rotate: -360 } : {}}
+                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                >
+                  <span className="text-white text-lg">⚡</span>
+                </motion.div>
+                <div className="absolute w-32 h-32 border border-cyan-500/20 rounded-full animate-ping"></div>
+              </motion.div>
+              <div className="text-center">
+                <div className="text-cyan-400 font-mono text-sm mb-1">FUTURE TECH</div>
+                <div className="text-gray-400 text-xs">ADVANCED INTERFACE</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Panel - Data Visualization */}
+        <div className="w-48 p-4 bg-gray-800 border-l border-cyan-500/30">
+          <div className="h-full flex flex-col">
+            <div className="text-cyan-400 font-mono text-xs mb-4">DATA STREAM</div>
+            <div className="space-y-2 flex-1">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="bg-gray-700 h-4 rounded flex items-center overflow-hidden"
+                  initial={{ width: 0 }}
+                  animate={{ width: '100%' }}
+                  transition={{ delay: i * 0.2, duration: 0.8 }}
+                >
+                  <motion.div
+                    className="h-full bg-gradient-to-r from-cyan-500 to-purple-500"
+                    animate={isScanning ? {
+                      width: [0, '100%', 0]
+                    } : { width: '60%' }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      delay: i * 0.1
+                    }}
+                  />
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Organic design preview component
+function OrganicPreview() {
+  const [isGrowing, setIsGrowing] = useState(true);
+  const [leafCount, setLeafCount] = useState(1);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isGrowing) {
+        setLeafCount((prev) => prev >= 6 ? 1 : prev + 1);
+      }
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isGrowing]);
+
+  return (
+    <div className="w-full aspect-video rounded-lg overflow-hidden shadow-lg" style={{ backgroundColor: '#f7f5f0' }}>
+      {/* Header */}
+      <div className="px-6 py-3 border-b" style={{ backgroundColor: '#e8f5e8', borderColor: '#c8e6c9' }}>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <motion.div 
+              className="w-6 h-6 rounded-full flex items-center justify-center"
+              style={{ backgroundColor: '#4caf50' }}
+              animate={{ scale: [1, 1.1, 1] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              <Flower className="w-4 h-4 text-white" />
+            </motion.div>
+            <span className="text-sm font-semibold" style={{ color: '#2e7d32' }}>자연 친화 웹사이트</span>
+          </div>
+          <button 
+            onClick={() => setIsGrowing(!isGrowing)}
+            className="flex items-center space-x-1 px-3 py-1 text-xs rounded-full text-white"
+            style={{ backgroundColor: '#4caf50' }}
+          >
+            {isGrowing ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span>{isGrowing ? '일시정지' : '성장시작'}</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="h-[calc(100%-56px)] p-6 flex" style={{ backgroundColor: '#f7f5f0' }}>
+        {/* Left Side - Growing Elements */}
+        <div className="flex-1 flex items-center justify-center">
+          <div className="relative">
+            {/* Main Tree/Plant */}
+            <motion.div
+              className="w-2 rounded-full"
+              style={{ backgroundColor: '#8bc34a', height: '120px' }}
+              initial={{ height: 0 }}
+              animate={{ height: '120px' }}
+              transition={{ duration: 2 }}
+            />
+
+            {/* Growing Leaves/Branches */}
+            {Array.from({ length: leafCount }).map((_, i) => (
+              <motion.div
+                key={i}
+                className="absolute rounded-full"
+                style={{ 
+                  backgroundColor: i % 2 === 0 ? '#4caf50' : '#8bc34a',
+                  width: '24px',
+                  height: '24px',
+                  left: i % 2 === 0 ? '-20px' : '8px',
+                  top: `${20 + i * 15}px`
+                }}
+                initial={{ scale: 0, rotate: 0 }}
+                animate={{ 
+                  scale: 1, 
+                  rotate: i % 2 === 0 ? -45 : 45
+                }}
+                transition={{ 
+                  delay: i * 0.5,
+                  duration: 0.8,
+                  type: "spring"
+                }}
+              />
+            ))}
+
+            {/* Floating Particles */}
+            {isGrowing && Array.from({ length: 3 }).map((_, i) => (
+              <motion.div
+                key={`particle-${i}`}
+                className="absolute w-1 h-1 rounded-full"
+                style={{ backgroundColor: '#cddc39' }}
+                animate={{
+                  y: [-20, -60],
+                  x: [-10, 10, -5],
+                  opacity: [1, 0]
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  delay: i * 0.8
+                }}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Right Side - Organic Content */}
+        <div className="flex-1 pl-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="h-full flex flex-col justify-center"
+          >
+            <h2 className="text-2xl font-light mb-4" style={{ color: '#2e7d32' }}>자연스러운 아름다움</h2>
+            <p className="text-sm mb-6 leading-relaxed" style={{ color: '#558b2f' }}>
+              자연의 색상과 유기적인 곡선으로<br />
+              편안하고 따뜻한 분위기를 연출합니다
+            </p>
+
+            <div className="space-y-3">
+              {["친환경 소재", "자연 색상", "유기적 형태"].map((text, i) => (
+                <motion.div
+                  key={text}
+                  className="flex items-center space-x-3"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.3 }}
+                >
+                  <motion.div
+                    className="w-3 h-3 rounded-full"
+                    style={{ backgroundColor: '#4caf50' }}
+                    animate={isGrowing ? { scale: [1, 1.2, 1] } : {}}
+                    transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.2 }}
+                  />
+                  <span className="text-sm" style={{ color: '#388e3c' }}>{text}</span>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Drawing design preview component
+function DrawingPreview() {
+  const [isDrawing, setIsDrawing] = useState(true);
+  const [currentPath, setCurrentPath] = useState(0);
+  const drawingPaths = [
+    "M 10,50 Q 25,10 50,50 T 90,50",
+    "M 10,30 L 90,30 M 10,50 L 90,50 M 10,70 L 90,70",
+    "M 30,20 Q 50,10 70,20 Q 70,40 50,50 Q 30,40 30,20",
+    "M 20,60 Q 50,20 80,60"
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isDrawing) {
+        setCurrentPath((prev) => (prev + 1) % drawingPaths.length);
+      }
+    }, 2500);
+    return () => clearInterval(interval);
+  }, [isDrawing]);
+
+  return (
+    <div className="w-full aspect-video rounded-lg overflow-hidden shadow-lg" style={{ backgroundColor: '#fffef7' }}>
+      {/* Header */}
+      <div className="px-6 py-3 border-b-2" style={{ backgroundColor: '#fff8e1', borderColor: '#d4a574' }}>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <motion.div 
+              className="w-6 h-6 rounded-sm flex items-center justify-center"
+              style={{ backgroundColor: '#ff9800' }}
+              animate={{ rotate: [0, 5, -5, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              <span className="text-white text-xs">✏</span>
+            </motion.div>
+            <span className="text-sm font-semibold" style={{ color: '#e65100', fontFamily: 'cursive' }}>손그림 스타일</span>
+          </div>
+          <button 
+            onClick={() => setIsDrawing(!isDrawing)}
+            className="flex items-center space-x-1 px-3 py-1 text-xs rounded-full text-white font-bold"
+            style={{ backgroundColor: '#ff9800' }}
+          >
+            {isDrawing ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span>{isDrawing ? '멈춤' : '그리기'}</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="h-[calc(100%-56px)] p-6 flex" style={{ backgroundColor: '#fffef7' }}>
+        {/* Left Side - Drawing Animation */}
+        <div className="flex-1 flex items-center justify-center">
+          <motion.svg 
+            width="200" 
+            height="150" 
+            viewBox="0 0 100 80"
+            style={{ transform: 'rotate(-5deg)' }}
+          >
+            <defs>
+              <filter id="roughpaper">
+                <feTurbulence baseFrequency="0.04" numOctaves="5" result="noise" seed="1"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1"/>
+              </filter>
+            </defs>
+            
+            <AnimatePresence mode="wait">
+              <motion.path
+                key={currentPath}
+                d={drawingPaths[currentPath]}
+                stroke="#ff9800"
+                strokeWidth="2"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                filter="url(#roughpaper)"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                exit={{ pathLength: 0 }}
+                transition={{ duration: 2, ease: "easeInOut" }}
+              />
+            </AnimatePresence>
+
+            {/* Paper texture dots */}
+            {Array.from({ length: 20 }).map((_, i) => (
+              <circle
+                key={i}
+                cx={Math.random() * 100}
+                cy={Math.random() * 80}
+                r="0.5"
+                fill="#e0e0e0"
+                opacity="0.3"
+              />
+            ))}
+          </motion.svg>
+        </div>
+
+        {/* Right Side - Hand-drawn Content */}
+        <div className="flex-1 pl-6">
+          <motion.div
+            className="h-full flex flex-col justify-center"
+            animate={{ rotate: [0, 0.5, -0.5, 0] }}
+            transition={{ duration: 4, repeat: Infinity }}
+          >
+            <motion.h2 
+              className="text-2xl mb-4"
+              style={{ 
+                color: '#bf360c', 
+                fontFamily: 'cursive',
+                transform: 'rotate(-1deg)'
+              }}
+              animate={{ x: [0, 1, -1, 0] }}
+              transition={{ duration: 3, repeat: Infinity }}
+            >
+              손그림의 온기
+            </motion.h2>
+            
+            <motion.p 
+              className="text-sm mb-6 leading-relaxed"
+              style={{ 
+                color: '#d84315',
+                fontFamily: 'cursive',
+                transform: 'rotate(0.5deg)'
+              }}
+            >
+              마치 연필로 직접 그린 듯한<br />
+              따뜻하고 친근한 느낌을<br />
+              전달하는 웹사이트
+            </motion.p>
+
+            <div className="space-y-4">
+              {["스케치 스타일", "손글씨 폰트", "자연스러운 선"].map((text, i) => (
+                <motion.div
+                  key={text}
+                  className="flex items-center space-x-3"
+                  style={{ transform: `rotate(${i % 2 === 0 ? -0.5 : 0.5}deg)` }}
+                  animate={{ y: [0, -1, 1, 0] }}
+                  transition={{ duration: 2, repeat: Infinity, delay: i * 0.3 }}
+                >
+                  <motion.div
+                    className="w-4 h-4 rounded-sm"
+                    style={{ backgroundColor: '#ff9800' }}
+                    animate={isDrawing ? { rotate: [0, 10, -10, 0] } : {}}
+                    transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}
+                  />
+                  <span className="text-sm" style={{ color: '#e65100', fontFamily: 'cursive' }}>{text}</span>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// 3D design preview component
+function ThreeDPreview() {
+  const [is3DActive, setIs3DActive] = useState(true);
+  const [rotationX, setRotationX] = useState(0);
+  const [rotationY, setRotationY] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (is3DActive) {
+        setRotationX((prev) => (prev + 2) % 360);
+        setRotationY((prev) => (prev + 1) % 360);
+      }
+    }, 100);
+    return () => clearInterval(interval);
+  }, [is3DActive]);
+
+  return (
+    <div className="w-full aspect-video bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 rounded-lg overflow-hidden shadow-lg">
+      {/* Header */}
+      <div className="px-6 py-3 border-b border-purple-500/30 bg-black/30 backdrop-blur-sm">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <motion.div 
+              className="w-6 h-6 bg-gradient-to-br from-purple-500 to-pink-500 rounded-md flex items-center justify-center"
+              animate={{ 
+                rotateX: is3DActive ? rotationX : 0,
+                rotateY: is3DActive ? rotationY : 0
+              }}
+              transition={{ duration: 0.1, ease: "linear" }}
+              style={{ transformStyle: 'preserve-3d' }}
+            >
+              <span className="text-white text-xs font-bold">3D</span>
+            </motion.div>
+            <span className="text-sm font-bold text-white">3D 웹사이트</span>
+          </div>
+          <button 
+            onClick={() => setIs3DActive(!is3DActive)}
+            className="flex items-center space-x-1 px-3 py-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs rounded-lg font-bold"
+          >
+            {is3DActive ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span>{is3DActive ? '일시정지' : '회전시작'}</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="h-[calc(100%-56px)] p-6 flex items-center justify-center">
+        <div className="grid grid-cols-2 gap-8 w-full max-w-md">
+          {/* 3D Cube */}
+          <div className="flex justify-center items-center">
+            <motion.div
+              className="relative"
+              animate={is3DActive ? {
+                rotateX: rotationX,
+                rotateY: rotationY
+              } : {}}
+              transition={{ duration: 0.1, ease: "linear" }}
+              style={{ 
+                transformStyle: 'preserve-3d',
+                width: '80px',
+                height: '80px'
+              }}
+            >
+              {/* Cube faces */}
+              {[
+                { transform: 'rotateY(0deg) translateZ(40px)', bg: 'from-purple-500 to-purple-600' },
+                { transform: 'rotateY(90deg) translateZ(40px)', bg: 'from-pink-500 to-pink-600' },
+                { transform: 'rotateY(180deg) translateZ(40px)', bg: 'from-blue-500 to-blue-600' },
+                { transform: 'rotateY(-90deg) translateZ(40px)', bg: 'from-green-500 to-green-600' },
+                { transform: 'rotateX(90deg) translateZ(40px)', bg: 'from-yellow-500 to-yellow-600' },
+                { transform: 'rotateX(-90deg) translateZ(40px)', bg: 'from-red-500 to-red-600' }
+              ].map((face, i) => (
+                <div
+                  key={i}
+                  className={`absolute w-20 h-20 bg-gradient-to-br ${face.bg} border border-white/20 flex items-center justify-center`}
+                  style={{
+                    transform: face.transform,
+                    transformStyle: 'preserve-3d'
+                  }}
+                >
+                  <span className="text-white font-bold text-sm">{i + 1}</span>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* 3D Pyramid */}
+          <div className="flex justify-center items-center">
+            <motion.div
+              className="relative"
+              animate={is3DActive ? {
+                rotateX: -rotationX,
+                rotateY: -rotationY
+              } : {}}
+              transition={{ duration: 0.1, ease: "linear" }}
+              style={{ 
+                transformStyle: 'preserve-3d',
+                width: '80px',
+                height: '80px'
+              }}
+            >
+              {/* Pyramid faces */}
+              <div
+                className="absolute w-0 h-0 border-l-10 border-r-10 border-b-20"
+                style={{
+                  borderLeftColor: 'transparent',
+                  borderRightColor: 'transparent',
+                  borderBottomColor: '#8b5cf6',
+                  transform: 'rotateX(0deg) translateZ(20px)',
+                  transformStyle: 'preserve-3d',
+                  left: '30px'
+                }}
+              />
+              <div
+                className="absolute w-0 h-0 border-l-10 border-r-10 border-b-20"
+                style={{
+                  borderLeftColor: 'transparent',
+                  borderRightColor: 'transparent',
+                  borderBottomColor: '#ec4899',
+                  transform: 'rotateY(90deg) translateZ(20px)',
+                  transformStyle: 'preserve-3d',
+                  left: '30px'
+                }}
+              />
+              <div
+                className="absolute w-0 h-0 border-l-10 border-r-10 border-b-20"
+                style={{
+                  borderLeftColor: 'transparent',
+                  borderRightColor: 'transparent',
+                  borderBottomColor: '#3b82f6',
+                  transform: 'rotateY(180deg) translateZ(20px)',
+                  transformStyle: 'preserve-3d',
+                  left: '30px'
+                }}
+              />
+              <div
+                className="absolute w-0 h-0 border-l-10 border-r-10 border-b-20"
+                style={{
+                  borderLeftColor: 'transparent',
+                  borderRightColor: 'transparent',
+                  borderBottomColor: '#10b981',
+                  transform: 'rotateY(270deg) translateZ(20px)',
+                  transformStyle: 'preserve-3d',
+                  left: '30px'
+                }}
+              />
+            </motion.div>
+          </div>
+
+          {/* Center Text */}
+          <div className="col-span-2 text-center">
+            <motion.h2 
+              className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2"
+              animate={is3DActive ? { 
+                textShadow: [
+                  '0 0 20px rgba(168, 85, 247, 0.5)',
+                  '0 0 30px rgba(236, 72, 153, 0.5)',
+                  '0 0 20px rgba(168, 85, 247, 0.5)'
+                ]
+              } : {}}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              3D 체험
+            </motion.h2>
+            <p className="text-sm text-gray-300">
+              입체적인 그래픽으로<br />
+              생생한 경험을 제공합니다
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Luxury design preview component
+function LuxuryPreview() {
+  const [isShimmering, setIsShimmering] = useState(true);
+  const [currentHighlight, setCurrentHighlight] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isShimmering) {
+        setCurrentHighlight((prev) => (prev + 1) % 3);
+      }
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isShimmering]);
+
+  return (
+    <div className="w-full aspect-video rounded-lg overflow-hidden shadow-lg" style={{ backgroundColor: '#0a0a0a' }}>
+      {/* Header */}
+      <div className="px-6 py-3 border-b" style={{ backgroundColor: '#1a1a1a', borderColor: '#d4af37' }}>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <motion.div 
+              className="w-6 h-6 rounded-sm flex items-center justify-center border"
+              style={{ 
+                backgroundColor: '#d4af37', 
+                borderColor: '#ffd700',
+                boxShadow: '0 0 10px rgba(212, 175, 55, 0.3)'
+              }}
+              animate={isShimmering ? { 
+                boxShadow: [
+                  '0 0 10px rgba(212, 175, 55, 0.3)',
+                  '0 0 20px rgba(255, 215, 0, 0.6)',
+                  '0 0 10px rgba(212, 175, 55, 0.3)'
+                ]
+              } : {}}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              <Gem className="w-4 h-4 text-black" />
+            </motion.div>
+            <span className="text-sm font-bold text-yellow-400" style={{ fontFamily: 'serif' }}>LUXURY BRAND</span>
+          </div>
+          <button 
+            onClick={() => setIsShimmering(!isShimmering)}
+            className="flex items-center space-x-1 px-3 py-1 text-xs rounded border text-yellow-400 border-yellow-600 hover:bg-yellow-600 hover:text-black transition-colors"
+          >
+            {isShimmering ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span>{isShimmering ? 'PAUSE' : 'SHINE'}</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="h-[calc(100%-56px)] p-8 flex" style={{ backgroundColor: '#0a0a0a' }}>
+        {/* Left Side - Luxury Elements */}
+        <div className="flex-1 flex flex-col justify-center">
+          <div className="space-y-6">
+            {['EXCLUSIVE', 'PREMIUM', 'ELITE'].map((text, i) => (
+              <motion.div
+                key={text}
+                className={`p-4 border rounded-lg transition-all ${
+                  currentHighlight === i 
+                    ? 'border-yellow-400 bg-yellow-400/10' 
+                    : 'border-yellow-600/30 bg-transparent'
+                }`}
+                whileHover={{ scale: 1.02 }}
+              >
+                <div className="flex items-center space-x-3">
+                  <motion.div
+                    className="w-3 h-3 rounded-full"
+                    style={{ backgroundColor: '#d4af37' }}
+                    animate={isShimmering && currentHighlight === i ? {
+                      scale: [1, 1.3, 1],
+                      boxShadow: [
+                        '0 0 0 0 rgba(212, 175, 55, 0.7)',
+                        '0 0 0 10px rgba(212, 175, 55, 0)',
+                        '0 0 0 0 rgba(212, 175, 55, 0.7)'
+                      ]
+                    } : {}}
+                    transition={{ duration: 1.5, repeat: Infinity }}
+                  />
+                  <span 
+                    className="text-sm font-semibold tracking-wider text-yellow-400"
+                    style={{ fontFamily: 'serif' }}
+                  >
+                    {text}
+                  </span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Side - Luxury Center Piece */}
+        <div className="flex-1 flex flex-col items-center justify-center">
+          <motion.div
+            className="relative mb-6"
+            animate={isShimmering ? { rotate: 360 } : {}}
+            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+          >
+            <motion.div
+              className="w-24 h-24 rounded-full border-2 flex items-center justify-center relative"
+              style={{ 
+                borderColor: '#d4af37',
+                background: 'radial-gradient(circle, rgba(212,175,55,0.1) 0%, rgba(0,0,0,0) 70%)'
+              }}
+            >
+              <motion.div
+                className="w-16 h-16 rounded-full border flex items-center justify-center"
+                style={{ 
+                  borderColor: '#ffd700',
+                  backgroundColor: '#1a1a1a'
+                }}
+                animate={isShimmering ? { 
+                  boxShadow: [
+                    'inset 0 0 20px rgba(255, 215, 0, 0.2)',
+                    'inset 0 0 30px rgba(255, 215, 0, 0.4)',
+                    'inset 0 0 20px rgba(255, 215, 0, 0.2)'
+                  ]
+                } : {}}
+                transition={{ duration: 3, repeat: Infinity }}
+              >
+                <Sparkles className="w-8 h-8 text-yellow-400" />
+              </motion.div>
+
+              {/* Orbiting Elements */}
+              {Array.from({ length: 4 }).map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute w-2 h-2 rounded-full"
+                  style={{ 
+                    backgroundColor: '#d4af37',
+                    boxShadow: '0 0 6px rgba(212, 175, 55, 0.6)'
+                  }}
+                  animate={isShimmering ? {
+                    rotate: 360,
+                    x: [0, 40 * Math.cos(i * Math.PI / 2), 0],
+                    y: [0, 40 * Math.sin(i * Math.PI / 2), 0]
+                  } : {}}
+                  transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: "linear",
+                    delay: i * 0.5
+                  }}
+                />
+              ))}
+            </motion.div>
+          </motion.div>
+
+          <motion.h2 
+            className="text-2xl font-bold mb-2 text-center"
+            style={{ 
+              color: '#d4af37',
+              fontFamily: 'serif',
+              textShadow: '0 0 10px rgba(212, 175, 55, 0.3)'
+            }}
+            animate={isShimmering ? {
+              textShadow: [
+                '0 0 10px rgba(212, 175, 55, 0.3)',
+                '0 0 20px rgba(255, 215, 0, 0.6)',
+                '0 0 10px rgba(212, 175, 55, 0.3)'
+              ]
+            } : {}}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            LUXURY EXPERIENCE
+          </motion.h2>
+          
+          <p className="text-xs text-center text-yellow-600 tracking-wider" style={{ fontFamily: 'serif' }}>
+            CRAFTED FOR EXCELLENCE
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const previewComponents: Record<string, React.ComponentType> = {
   portfolio: PortfolioPreview,
   store: StorePreview,
   community: CommunityPreview,
   media: MediaPreview,
   survey: SurveyPreview,
-  play: PlayPreview
+  play: PlayPreview,
+  simple: SimplePreview,
+  colorful: ColorfulPreview,
+  retro: RetroPreview,
+  futuristic: FuturisticPreview,
+  organic: OrganicPreview,
+  drawing: DrawingPreview,
+  "3d": ThreeDPreview,
+  luxury: LuxuryPreview
 };
 
 export function SelectionPreview({ optionId, title }: SelectionPreviewProps) {
