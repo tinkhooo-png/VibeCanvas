@@ -1,16 +1,19 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, Zap, Check } from "lucide-react";
+import { ArrowRight, Sparkles, Zap, Check, RefreshCw, Home } from "lucide-react";
 import { Link } from "wouter";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useSelection } from "@/hooks/use-selection";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { projectExamples } from "@/data/project-examples";
 
 export default function StartPage() {
   const {
     projectDescription,
     updateProjectDescription,
+    previousProjectDescription,
+    undoProjectDescription
   } = useSelection();
 
   const [isStarting, setIsStarting] = useState(false);
@@ -105,13 +108,45 @@ export default function StartPage() {
               </p>
               
               <div className="space-y-6">
-                <Textarea
-                  value={projectDescription || ""}
-                  onChange={(e) => updateProjectDescription && updateProjectDescription(e.target.value)}
-                  placeholder="예: 개인 포트폴리오 웹사이트를 만들고 싶습니다. 미니멀하고 깔끔한 디자인으로, 제 작업물들을 잘 보여줄 수 있었으면 좋겠어요."
-                  className="min-h-32 text-base leading-relaxed resize-none border-0 bg-gray-50/50 dark:bg-gray-700/50 focus:bg-white dark:focus:bg-gray-700 transition-colors"
-                  data-testid="textarea-home-project-description"
-                />
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">프로젝트 설명</span>
+                    <div className="flex space-x-2">
+                      <Button
+                        onClick={() => {
+                          const randomIndex = Math.floor(Math.random() * projectExamples.length);
+                          updateProjectDescription && updateProjectDescription(projectExamples[randomIndex]);
+                        }}
+                        variant="outline"
+                        size="sm"
+                        className="h-7 px-2 text-xs text-purple-600 dark:text-purple-400 border-purple-300 dark:border-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900"
+                        data-testid="button-home-random-description"
+                      >
+                        <RefreshCw className="w-3 h-3 mr-1" />
+                        랜덤 생성
+                      </Button>
+                      {previousProjectDescription && previousProjectDescription !== projectDescription && (
+                        <Button
+                          onClick={undoProjectDescription}
+                          variant="outline"
+                          size="sm"
+                          className="h-7 px-2 text-xs text-amber-600 dark:text-amber-400 border-amber-300 dark:border-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900"
+                          data-testid="button-home-undo-description"
+                        >
+                          <RefreshCw className="w-3 h-3 mr-1 scale-x-[-1]" />
+                          되돌리기
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                  <Textarea
+                    value={projectDescription || ""}
+                    onChange={(e) => updateProjectDescription && updateProjectDescription(e.target.value)}
+                    placeholder="예: 개인 포트폴리오 웹사이트를 만들고 싶습니다. 미니멀하고 깔끔한 디자인으로, 제 작업물들을 잘 보여줄 수 있었으면 좋겠어요."
+                    className="min-h-32 text-base leading-relaxed resize-none border-0 bg-gray-50/50 dark:bg-gray-700/50 focus:bg-white dark:focus:bg-gray-700 transition-colors"
+                    data-testid="textarea-home-project-description"
+                  />
+                </div>
                 
                 <Button
                   onClick={handleGetStarted}
