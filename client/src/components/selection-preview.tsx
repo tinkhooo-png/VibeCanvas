@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { User, Mail, Github, Linkedin, ExternalLink, ShoppingCart, Star, MessageCircle, ThumbsUp, Play, Pause, Heart, Eye, Calendar, BarChart3, TrendingUp, Camera, Circle, Square, Triangle, Zap, Flower, Palette, Gem, Sparkles, ChevronLeft, ChevronRight, ChevronDown, Menu, MousePointer, ArrowUp, ArrowDown, Grid, AlignJustify, Filter } from "lucide-react";
+import { User, Mail, Github, Linkedin, ExternalLink, ShoppingCart, Star, MessageCircle, ThumbsUp, Play, Pause, Heart, Eye, Calendar, BarChart3, TrendingUp, Camera, Circle, Square, Triangle, Zap, Flower, Palette, Gem, Sparkles, ChevronLeft, ChevronRight, ChevronDown, Menu, MousePointer, ArrowUp, ArrowDown, ArrowUpRight, ArrowDownLeft, Grid, AlignJustify, Filter, Smartphone } from "lucide-react";
 import { useState, useEffect } from "react";
 
 interface SelectionPreviewProps {
@@ -3485,6 +3485,482 @@ function MinimalPreview() {
   );
 }
 
+// Universal Responsive preview component  
+function UniversalPreview() {
+  const [currentDevice, setCurrentDevice] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const devices = [
+    { name: "Mobile", width: "50%", height: "75%", icon: "📱", color: "#10b981" },
+    { name: "Tablet", width: "70%", height: "85%", icon: "📱", color: "#3b82f6" },
+    { name: "Desktop", width: "95%", height: "90%", icon: "💻", color: "#8b5cf6" },
+    { name: "Watch", width: "35%", height: "35%", icon: "⌚", color: "#f59e0b" }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPlaying) {
+        setCurrentDevice((prev) => (prev + 1) % devices.length);
+      }
+    }, 2500);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  return (
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-green-50 dark:bg-green-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-green-200 dark:border-green-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <motion.div 
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-green-500 rounded-sm flex items-center justify-center"
+              animate={{ 
+                scale: [1, 1.2, 1], 
+                rotateY: [0, 180, 360] 
+              }}
+              transition={{ duration: 3, repeat: Infinity }}
+            >
+              <Smartphone className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+            </motion.div>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">모바일 웹 범용형</span>
+          </div>
+          
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <div className="text-xs text-gray-600 dark:text-gray-400">
+              {devices[currentDevice].name}
+            </div>
+            <button 
+              onClick={() => setIsPlaying(!isPlaying)}
+              className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-green-500 text-white text-xs rounded-lg hover:bg-green-600"
+              data-testid="button-universal-play-pause"
+            >
+              {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+              <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Device Demo */}
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] p-3 sm:p-6 bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 flex items-center justify-center">
+        <div className="relative w-full h-full flex items-center justify-center">
+          {/* Device Frame */}
+          <motion.div
+            className="relative bg-gray-800 rounded-xl shadow-2xl flex items-center justify-center"
+            animate={{
+              width: devices[currentDevice].width,
+              height: devices[currentDevice].height,
+              borderRadius: currentDevice === 3 ? "50%" : "0.75rem"
+            }}
+            transition={{ duration: 1.2, ease: "easeInOut" }}
+          >
+            {/* Screen */}
+            <motion.div 
+              className="w-[90%] h-[85%] bg-white rounded-lg overflow-hidden shadow-inner"
+              style={{
+                borderRadius: currentDevice === 3 ? "50%" : "0.5rem"
+              }}
+            >
+              {/* Responsive Content */}
+              <div className="h-full bg-gradient-to-br from-white to-gray-100 p-2 sm:p-4 flex flex-col">
+                <motion.div 
+                  className="flex-1 flex flex-col space-y-2"
+                  animate={{
+                    fontSize: currentDevice === 0 ? "0.7rem" : currentDevice === 3 ? "0.5rem" : "0.8rem"
+                  }}
+                >
+                  {/* Header */}
+                  <div 
+                    className="h-6 sm:h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded flex items-center justify-center text-white font-bold"
+                    style={{ backgroundColor: devices[currentDevice].color }}
+                  >
+                    <span className="text-xs">웹사이트</span>
+                  </div>
+                  
+                  {/* Content Layout */}
+                  <motion.div 
+                    className="flex-1 grid gap-1 sm:gap-2"
+                    animate={{
+                      gridTemplateColumns: currentDevice === 0 || currentDevice === 3 ? "1fr" : 
+                                         currentDevice === 1 ? "1fr 1fr" : "1fr 1fr 1fr"
+                    }}
+                    transition={{ duration: 0.8 }}
+                  >
+                    {Array.from({ length: currentDevice === 0 || currentDevice === 3 ? 3 : currentDevice === 1 ? 4 : 6 }).map((_, i) => (
+                      <motion.div 
+                        key={i}
+                        className="bg-gray-200 rounded flex items-center justify-center text-gray-600"
+                        animate={{
+                          height: currentDevice === 0 ? "20px" : currentDevice === 3 ? "12px" : "24px"
+                        }}
+                      >
+                        <div className="w-1/2 h-1/2 bg-gray-300 rounded-sm"></div>
+                      </motion.div>
+                    ))}
+                  </motion.div>
+                </motion.div>
+              </div>
+            </motion.div>
+
+            {/* Device Icon */}
+            <motion.div 
+              className="absolute -top-3 -right-3 text-lg sm:text-2xl"
+              animate={{ 
+                scale: [1, 1.2, 1],
+                rotate: [0, 10, -10, 0]
+              }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            >
+              {devices[currentDevice].icon}
+            </motion.div>
+          </motion.div>
+
+          {/* Device Indicators */}
+          <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex space-x-2">
+            {devices.map((device, index) => (
+              <div
+                key={device.name}
+                className={`w-2 h-2 rounded-full transition-all ${
+                  index === currentDevice ? 'bg-green-500' : 'bg-gray-300'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+        
+        <motion.div 
+          className="absolute bottom-2 right-4 text-xs text-gray-500 text-center"
+          animate={{ opacity: [1, 0.5, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          🔄 모든 기기에 최적화
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+// Mobile First preview component  
+function MobileFirstPreview() {
+  const [expandStage, setExpandStage] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const stages = [
+    { name: "Mobile Core", width: "45%", elements: 2, color: "#10b981" },
+    { name: "Mobile Enhanced", width: "50%", elements: 3, color: "#059669" },
+    { name: "Tablet Adapted", width: "70%", elements: 4, color: "#3b82f6" },
+    { name: "Desktop Expanded", width: "90%", elements: 6, color: "#8b5cf6" }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPlaying) {
+        setExpandStage((prev) => (prev + 1) % stages.length);
+      }
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  return (
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-blue-50 dark:bg-blue-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-blue-200 dark:border-blue-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <motion.div 
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-blue-500 rounded-sm flex items-center justify-center"
+              animate={{ 
+                scale: [1, 1.3, 1], 
+                rotate: [0, 360] 
+              }}
+              transition={{ duration: 4, repeat: Infinity }}
+            >
+              <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+            </motion.div>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">모바일 전용</span>
+          </div>
+          
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <div className="text-xs text-gray-600 dark:text-gray-400">
+              {stages[expandStage].name}
+            </div>
+            <button 
+              onClick={() => setIsPlaying(!isPlaying)}
+              className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-blue-500 text-white text-xs rounded-lg hover:bg-blue-600"
+              data-testid="button-mobile-first-play-pause"
+            >
+              {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+              <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile First Demo */}
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] p-3 sm:p-6 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 flex items-center justify-center">
+        <div className="relative w-full h-full flex items-center justify-center">
+          {/* Expanding Container */}
+          <motion.div
+            className="relative bg-white rounded-xl shadow-xl border-2 border-gray-200 overflow-hidden"
+            animate={{
+              width: stages[expandStage].width,
+              height: "80%",
+              borderColor: stages[expandStage].color
+            }}
+            transition={{ duration: 1.5, ease: "easeInOut" }}
+          >
+            {/* Mobile-First Content */}
+            <div className="h-full p-2 sm:p-4 flex flex-col">
+              {/* Always visible mobile header */}
+              <motion.div 
+                className="h-8 sm:h-10 bg-gradient-to-r from-emerald-400 to-green-500 rounded-md flex items-center justify-center text-white font-bold text-xs sm:text-sm mb-2 sm:mb-3"
+                animate={{ opacity: [0.8, 1, 0.8] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              >
+                📱 모바일 우선 콘텐츠
+              </motion.div>
+
+              {/* Progressive Enhancement Content */}
+              <motion.div 
+                className="flex-1 grid gap-2 overflow-hidden"
+                animate={{
+                  gridTemplateColumns: 
+                    expandStage === 0 ? "1fr" :
+                    expandStage === 1 ? "1fr" :
+                    expandStage === 2 ? "1fr 1fr" : "1fr 1fr 1fr",
+                  gridTemplateRows: 
+                    expandStage <= 1 ? "repeat(2, 1fr)" :
+                    expandStage === 2 ? "repeat(2, 1fr)" : "repeat(2, 1fr)"
+                }}
+                transition={{ duration: 1, delay: 0.3 }}
+              >
+                {Array.from({ length: stages[expandStage].elements }).map((_, i) => (
+                  <motion.div 
+                    key={i}
+                    className="bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 overflow-hidden"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ 
+                      opacity: 1, 
+                      scale: 1,
+                      backgroundColor: i === 0 ? "#dcfce7" : "#f3f4f6"
+                    }}
+                    transition={{ delay: 0.5 + i * 0.2, duration: 0.8 }}
+                  >
+                    <div className="text-center">
+                      <div className="text-xs font-semibold">
+                        {i === 0 ? "핵심" : `추가 ${i}`}
+                      </div>
+                      <div className="text-[10px] opacity-70">
+                        {expandStage <= 1 ? "모바일" : expandStage === 2 ? "태블릿" : "데스크톱"}
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+
+              {/* Enhancement indicator */}
+              <motion.div 
+                className="mt-2 text-center text-xs text-gray-500"
+                animate={{ opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 1.5, repeat: Infinity }}
+              >
+                → 단계별 기능 확장
+              </motion.div>
+            </div>
+
+            {/* Scale indicator */}
+            <motion.div 
+              className="absolute top-2 right-2 px-2 py-1 bg-white/80 rounded-full text-xs font-semibold shadow-sm"
+              style={{ color: stages[expandStage].color }}
+            >
+              {Math.round((expandStage + 1) * 25)}%
+            </motion.div>
+          </motion.div>
+
+          {/* Mobile Icon */}
+          <motion.div 
+            className="absolute left-4 top-1/2 transform -translate-y-1/2 text-2xl sm:text-3xl"
+            animate={{ 
+              x: [0, 10, 0],
+              scale: [1, 1.1, 1]
+            }}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            📱
+          </motion.div>
+        </div>
+        
+        <motion.div 
+          className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-xs text-gray-500 text-center"
+          animate={{ opacity: [1, 0.5, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          📱→💻 모바일부터 확장
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+// Desktop First preview component  
+function DesktopFirstPreview() {
+  const [shrinkStage, setShrinkStage] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const stages = [
+    { name: "Desktop Full", width: "90%", elements: 8, color: "#8b5cf6" },
+    { name: "Desktop Optimized", width: "85%", elements: 6, color: "#7c3aed" },
+    { name: "Tablet Adapted", width: "70%", elements: 4, color: "#3b82f6" },
+    { name: "Mobile Condensed", width: "45%", elements: 3, color: "#10b981" }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPlaying) {
+        setShrinkStage((prev) => (prev + 1) % stages.length);
+      }
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  return (
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-purple-50 dark:bg-purple-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-purple-200 dark:border-purple-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <motion.div 
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-purple-500 rounded-sm flex items-center justify-center"
+              animate={{ 
+                scale: [1, 0.8, 1], 
+                rotate: [0, -360] 
+              }}
+              transition={{ duration: 4, repeat: Infinity }}
+            >
+              <ArrowDownLeft className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+            </motion.div>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">웹 전용</span>
+          </div>
+          
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <div className="text-xs text-gray-600 dark:text-gray-400">
+              {stages[shrinkStage].name}
+            </div>
+            <button 
+              onClick={() => setIsPlaying(!isPlaying)}
+              className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-purple-500 text-white text-xs rounded-lg hover:bg-purple-600"
+              data-testid="button-desktop-first-play-pause"
+            >
+              {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+              <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop First Demo */}
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] p-3 sm:p-6 bg-gradient-to-br from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 flex items-center justify-center">
+        <div className="relative w-full h-full flex items-center justify-center">
+          {/* Shrinking Container */}
+          <motion.div
+            className="relative bg-white rounded-xl shadow-xl border-2 border-gray-200 overflow-hidden"
+            animate={{
+              width: stages[shrinkStage].width,
+              height: "80%",
+              borderColor: stages[shrinkStage].color
+            }}
+            transition={{ duration: 1.5, ease: "easeInOut" }}
+          >
+            {/* Desktop-First Content */}
+            <div className="h-full p-2 sm:p-4 flex flex-col">
+              {/* Rich desktop header */}
+              <motion.div 
+                className="h-8 sm:h-10 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-md flex items-center justify-center text-white font-bold text-xs sm:text-sm mb-2 sm:mb-3"
+                animate={{ opacity: [0.8, 1, 0.8] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              >
+                💻 데스크톱 우선 콘텐츠
+              </motion.div>
+
+              {/* Graceful Degradation Content */}
+              <motion.div 
+                className="flex-1 grid gap-2 overflow-hidden"
+                animate={{
+                  gridTemplateColumns: 
+                    shrinkStage === 0 ? "repeat(4, 1fr)" :
+                    shrinkStage === 1 ? "repeat(3, 1fr)" :
+                    shrinkStage === 2 ? "repeat(2, 1fr)" : "1fr",
+                  gridTemplateRows: 
+                    shrinkStage === 0 ? "repeat(2, 1fr)" :
+                    shrinkStage === 1 ? "repeat(2, 1fr)" :
+                    shrinkStage === 2 ? "repeat(2, 1fr)" : "repeat(3, 1fr)"
+                }}
+                transition={{ duration: 1, delay: 0.3 }}
+              >
+                {Array.from({ length: stages[shrinkStage].elements }).map((_, i) => (
+                  <motion.div 
+                    key={i}
+                    className="bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 overflow-hidden"
+                    animate={{ 
+                      opacity: i < stages[shrinkStage].elements ? 1 : 0,
+                      scale: i < stages[shrinkStage].elements ? 1 : 0.8,
+                      backgroundColor: i === 0 ? "#e0e7ff" : "#f3f4f6"
+                    }}
+                    transition={{ delay: 0.3 + i * 0.1, duration: 0.6 }}
+                  >
+                    <div className="text-center">
+                      <div className="text-xs font-semibold">
+                        {i === 0 ? "주요" : i < 4 ? "보조" : "추가"}
+                      </div>
+                      <div className="text-[10px] opacity-70">
+                        {shrinkStage <= 1 ? "데스크톱" : shrinkStage === 2 ? "태블릿" : "모바일"}
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+
+              {/* Graceful degradation indicator */}
+              <motion.div 
+                className="mt-2 text-center text-xs text-gray-500"
+                animate={{ opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 1.5, repeat: Infinity }}
+              >
+                ← 단계별 기능 간소화
+              </motion.div>
+            </div>
+
+            {/* Scale indicator */}
+            <motion.div 
+              className="absolute top-2 right-2 px-2 py-1 bg-white/80 rounded-full text-xs font-semibold shadow-sm"
+              style={{ color: stages[shrinkStage].color }}
+            >
+              {Math.round((4 - shrinkStage) * 25)}%
+            </motion.div>
+          </motion.div>
+
+          {/* Desktop Icon */}
+          <motion.div 
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 text-2xl sm:text-3xl"
+            animate={{ 
+              x: [0, -10, 0],
+              scale: [1, 0.9, 1]
+            }}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            💻
+          </motion.div>
+        </div>
+        
+        <motion.div 
+          className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-xs text-gray-500 text-center"
+          animate={{ opacity: [1, 0.5, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          💻→📱 데스크톱부터 축소
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
 const previewComponents: Record<string, React.ComponentType> = {
   portfolio: PortfolioPreview,
   store: StorePreview,
@@ -3515,7 +3991,10 @@ const previewComponents: Record<string, React.ComponentType> = {
   parallax: ParallaxPreview,
   "interaction-button": InteractionButtonPreview,
   "smooth-transition": SmoothTransitionPreview,
-  minimal: MinimalPreview
+  minimal: MinimalPreview,
+  universal: UniversalPreview,
+  "mobile-first": MobileFirstPreview,
+  "desktop-first": DesktopFirstPreview
 };
 
 export function SelectionPreview({ optionId, title }: SelectionPreviewProps) {
