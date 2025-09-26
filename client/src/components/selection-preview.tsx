@@ -90,27 +90,24 @@ export function SelectionPreview({ optionId, title }: SelectionPreviewProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="max-w-4xl mx-auto mb-8"
+      className="w-full mx-auto mb-8 px-4"
     >
       <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-xl p-6 border border-gray-200 dark:border-gray-700">
         <div className="text-center mb-6">
           <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-2" data-testid="text-preview-title">
             선택됨: {title}
           </h3>
-          <p className="text-sm text-gray-600 dark:text-gray-400">실제 구현 예시:</p>
         </div>
         
-        <div className="flex justify-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-md w-full"
-            whileHover={{ scale: 1.02 }}
-          >
-            <PreviewComponent />
-          </motion.div>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6 }}
+          className="w-full"
+          whileHover={{ scale: 1.01 }}
+        >
+          <PreviewComponent />
+        </motion.div>
       </div>
     </motion.div>
   );
