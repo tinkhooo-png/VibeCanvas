@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { BarChart3, TrendingUp, Users, Eye, Lock, LogOut, Home } from "lucide-react";
+import { BarChart3, TrendingUp, Users, Eye, Lock, LogOut, Home, Settings } from "lucide-react";
 import { Link } from "wouter";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useAdminAuth } from "@/hooks/use-admin-auth";
@@ -224,6 +224,17 @@ export default function AdminStats() {
                 >
                   <Home className="w-4 h-4" />
                   <span>홈으로</span>
+                </Button>
+              </Link>
+              <Link href="/admin/content">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="flex items-center space-x-2"
+                  data-testid="content-management-button"
+                >
+                  <Settings className="w-4 h-4" />
+                  <span>콘텐츠 관리</span>
                 </Button>
               </Link>
               <Button

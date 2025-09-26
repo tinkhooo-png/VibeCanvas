@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, Zap, Check, RefreshCw, Home } from "lucide-react";
 import { Link } from "wouter";
@@ -7,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useSelection } from "@/hooks/use-selection";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { projectExamples } from "@/data/project-examples";
+import { ContentItem } from "@shared/schema";
 
 export default function StartPage() {
   const {
@@ -17,6 +19,18 @@ export default function StartPage() {
   } = useSelection();
 
   const [isStarting, setIsStarting] = useState(false);
+
+  // Fetch dynamic content
+  const { data: contentItems = [] } = useQuery<ContentItem[]>({
+    queryKey: ['/api/content'],
+    staleTime: 5 * 60 * 1000, // 5 minutes
+  });
+
+  // Helper function to get content by key with fallback
+  const getContent = (key: string, fallback: string): string => {
+    const item = contentItems.find(item => item.key === key);
+    return item?.value || fallback;
+  };
 
   const handleGetStarted = () => {
     setIsStarting(true);
@@ -46,7 +60,9 @@ export default function StartPage() {
             <div className="w-8 h-8 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center">
               <Sparkles className="w-4 h-4 text-white" />
             </div>
-            <span className="text-xl font-bold text-gray-900 dark:text-white">Vibe Canvas</span>
+            <span className="text-xl font-bold text-gray-900 dark:text-white">
+              {getContent('homepage_title', '바이브 캔버스')}
+            </span>
           </div>
           <ThemeToggle />
         </div>
@@ -64,11 +80,11 @@ export default function StartPage() {
           >
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
               <span className="bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent">
-                치킨 한마리 먹을 돈으로 만드는 AI
+                {getContent('homepage_subtitle', '치킨 한마리 먹을 돈으로 만드는 AI')}
               </span>
             </h1>
             <p className="text-xl sm:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
-              8번의 클릭 만으로 나만의 웹 사이트를 만들어보세요.
+              {getContent('homepage_description', '8번의 클릭 만으로 나만의 웹 사이트를 만들어보세요.')}
             </p>
 
             {/* Features */}
