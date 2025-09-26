@@ -2,7 +2,7 @@ import {
   User, ShoppingCart, Users, Play, BarChart3, Gamepad2,
   Minus, Palette, Clock, Zap, Leaf, PenTool, Box, Crown,
   ArrowDown, FileText, Presentation, MousePointer,
-  Menu, Grid3x3, AlignJustify, Filter,
+  Navigation, Grid3x3, AlignJustify, Filter,
   Grid2x2, CreditCard, Monitor, AlignCenter,
   MousePointer2, Move, Sparkles, MinusCircle,
   Smartphone, MonitorSpeaker, Layers
@@ -58,7 +58,7 @@ export function SelectionCard({ option, category, isSelected, onSelect, onClearS
       case "interactive": return <MousePointer {...iconProps} />;
       
       // 4. 메뉴 스타일
-      case "menu-bar": return <Menu {...iconProps} />;
+      case "menu-bar": return <Navigation {...iconProps} />;
       case "bento-menu": return <Grid3x3 {...iconProps} />;
       case "hamburger-menu": return <AlignJustify {...iconProps} />;
       case "filter-menu": return <Filter {...iconProps} />;
