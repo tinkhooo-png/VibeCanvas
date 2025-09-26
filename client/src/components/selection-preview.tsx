@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { User, Mail, Github, Linkedin, ExternalLink, ShoppingCart, Star, MessageCircle, ThumbsUp, Play, Pause, Heart, Eye, Calendar, BarChart3, TrendingUp, Camera, Circle, Square, Triangle, Zap, Flower, Palette, Gem, Sparkles } from "lucide-react";
+import { User, Mail, Github, Linkedin, ExternalLink, ShoppingCart, Star, MessageCircle, ThumbsUp, Play, Pause, Heart, Eye, Calendar, BarChart3, TrendingUp, Camera, Circle, Square, Triangle, Zap, Flower, Palette, Gem, Sparkles, ChevronLeft, ChevronRight, ChevronDown, Menu, MousePointer, ArrowUp, ArrowDown } from "lucide-react";
 import { useState, useEffect } from "react";
 
 interface SelectionPreviewProps {
@@ -1633,6 +1633,536 @@ function LuxuryPreview() {
   );
 }
 
+// Scroll-type site structure preview component
+function ScrollPreview() {
+  const [scrollPosition, setScrollPosition] = useState(0);
+  const [isScrolling, setIsScrolling] = useState(true);
+  const sections = ["Hero", "About", "Services", "Portfolio", "Contact"];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isScrolling) {
+        setScrollPosition((prev) => {
+          const next = prev + 5;
+          return next >= 400 ? 0 : next;
+        });
+      }
+    }, 50);
+    return () => clearInterval(interval);
+  }, [isScrolling]);
+
+  return (
+    <div className="w-full aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-gray-50 dark:bg-gray-800 px-6 py-3 border-b border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <motion.div 
+              className="w-6 h-6 bg-blue-500 rounded-sm flex items-center justify-center"
+              animate={{ y: [0, -2, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            >
+              <ArrowDown className="w-4 h-4 text-white" />
+            </motion.div>
+            <span className="text-sm font-bold text-gray-800 dark:text-white">스크롤형 사이트</span>
+          </div>
+          <button 
+            onClick={() => setIsScrolling(!isScrolling)}
+            className="flex items-center space-x-1 px-3 py-1 bg-blue-500 text-white text-xs rounded-lg hover:bg-blue-600"
+          >
+            {isScrolling ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span>{isScrolling ? '일시정지' : '스크롤시작'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Scrollable Content */}
+      <div className="h-[calc(100%-56px)] relative overflow-hidden">
+        <motion.div
+          className="absolute w-full"
+          animate={{ y: -scrollPosition }}
+          transition={{ duration: 0.1, ease: "linear" }}
+          style={{ height: '500px' }}
+        >
+          {sections.map((section, i) => (
+            <motion.div
+              key={section}
+              className="h-24 border-b border-gray-200 dark:border-gray-700 p-4 flex items-center justify-between"
+              style={{
+                backgroundColor: i % 2 === 0 
+                  ? 'rgb(249 250 251)' 
+                  : 'rgb(243 244 246)',
+              }}
+              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0.7, x: -10 }}
+            >
+              <div className="flex items-center space-x-4">
+                <div 
+                  className="w-4 h-4 rounded-full"
+                  style={{
+                    backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'][i]
+                  }}
+                />
+                <div>
+                  <h3 className="font-semibold text-gray-800 dark:text-white">{section} 섹션</h3>
+                  <p className="text-xs text-gray-600 dark:text-gray-400">
+                    {section === "Hero" && "메인 소개 영역"}
+                    {section === "About" && "회사 소개"}  
+                    {section === "Services" && "제공 서비스"}
+                    {section === "Portfolio" && "작업 사례"}
+                    {section === "Contact" && "연락처 정보"}
+                  </p>
+                </div>
+              </div>
+              
+              <div className="text-right">
+                <div className="text-xs text-gray-500">스크롤 진행률</div>
+                <div className="w-16 h-2 bg-gray-300 rounded-full mt-1 overflow-hidden">
+                  <motion.div
+                    className="h-full bg-blue-500"
+                    animate={{
+                      width: scrollPosition >= i * 80 ? '100%' : '0%'
+                    }}
+                    transition={{ duration: 0.3 }}
+                  />
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Scroll Indicator */}
+        <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
+          <div className="w-1 h-32 bg-gray-300 dark:bg-gray-600 rounded-full overflow-hidden">
+            <motion.div
+              className="w-full bg-blue-500"
+              animate={{
+                height: `${(scrollPosition / 400) * 100}%`
+              }}
+              transition={{ duration: 0.1 }}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Blog-type site structure preview component
+function BlogPreview() {
+  const [currentPage, setCurrentPage] = useState(0);
+  const [isNavigating, setIsNavigating] = useState(true);
+  const pages = [
+    { title: "홈", content: "메인 페이지", color: "#3b82f6" },
+    { title: "블로그", content: "최신 글", color: "#10b981" },
+    { title: "프로젝트", content: "작업 목록", color: "#f59e0b" },
+    { title: "연락", content: "문의하기", color: "#ef4444" }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isNavigating) {
+        setCurrentPage((prev) => (prev + 1) % pages.length);
+      }
+    }, 2500);
+    return () => clearInterval(interval);
+  }, [isNavigating]);
+
+  return (
+    <div className="w-full aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header with Navigation */}
+      <div className="bg-gray-50 dark:bg-gray-800 px-6 py-3 border-b border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <motion.div 
+              className="w-6 h-6 bg-green-500 rounded-sm flex items-center justify-center"
+              whileHover={{ scale: 1.1 }}
+            >
+              <Menu className="w-4 h-4 text-white" />
+            </motion.div>
+            <span className="text-sm font-bold text-gray-800 dark:text-white">블로그형 사이트</span>
+          </div>
+          
+          {/* Navigation Menu */}
+          <div className="flex items-center space-x-4">
+            <div className="flex space-x-1">
+              {pages.map((page, i) => (
+                <motion.div
+                  key={page.title}
+                  className={`px-3 py-1 text-xs rounded cursor-pointer transition-colors ${
+                    currentPage === i 
+                      ? 'text-white font-medium' 
+                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
+                  }`}
+                  style={{
+                    backgroundColor: currentPage === i ? page.color : 'transparent'
+                  }}
+                  whileHover={{ scale: 1.05 }}
+                >
+                  {page.title}
+                </motion.div>
+              ))}
+            </div>
+            
+            <button 
+              onClick={() => setIsNavigating(!isNavigating)}
+              className="flex items-center space-x-1 px-3 py-1 bg-green-500 text-white text-xs rounded-lg hover:bg-green-600"
+            >
+              {isNavigating ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+              <span>{isNavigating ? '일시정지' : '네비게이션'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Page Content */}
+      <div className="h-[calc(100%-56px)] relative">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentPage}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.5 }}
+            className="absolute inset-0 p-6"
+            style={{
+              background: `linear-gradient(135deg, ${pages[currentPage].color}10, ${pages[currentPage].color}05)`
+            }}
+          >
+            <div className="flex items-center justify-center h-full">
+              <div className="text-center">
+                <motion.div
+                  className="w-20 h-20 rounded-lg mb-4 mx-auto flex items-center justify-center"
+                  style={{ backgroundColor: pages[currentPage].color }}
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ delay: 0.2, type: "spring" }}
+                >
+                  <span className="text-2xl text-white font-bold">
+                    {pages[currentPage].title[0]}
+                  </span>
+                </motion.div>
+                
+                <motion.h2
+                  className="text-2xl font-bold mb-2 text-gray-800 dark:text-white"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.4 }}
+                >
+                  {pages[currentPage].title} 페이지
+                </motion.h2>
+                
+                <motion.p
+                  className="text-gray-600 dark:text-gray-400"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.6 }}
+                >
+                  {pages[currentPage].content}를 확인하세요
+                </motion.p>
+
+                <motion.div
+                  className="flex justify-center space-x-2 mt-6"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.8 }}
+                >
+                  {pages.map((_, i) => (
+                    <div
+                      key={i}
+                      className={`w-2 h-2 rounded-full ${
+                        i === currentPage ? 'bg-gray-800 dark:bg-white' : 'bg-gray-300 dark:bg-gray-600'
+                      }`}
+                    />
+                  ))}
+                </motion.div>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+// Slide-type site structure preview component
+function SlidePreview() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const slides = [
+    { title: "슬라이드 1", subtitle: "시작하기", emoji: "🚀" },
+    { title: "슬라이드 2", subtitle: "기능 소개", emoji: "⚡" },
+    { title: "슬라이드 3", subtitle: "사용 방법", emoji: "💡" },
+    { title: "슬라이드 4", subtitle: "결론", emoji: "✨" }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPlaying) {
+        setCurrentSlide((prev) => (prev + 1) % slides.length);
+      }
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  return (
+    <div className="w-full aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-gray-50 dark:bg-gray-800 px-6 py-3 border-b border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <motion.div 
+              className="w-6 h-6 bg-purple-500 rounded-sm flex items-center justify-center"
+              animate={{ x: [0, 3, -3, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              <ChevronRight className="w-4 h-4 text-white" />
+            </motion.div>
+            <span className="text-sm font-bold text-gray-800 dark:text-white">슬라이드형 사이트</span>
+          </div>
+          
+          <div className="flex items-center space-x-3">
+            {/* Slide Counter */}
+            <div className="text-xs text-gray-600 dark:text-gray-400">
+              {currentSlide + 1} / {slides.length}
+            </div>
+            
+            <button 
+              onClick={() => setIsPlaying(!isPlaying)}
+              className="flex items-center space-x-1 px-3 py-1 bg-purple-500 text-white text-xs rounded-lg hover:bg-purple-600"
+            >
+              {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+              <span>{isPlaying ? '일시정지' : '재생'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Slide Content */}
+      <div className="h-[calc(100%-56px)] relative overflow-hidden bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentSlide}
+            initial={{ x: 300, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: -300, opacity: 0 }}
+            transition={{ duration: 0.5, type: "spring" }}
+            className="absolute inset-0 flex flex-col items-center justify-center p-8"
+          >
+            <motion.div
+              className="text-6xl mb-4"
+              initial={{ scale: 0, rotate: 180 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ delay: 0.2, type: "spring" }}
+            >
+              {slides[currentSlide].emoji}
+            </motion.div>
+            
+            <motion.h1
+              className="text-3xl font-bold text-gray-800 dark:text-white mb-2 text-center"
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.3 }}
+            >
+              {slides[currentSlide].title}
+            </motion.h1>
+            
+            <motion.p
+              className="text-lg text-gray-600 dark:text-gray-300 text-center"
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.4 }}
+            >
+              {slides[currentSlide].subtitle}
+            </motion.p>
+
+            {/* Progress Bar */}
+            <motion.div
+              className="absolute bottom-8 left-8 right-8"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ delay: 0.5 }}
+            >
+              <div className="w-full h-1 bg-gray-300 dark:bg-gray-600 rounded-full overflow-hidden">
+                <motion.div
+                  className="h-full bg-purple-500"
+                  animate={{
+                    width: `${((currentSlide + 1) / slides.length) * 100}%`
+                  }}
+                  transition={{ duration: 0.5 }}
+                />
+              </div>
+              <div className="flex justify-between mt-2 text-xs text-gray-500">
+                <span>시작</span>
+                <span>끝</span>
+              </div>
+            </motion.div>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Navigation Arrows */}
+        <button className="absolute left-4 top-1/2 transform -translate-y-1/2 w-8 h-8 bg-white dark:bg-gray-800 rounded-full shadow-md flex items-center justify-center hover:scale-110 transition-transform">
+          <ChevronLeft className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+        </button>
+        <button className="absolute right-4 top-1/2 transform -translate-y-1/2 w-8 h-8 bg-white dark:bg-gray-800 rounded-full shadow-md flex items-center justify-center hover:scale-110 transition-transform">
+          <ChevronRight className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// Interactive-type site structure preview component
+function InteractivePreview() {
+  const [activeElement, setActiveElement] = useState(0);
+  const [isInteracting, setIsInteracting] = useState(true);
+  const [clickCount, setClickCount] = useState(0);
+  const elements = [
+    { type: "button", label: "클릭 버튼", color: "#3b82f6", icon: "🎯" },
+    { type: "card", label: "호버 카드", color: "#10b981", icon: "💳" },
+    { type: "form", label: "입력 폼", color: "#f59e0b", icon: "📝" },
+    { type: "gallery", label: "이미지 갤러리", color: "#ef4444", icon: "🖼️" }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isInteracting) {
+        setActiveElement((prev) => (prev + 1) % elements.length);
+        setClickCount(prev => prev + 1);
+      }
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isInteracting]);
+
+  return (
+    <div className="w-full aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+      {/* Header */}
+      <div className="bg-gray-50 dark:bg-gray-800 px-6 py-3 border-b border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <motion.div 
+              className="w-6 h-6 bg-orange-500 rounded-sm flex items-center justify-center"
+              animate={{ rotate: [0, 360] }}
+              transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+            >
+              <MousePointer className="w-4 h-4 text-white" />
+            </motion.div>
+            <span className="text-sm font-bold text-gray-800 dark:text-white">인터랙티브형 사이트</span>
+          </div>
+          
+          <div className="flex items-center space-x-3">
+            <div className="text-xs text-gray-600 dark:text-gray-400">
+              상호작용 수: {clickCount}
+            </div>
+            <button 
+              onClick={() => setIsInteracting(!isInteracting)}
+              className="flex items-center space-x-1 px-3 py-1 bg-orange-500 text-white text-xs rounded-lg hover:bg-orange-600"
+            >
+              {isInteracting ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+              <span>{isInteracting ? '일시정지' : '상호작용시작'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Interactive Content */}
+      <div className="h-[calc(100%-56px)] p-6 bg-gradient-to-br from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20">
+        <div className="grid grid-cols-2 gap-4 h-full">
+          {elements.map((element, i) => (
+            <motion.div
+              key={element.type}
+              className={`rounded-lg p-4 cursor-pointer transition-all ${
+                activeElement === i 
+                  ? 'ring-2 ring-offset-2 shadow-lg' 
+                  : 'hover:shadow-md'
+              }`}
+              style={{
+                backgroundColor: activeElement === i ? element.color + '20' : '#ffffff',
+                ...(activeElement === i ? {
+                  borderColor: element.color,
+                  borderWidth: '2px',
+                  borderStyle: 'solid'
+                } : {})
+              }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              animate={activeElement === i ? {
+                scale: [1, 1.05, 1],
+                boxShadow: [
+                  '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+                  '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
+                  '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                ]
+              } : {}}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="flex items-center justify-center h-full">
+                <div className="text-center">
+                  <motion.div
+                    className="text-3xl mb-2"
+                    animate={activeElement === i ? {
+                      rotate: [0, 10, -10, 0],
+                      scale: [1, 1.2, 1]
+                    } : {}}
+                    transition={{ duration: 1, repeat: activeElement === i ? Infinity : 0 }}
+                  >
+                    {element.icon}
+                  </motion.div>
+                  <h3 className="font-semibold text-gray-800 dark:text-white mb-1">
+                    {element.label}
+                  </h3>
+                  <p className="text-xs text-gray-600 dark:text-gray-400">
+                    {activeElement === i ? '활성 상태' : '대기 중'}
+                  </p>
+                  
+                  {activeElement === i && (
+                    <motion.div
+                      className="mt-2 px-3 py-1 rounded-full text-xs text-white font-medium"
+                      style={{ backgroundColor: element.color }}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                    >
+                      상호작용 중!
+                    </motion.div>
+                  )}
+                </div>
+              </div>
+
+              {/* Ripple Effect */}
+              {activeElement === i && isInteracting && (
+                <motion.div
+                  className="absolute inset-0 rounded-lg pointer-events-none"
+                  style={{
+                    background: `radial-gradient(circle, ${element.color}30 0%, transparent 70%)`
+                  }}
+                  animate={{
+                    scale: [0, 2],
+                    opacity: [0.6, 0]
+                  }}
+                  transition={{
+                    duration: 1,
+                    repeat: Infinity
+                  }}
+                />
+              )}
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Interaction Guide */}
+        <motion.div
+          className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-xs text-gray-500 text-center"
+          animate={{ opacity: [1, 0.5, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          💡 사용자 클릭에 반응하는 인터랙티브 요소들
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
 const previewComponents: Record<string, React.ComponentType> = {
   portfolio: PortfolioPreview,
   store: StorePreview,
@@ -1647,7 +2177,11 @@ const previewComponents: Record<string, React.ComponentType> = {
   organic: OrganicPreview,
   drawing: DrawingPreview,
   "3d": ThreeDPreview,
-  luxury: LuxuryPreview
+  luxury: LuxuryPreview,
+  scroll: ScrollPreview,
+  blog: BlogPreview,
+  slide: SlidePreview,
+  interactive: InteractivePreview
 };
 
 export function SelectionPreview({ optionId, title }: SelectionPreviewProps) {
