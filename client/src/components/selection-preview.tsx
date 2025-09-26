@@ -1655,32 +1655,32 @@ function ScrollPreview() {
   }, [isScrolling]);
 
   return (
-    <div className="w-full aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-gray-50 dark:bg-gray-800 px-6 py-3 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-6 py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
-              className="w-6 h-6 bg-blue-500 rounded-sm flex items-center justify-center"
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-blue-500 rounded-sm flex items-center justify-center"
               animate={{ y: [0, -2, 0] }}
               transition={{ duration: 1.5, repeat: Infinity }}
             >
-              <ArrowDown className="w-4 h-4 text-white" />
+              <ArrowDown className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
             </motion.div>
-            <span className="text-sm font-bold text-gray-800 dark:text-white">스크롤형 사이트</span>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">스크롤형 사이트</span>
           </div>
           <button 
             onClick={() => setIsScrolling(!isScrolling)}
-            className="flex items-center space-x-1 px-3 py-1 bg-blue-500 text-white text-xs rounded-lg hover:bg-blue-600"
+            className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-blue-500 text-white text-xs rounded-lg hover:bg-blue-600"
           >
             {isScrolling ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-            <span>{isScrolling ? '일시정지' : '스크롤시작'}</span>
+            <span className="hidden sm:inline">{isScrolling ? '일시정지' : '스크롤시작'}</span>
           </button>
         </div>
       </div>
 
       {/* Scrollable Content */}
-      <div className="h-[calc(100%-56px)] relative overflow-hidden">
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] relative overflow-hidden">
         <motion.div
           className="absolute w-full"
           animate={{ y: -scrollPosition }}
@@ -1690,7 +1690,7 @@ function ScrollPreview() {
           {sections.map((section, i) => (
             <motion.div
               key={section}
-              className="h-24 border-b border-gray-200 dark:border-gray-700 p-4 flex items-center justify-between"
+              className="h-20 sm:h-24 border-b border-gray-200 dark:border-gray-700 p-3 sm:p-4 flex items-center justify-between"
               style={{
                 backgroundColor: i % 2 === 0 
                   ? 'rgb(249 250 251)' 
@@ -1699,15 +1699,15 @@ function ScrollPreview() {
               whileInView={{ opacity: 1, x: 0 }}
               initial={{ opacity: 0.7, x: -10 }}
             >
-              <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-3 sm:space-x-4">
                 <div 
-                  className="w-4 h-4 rounded-full"
+                  className="w-3 h-3 sm:w-4 sm:h-4 rounded-full"
                   style={{
                     backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'][i]
                   }}
                 />
                 <div>
-                  <h3 className="font-semibold text-gray-800 dark:text-white">{section} 섹션</h3>
+                  <h3 className="text-sm sm:font-semibold text-gray-800 dark:text-white">{section} 섹션</h3>
                   <p className="text-xs text-gray-600 dark:text-gray-400">
                     {section === "Hero" && "메인 소개 영역"}
                     {section === "About" && "회사 소개"}  
@@ -1735,8 +1735,8 @@ function ScrollPreview() {
         </motion.div>
 
         {/* Scroll Indicator */}
-        <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
-          <div className="w-1 h-32 bg-gray-300 dark:bg-gray-600 rounded-full overflow-hidden">
+        <div className="absolute right-2 sm:right-4 top-1/2 transform -translate-y-1/2">
+          <div className="w-1 h-24 sm:h-32 bg-gray-300 dark:bg-gray-600 rounded-full overflow-hidden">
             <motion.div
               className="w-full bg-blue-500"
               animate={{
@@ -1772,31 +1772,31 @@ function BlogPreview() {
   }, [isNavigating]);
 
   return (
-    <div className="w-full aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header with Navigation */}
-      <div className="bg-gray-50 dark:bg-gray-800 px-6 py-3 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-6 py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
-              className="w-6 h-6 bg-green-500 rounded-sm flex items-center justify-center"
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-green-500 rounded-sm flex items-center justify-center"
               whileHover={{ scale: 1.1 }}
             >
-              <Menu className="w-4 h-4 text-white" />
+              <Menu className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
             </motion.div>
-            <span className="text-sm font-bold text-gray-800 dark:text-white">블로그형 사이트</span>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">블로그형 사이트</span>
           </div>
           
           {/* Navigation Menu */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-2 sm:space-x-4">
             <div className="flex space-x-1">
               {pages.map((page, i) => (
                 <motion.div
                   key={page.title}
-                  className={`px-3 py-1 text-xs rounded cursor-pointer transition-colors ${
+                  className={`px-2 sm:px-3 py-1 text-xs rounded cursor-pointer transition-colors ${
                     currentPage === i 
                       ? 'text-white font-medium' 
                       : 'text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
-                  }`}
+                  } ${i > 1 ? 'hidden sm:block' : ''}`}
                   style={{
                     backgroundColor: currentPage === i ? page.color : 'transparent'
                   }}
@@ -1809,10 +1809,10 @@ function BlogPreview() {
             
             <button 
               onClick={() => setIsNavigating(!isNavigating)}
-              className="flex items-center space-x-1 px-3 py-1 bg-green-500 text-white text-xs rounded-lg hover:bg-green-600"
+              className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-green-500 text-white text-xs rounded-lg hover:bg-green-600"
             >
               {isNavigating ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-              <span>{isNavigating ? '일시정지' : '네비게이션'}</span>
+              <span className="hidden sm:inline">{isNavigating ? '일시정지' : '네비게이션'}</span>
             </button>
           </div>
         </div>
@@ -1909,22 +1909,22 @@ function SlidePreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-gray-50 dark:bg-gray-800 px-6 py-3 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-6 py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
-              className="w-6 h-6 bg-purple-500 rounded-sm flex items-center justify-center"
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-purple-500 rounded-sm flex items-center justify-center"
               animate={{ x: [0, 3, -3, 0] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
-              <ChevronRight className="w-4 h-4 text-white" />
+              <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
             </motion.div>
-            <span className="text-sm font-bold text-gray-800 dark:text-white">슬라이드형 사이트</span>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">슬라이드형 사이트</span>
           </div>
           
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             {/* Slide Counter */}
             <div className="text-xs text-gray-600 dark:text-gray-400">
               {currentSlide + 1} / {slides.length}
@@ -1932,17 +1932,17 @@ function SlidePreview() {
             
             <button 
               onClick={() => setIsPlaying(!isPlaying)}
-              className="flex items-center space-x-1 px-3 py-1 bg-purple-500 text-white text-xs rounded-lg hover:bg-purple-600"
+              className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-purple-500 text-white text-xs rounded-lg hover:bg-purple-600"
             >
               {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-              <span>{isPlaying ? '일시정지' : '재생'}</span>
+              <span className="hidden sm:inline">{isPlaying ? '일시정지' : '재생'}</span>
             </button>
           </div>
         </div>
       </div>
 
       {/* Slide Content */}
-      <div className="h-[calc(100%-56px)] relative overflow-hidden bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20">
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] relative overflow-hidden bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentSlide}
@@ -2038,39 +2038,39 @@ function InteractivePreview() {
   }, [isInteracting]);
 
   return (
-    <div className="w-full aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-gray-50 dark:bg-gray-800 px-6 py-3 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-6 py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
-              className="w-6 h-6 bg-orange-500 rounded-sm flex items-center justify-center"
+              className="w-5 h-5 sm:w-6 sm:h-6 bg-orange-500 rounded-sm flex items-center justify-center"
               animate={{ rotate: [0, 360] }}
               transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
             >
-              <MousePointer className="w-4 h-4 text-white" />
+              <MousePointer className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
             </motion.div>
-            <span className="text-sm font-bold text-gray-800 dark:text-white">인터랙티브형 사이트</span>
+            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">인터랙티브형 사이트</span>
           </div>
           
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <div className="text-xs text-gray-600 dark:text-gray-400">
               상호작용 수: {clickCount}
             </div>
             <button 
               onClick={() => setIsInteracting(!isInteracting)}
-              className="flex items-center space-x-1 px-3 py-1 bg-orange-500 text-white text-xs rounded-lg hover:bg-orange-600"
+              className="flex items-center space-x-1 px-2 sm:px-3 py-1 bg-orange-500 text-white text-xs rounded-lg hover:bg-orange-600"
             >
               {isInteracting ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-              <span>{isInteracting ? '일시정지' : '상호작용시작'}</span>
+              <span className="hidden sm:inline">{isInteracting ? '일시정지' : '상호작용시작'}</span>
             </button>
           </div>
         </div>
       </div>
 
       {/* Interactive Content */}
-      <div className="h-[calc(100%-56px)] p-6 bg-gradient-to-br from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20">
-        <div className="grid grid-cols-2 gap-4 h-full">
+      <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] p-3 sm:p-6 bg-gradient-to-br from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 h-full">
           {elements.map((element, i) => (
             <motion.div
               key={element.type}
