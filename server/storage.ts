@@ -6,7 +6,10 @@ import {
   type ProjectCreationRecord,
   type InsertProjectCreation,
   type SessionStatsRecord,
-  type InsertSessionStats
+  type InsertSessionStats,
+  type ContentItem,
+  type InsertContentItem,
+  type UpdateContentItem
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -26,6 +29,13 @@ export interface IStorage {
   // Session tracking methods
   recordSession(session: InsertSessionStats): Promise<SessionStatsRecord>;
   getSessionStats(): Promise<{ totalSessions: number; completedWizards: number; recentSessions: Array<SessionStatsRecord> }>;
+  // Content management methods
+  getContentItem(key: string): Promise<ContentItem | undefined>;
+  getAllContentItems(): Promise<ContentItem[]>;
+  getContentItemsByCategory(category: string): Promise<ContentItem[]>;
+  createContentItem(content: InsertContentItem): Promise<ContentItem>;
+  updateContentItem(key: string, content: UpdateContentItem): Promise<ContentItem | undefined>;
+  deleteContentItem(key: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -33,12 +43,47 @@ export class MemStorage implements IStorage {
   private analytics: Array<SelectionAnalyticsRecord>;
   private projects: Array<ProjectCreationRecord>;
   private sessions: Array<SessionStatsRecord>;
+  private contentItems: Map<string, ContentItem>;
 
   constructor() {
     this.users = new Map();
     this.analytics = [];
     this.projects = [];
     this.sessions = [];
+    this.contentItems = new Map();
+    
+    // Initialize with some default content
+    this.initializeDefaultContent();
+  }
+  
+  private async initializeDefaultContent() {
+    const defaultContent: InsertContentItem[] = [
+      {
+        key: "homepage_title",
+        type: "text",
+        value: "바이브 캔버스",
+        description: "홈페이지 메인 제목",
+        category: "homepage"
+      },
+      {
+        key: "homepage_subtitle",
+        type: "text",
+        value: "치킨 한마리 먹을 돈으로 만드는 AI",
+        description: "홈페이지 서브 제목",
+        category: "homepage"
+      },
+      {
+        key: "homepage_description",
+        type: "text",
+        value: "8번의 클릭 만으로 나만의 웹 사이트를 만들어보세요.",
+        description: "홈페이지 설명",
+        category: "homepage"
+      }
+    ];
+
+    for (const content of defaultContent) {
+      await this.createContentItem(content);
+    }
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -131,6 +176,56 @@ export class MemStorage implements IStorage {
       completedWizards,
       recentSessions,
     };
+  }
+
+  // Content management methods
+  async getContentItem(key: string): Promise<ContentItem | undefined> {
+    return this.contentItems.get(key);
+  }
+
+  async getAllContentItems(): Promise<ContentItem[]> {
+    return Array.from(this.contentItems.values()).sort((a, b) => 
+      b.updatedAt.getTime() - a.updatedAt.getTime()
+    );
+  }
+
+  async getContentItemsByCategory(category: string): Promise<ContentItem[]> {
+    return Array.from(this.contentItems.values())
+      .filter(item => item.category === category)
+      .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
+  }
+
+  async createContentItem(content: InsertContentItem): Promise<ContentItem> {
+    const item: ContentItem = {
+      id: Array.from(this.contentItems.values()).length + 1,
+      ...content,
+      category: content.category || null,
+      description: content.description || null,
+      updatedAt: new Date(),
+    };
+    this.contentItems.set(content.key, item);
+    return item;
+  }
+
+  async updateContentItem(key: string, content: UpdateContentItem): Promise<ContentItem | undefined> {
+    const existingItem = this.contentItems.get(key);
+    if (!existingItem) {
+      return undefined;
+    }
+
+    const updatedItem: ContentItem = {
+      ...existingItem,
+      ...content,
+      category: content.category !== undefined ? content.category || null : existingItem.category,
+      description: content.description !== undefined ? content.description || null : existingItem.description,
+      updatedAt: new Date(),
+    };
+    this.contentItems.set(key, updatedItem);
+    return updatedItem;
+  }
+
+  async deleteContentItem(key: string): Promise<boolean> {
+    return this.contentItems.delete(key);
   }
 }
 

@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertAnalyticsSchema, insertProjectCreationSchema, insertSessionStatsSchema } from "@shared/schema";
+import { insertAnalyticsSchema, insertProjectCreationSchema, insertSessionStatsSchema, insertContentItemSchema, updateContentItemSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Admin authentication
@@ -89,6 +89,102 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Failed to record session:", error);
       res.status(400).json({ error: "Invalid request data" });
+    }
+  });
+
+  // Content Management APIs
+  
+  // Get all content items
+  app.get("/api/content", async (req, res) => {
+    try {
+      const category = req.query.category as string;
+      const items = category ? 
+        await storage.getContentItemsByCategory(category) :
+        await storage.getAllContentItems();
+      res.json(items);
+    } catch (error) {
+      console.error("Failed to get content items:", error);
+      res.status(500).json({ error: "Failed to retrieve content items" });
+    }
+  });
+
+  // Get single content item by key
+  app.get("/api/content/:key", async (req, res) => {
+    try {
+      const { key } = req.params;
+      const item = await storage.getContentItem(key);
+      if (!item) {
+        return res.status(404).json({ error: "Content item not found" });
+      }
+      res.json(item);
+    } catch (error) {
+      console.error("Failed to get content item:", error);
+      res.status(500).json({ error: "Failed to retrieve content item" });
+    }
+  });
+
+  // Create content item (Admin only)
+  app.post("/api/content", async (req, res) => {
+    try {
+      // Check admin authentication
+      const isAdmin = (req as any).session?.isAdmin || false;
+      if (!isAdmin) {
+        return res.status(401).json({ error: "관리자 권한이 필요합니다" });
+      }
+
+      const validated = insertContentItemSchema.parse(req.body);
+      const item = await storage.createContentItem(validated);
+      res.json(item);
+    } catch (error) {
+      console.error("Failed to create content item:", error);
+      res.status(400).json({ error: "Invalid request data" });
+    }
+  });
+
+  // Update content item (Admin only)
+  app.put("/api/content/:key", async (req, res) => {
+    try {
+      // Check admin authentication
+      const isAdmin = (req as any).session?.isAdmin || false;
+      if (!isAdmin) {
+        return res.status(401).json({ error: "관리자 권한이 필요합니다" });
+      }
+
+      const { key } = req.params;
+      const validated = updateContentItemSchema.parse(req.body);
+      const item = await storage.updateContentItem(key, validated);
+      
+      if (!item) {
+        return res.status(404).json({ error: "Content item not found" });
+      }
+      
+      res.json(item);
+    } catch (error) {
+      console.error("Failed to update content item:", error);
+      res.status(400).json({ error: "Invalid request data" });
+    }
+  });
+
+  // Delete content item (Admin only)
+  app.delete("/api/content/:key", async (req, res) => {
+    try {
+      // Check admin authentication
+      const isAdmin = (req as any).session?.isAdmin || false;
+      if (!isAdmin) {
+        return res.status(401).json({ error: "관리자 권한이 필요합니다" });
+      }
+
+      const { key } = req.params;
+      const deleted = await storage.deleteContentItem(key);
+      
+      if (!deleted) {
+        return res.status(404).json({ error: "Content item not found" });
+      }
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Failed to delete content item:", error);
+      res.status(500).json({ error: "Failed to delete content item" });
     }
   });
 

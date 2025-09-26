@@ -84,3 +84,33 @@ export const designSystemSchema = z.object({
 
 export type DesignSelection = z.infer<typeof designSelectionSchema>;
 export type DesignSystem = z.infer<typeof designSystemSchema>;
+
+// Content management for admin editable content
+export const contentItems = pgTable("content_items", {
+  id: serial("id").primaryKey(),
+  key: text("key").notNull().unique(),
+  type: text("type").notNull(), // 'text', 'image', 'html'
+  value: text("value").notNull(),
+  description: text("description"), // Admin description of what this content is for
+  category: text("category"), // Optional grouping (e.g., 'homepage', 'categories', 'general')
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertContentItemSchema = createInsertSchema(contentItems).pick({
+  key: true,
+  type: true,
+  value: true,
+  description: true,
+  category: true,
+});
+
+export const updateContentItemSchema = createInsertSchema(contentItems).pick({
+  type: true,
+  value: true,
+  description: true,
+  category: true,
+}).partial();
+
+export type InsertContentItem = z.infer<typeof insertContentItemSchema>;
+export type UpdateContentItem = z.infer<typeof updateContentItemSchema>;
+export type ContentItem = typeof contentItems.$inferSelect;
