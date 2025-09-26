@@ -1,11 +1,11 @@
 import { 
-  Circle, Grid3x3, Leaf, Crown, Sparkles, Building2,
-  BarChart3, Grid2x2, Scroll, Grid, Split, Maximize2,
-  Navigation, Menu, Layout, Palette, Activity,
-  Type, Image, ArrowRight, Monitor, Smartphone,
-  Users, ShoppingCart, Star, Shield, Zap,
-  FileText, Briefcase, Heart, MessageCircle,
-  TrendingUp, Globe, Settings, Calendar, Clock
+  User, ShoppingCart, Users, Play, BarChart3, Gamepad2,
+  Minus, Palette, Clock, Zap, Leaf, PenTool, Box, Crown,
+  ArrowDown, FileText, Presentation, MousePointer,
+  Menu, Grid3x3, AlignJustify, Filter,
+  Grid2x2, CreditCard, Monitor, AlignCenter,
+  MousePointer2, Move, Sparkles, MinusCircle,
+  Smartphone, MonitorSpeaker, Layers
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { DesignOption } from "@/data/design-options";
@@ -32,88 +32,55 @@ export function SelectionCard({ option, category, isSelected, onSelect, onClearS
   const getIconForMotionType = () => {
     const iconProps = { size: 24, className: "text-purple-600 dark:text-purple-400" };
     
-    switch (option.motionType) {
-      // 1. 핵심 아이덴티티
-      case "zen-circle": return <Circle {...iconProps} />;
-      case "tech-grid": return <Grid3x3 {...iconProps} />;
-      case "growing-plant": return <Leaf {...iconProps} />;
-      case "luxury-text": return <Crown {...iconProps} />;
-      case "bouncing-shapes": return <Sparkles {...iconProps} />;
-      case "building-blocks": return <Building2 {...iconProps} />;
+    switch (option.id) {
+      // 1. 핵심기능
+      case "portfolio": return <User {...iconProps} />;
+      case "store": return <ShoppingCart {...iconProps} />;
+      case "community": return <Users {...iconProps} />;
+      case "media": return <Play {...iconProps} />;
+      case "survey": return <BarChart3 {...iconProps} />;
+      case "play": return <Gamepad2 {...iconProps} />;
       
-      // 2. 레이아웃 시스템
-      case "dashboard-animation": return <BarChart3 {...iconProps} />;
-      case "magazine-grid": return <Grid2x2 {...iconProps} />;
-      case "scrolling-text": return <Scroll {...iconProps} />;
-      case "grid-formation": return <Grid {...iconProps} />;
-      case "split-animation": return <Split {...iconProps} />;
-      case "hero-expand": return <Maximize2 {...iconProps} />;
+      // 2. 디자인 컨셉
+      case "simple": return <Minus {...iconProps} />;
+      case "colorful": return <Palette {...iconProps} />;
+      case "retro": return <Clock {...iconProps} />;
+      case "futuristic": return <Zap {...iconProps} />;
+      case "organic": return <Leaf {...iconProps} />;
+      case "drawing": return <PenTool {...iconProps} />;
+      case "3d": return <Box {...iconProps} />;
+      case "luxury": return <Crown {...iconProps} />;
       
-      // 3. 내비게이션 스타일
-      case "top-nav": return <Navigation {...iconProps} />;
-      case "hamburger-slide": return <Menu {...iconProps} />;
-      case "mega-dropdown": return <Layout {...iconProps} />;
-      case "sidebar-fixed": return <Layout {...iconProps} />;
-      case "bottom-tabs": return <Navigation {...iconProps} />;
-      case "dot-scroll": return <ArrowRight {...iconProps} />;
+      // 3. 사이트 구조
+      case "scroll": return <ArrowDown {...iconProps} />;
+      case "blog": return <FileText {...iconProps} />;
+      case "slide": return <Presentation {...iconProps} />;
+      case "interactive": return <MousePointer {...iconProps} />;
       
-      // 4. 컬러 시스템
-      case "color-variations": return <Palette {...iconProps} />;
-      case "color-wheel": return <Palette {...iconProps} />;
-      case "split-colors": return <Palette {...iconProps} />;
-      case "gradient-mesh": return <Palette {...iconProps} />;
-      case "monochrome-accent": return <Palette {...iconProps} />;
-      case "brand-colors": return <Palette {...iconProps} />;
+      // 4. 메뉴 스타일
+      case "menu-bar": return <Menu {...iconProps} />;
+      case "bento-menu": return <Grid3x3 {...iconProps} />;
+      case "hamburger-menu": return <AlignJustify {...iconProps} />;
+      case "filter-menu": return <Filter {...iconProps} />;
       
-      // 5. 타이포그래피
-      case "font-mixing": return <Type {...iconProps} />;
-      case "headline-focus": return <Type {...iconProps} />;
-      case "minimalist-type": return <Type {...iconProps} />;
-      case "playful-fonts": return <Type {...iconProps} />;
-      case "reading-focus": return <Type {...iconProps} />;
-      case "bold-statement": return <Type {...iconProps} />;
+      // 5. 레이아웃 시스템
+      case "grid": return <Grid2x2 {...iconProps} />;
+      case "card": return <CreditCard {...iconProps} />;
+      case "fullscreen": return <Monitor {...iconProps} />;
+      case "center": return <AlignCenter {...iconProps} />;
       
-      // 6. 이미지 & 미디어
-      case "hero-visuals": return <Image {...iconProps} />;
-      case "grid-gallery": return <Image {...iconProps} />;
-      case "video-background": return <Monitor {...iconProps} />;
-      case "icon-language": return <Image {...iconProps} />;
-      case "illustration-focus": return <Image {...iconProps} />;
-      case "photography-driven": return <Image {...iconProps} />;
+      // 6. 효과
+      case "parallax": return <Move {...iconProps} />;
+      case "interaction-button": return <MousePointer2 {...iconProps} />;
+      case "smooth-transition": return <Sparkles {...iconProps} />;
+      case "minimal": return <MinusCircle {...iconProps} />;
       
-      // 7. 인터랙션 & 애니메이션
-      case "hover-magic": return <Activity {...iconProps} />;
-      case "scroll-reveal": return <Activity {...iconProps} />;
-      case "micro-interactions": return <Activity {...iconProps} />;
-      case "loading-delight": return <Activity {...iconProps} />;
-      case "page-transitions": return <Activity {...iconProps} />;
-      case "static-solid": return <Monitor {...iconProps} />;
-      
-      // 8. 반응형 & 디바이스
+      // 7. 반응형 전략
+      case "universal": return <Layers {...iconProps} />;
       case "mobile-first": return <Smartphone {...iconProps} />;
-      case "desktop-optimized": return <Monitor {...iconProps} />;
-      case "adaptive-layout": return <Monitor {...iconProps} />;
-      case "touch-friendly": return <Smartphone {...iconProps} />;
-      case "keyboard-shortcuts": return <Monitor {...iconProps} />;
-      case "universal-design": return <Monitor {...iconProps} />;
+      case "desktop-first": return <MonitorSpeaker {...iconProps} />;
       
-      // 9. 목적 & 기능
-      case "community-social": return <Users {...iconProps} />;
-      case "ecommerce-sales": return <ShoppingCart {...iconProps} />;
-      case "portfolio-showcase": return <Star {...iconProps} />;
-      case "corporate-trust": return <Shield {...iconProps} />;
-      case "startup-energy": return <Zap {...iconProps} />;
-      case "content-publishing": return <FileText {...iconProps} />;
-      
-      // 10. 기타 & 트렌드
-      case "neumorphism": return <Circle {...iconProps} />;
-      case "glassmorphism": return <Circle {...iconProps} />;
-      case "dark-mode": return <Monitor {...iconProps} />;
-      case "brutalism": return <Building2 {...iconProps} />;
-      case "retro-nostalgia": return <Heart {...iconProps} />;
-      case "ai-integration": return <Zap {...iconProps} />;
-      
-      default: return <Circle {...iconProps} />;
+      default: return <User {...iconProps} />;
     }
   };
 
