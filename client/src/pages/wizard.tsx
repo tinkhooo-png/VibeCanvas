@@ -7,7 +7,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { MarkdownModal } from "@/components/markdown-modal";
 import { SelectionStatusPanel } from "@/components/selection-status-panel";
 import { useSelection } from "@/hooks/use-selection";
-import { ArrowLeft, ArrowRight, Check, FileText, RefreshCw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, FileText, RefreshCw, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { motion } from "framer-motion";
@@ -168,9 +168,21 @@ function WizardPage() {
       <div className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
         <div className="container mx-auto px-4 sm:px-6 py-3">
           <div className="flex items-center justify-between">
-            <h1 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white truncate" data-testid="text-wizard-title">
-              Vibe Canvas - 단계별 설정
-            </h1>
+            <div className="flex items-center space-x-3">
+              <Button
+                onClick={() => setLocation("/")}
+                variant="outline"
+                size="sm"
+                className="h-8 px-3 text-xs flex items-center space-x-1"
+                data-testid="button-home"
+              >
+                <Home className="w-3 h-3" />
+                <span className="hidden sm:inline">홈</span>
+              </Button>
+              <h1 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white truncate" data-testid="text-wizard-title">
+                Vibe Canvas - 단계별 설정
+              </h1>
+            </div>
             <div className="text-xs sm:text-sm text-gray-600 dark:text-white flex-shrink-0" data-testid="text-step-indicator">
               {stepNumber}/{totalCategories}
             </div>
