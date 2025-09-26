@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, timestamp, serial } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, timestamp, serial, integer } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -36,6 +36,38 @@ export const insertAnalyticsSchema = createInsertSchema(selectionAnalytics).pick
 
 export type InsertAnalytics = z.infer<typeof insertAnalyticsSchema>;
 export type SelectionAnalyticsRecord = typeof selectionAnalytics.$inferSelect;
+
+// Project creation tracking
+export const projectCreations = pgTable("project_creations", {
+  id: serial("id").primaryKey(),
+  projectDescription: text("project_description").notNull(),
+  selectionCount: integer("selection_count").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertProjectCreationSchema = createInsertSchema(projectCreations).pick({
+  projectDescription: true,
+  selectionCount: true,
+});
+
+export type InsertProjectCreation = z.infer<typeof insertProjectCreationSchema>;
+export type ProjectCreationRecord = typeof projectCreations.$inferSelect;
+
+// Session tracking for usage statistics
+export const sessionStats = pgTable("session_stats", {
+  id: serial("id").primaryKey(),
+  visitedAt: timestamp("visited_at").defaultNow().notNull(),
+  userAgent: text("user_agent"),
+  completedWizard: text("completed_wizard").default("false").notNull(),
+});
+
+export const insertSessionStatsSchema = createInsertSchema(sessionStats).pick({
+  userAgent: true,
+  completedWizard: true,
+});
+
+export type InsertSessionStats = z.infer<typeof insertSessionStatsSchema>;
+export type SessionStatsRecord = typeof sessionStats.$inferSelect;
 
 // Design selection schemas
 export const designSelectionSchema = z.object({
