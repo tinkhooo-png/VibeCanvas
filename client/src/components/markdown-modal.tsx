@@ -96,7 +96,7 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
             
             <button
               onClick={copyToClipboard}
-              className="bg-sunset-500 hover:bg-sunset-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-colors flex items-center justify-center space-x-2 text-sm sm:text-base"
+              className="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-colors flex items-center justify-center space-x-2 text-sm sm:text-base"
               data-testid="copy-button"
             >
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
