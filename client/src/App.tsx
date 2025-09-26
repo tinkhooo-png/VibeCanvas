@@ -1,5 +1,5 @@
 import { Switch, Route, Redirect } from "wouter";
-import { queryClient } from "./lib/queryClient";
+import { queryClient, apiRequest } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -10,6 +10,7 @@ import AdminStats from "@/pages/admin-stats";
 import StartPage from "@/pages/start";
 import WizardPage from "@/pages/wizard";
 import NotFound from "@/pages/not-found";
+import { useEffect } from "react";
 
 function Router() {
   return (
@@ -26,6 +27,23 @@ function Router() {
 }
 
 function App() {
+  // Track session on app load
+  useEffect(() => {
+    const trackSession = async () => {
+      try {
+        await apiRequest("POST", "/api/analytics/session", {
+          userAgent: navigator.userAgent,
+          completedWizard: "false", // Will be updated if user completes wizard
+        });
+      } catch (error) {
+        console.error("Failed to track session:", error);
+        // Don't block the app if analytics fails
+      }
+    };
+
+    trackSession();
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider defaultTheme="light" storageKey="vibe-canvas-theme">

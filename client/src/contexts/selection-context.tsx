@@ -356,6 +356,18 @@ export function SelectionProvider({ children }: SelectionProviderProps) {
       markdown += `### 프로젝트 설명\n\n${projectDescription.trim()}\n\n`;
     }
     
+    // Track project creation for analytics
+    try {
+      apiRequest("POST", "/api/analytics/project", {
+        projectDescription: projectDescription.trim() || "프로젝트 설명 없음",
+        selectionCount,
+      }).catch((error) => {
+        console.error("Failed to track project creation:", error);
+        // Don't block the UI if analytics fails
+      });
+    } catch (error) {
+      console.error("Failed to track project creation:", error);
+    }
     
     return markdown;
   };

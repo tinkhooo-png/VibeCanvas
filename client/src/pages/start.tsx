@@ -176,9 +176,14 @@ export default function StartPage() {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="text-center"
           >
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">
               무료로 시작하세요 • 로그인 불필요 • 즉시 사용 가능
             </p>
+            <Link href="/admin/stats">
+              <span className="text-xs text-gray-400 dark:text-gray-500 hover:text-purple-500 dark:hover:text-purple-400 transition-colors cursor-pointer">
+                관리자
+              </span>
+            </Link>
           </motion.div>
         </div>
       </main>

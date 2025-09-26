@@ -15,14 +15,39 @@ interface SelectionStat {
   count: number;
 }
 
+interface ProjectStat {
+  projectDescription: string;
+  selectionCount: number;
+  createdAt: string;
+}
+
+interface SessionStats {
+  totalSessions: number;
+  completedWizards: number;
+  recentSessions: Array<{
+    id: number;
+    visitedAt: string;
+    userAgent: string | null;
+    completedWizard: string;
+  }>;
+}
+
+interface AdminStats {
+  selections: SelectionStat[];
+  projects: ProjectStat[];
+  sessions: SessionStats;
+}
+
 export default function AdminStats() {
   const [password, setPassword] = useState("");
   const { isAdmin, isLoading: authLoading, login, logout, loginError, isLoggingIn } = useAdminAuth();
   
-  const { data: stats, isLoading, error } = useQuery<SelectionStat[]>({
+  const { data: adminStats, isLoading, error } = useQuery<AdminStats>({
     queryKey: ["/api/analytics/stats"],
     enabled: isAdmin, // Only fetch stats if admin is authenticated
   });
+  
+  const stats = adminStats?.selections || [];
   
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -218,7 +243,7 @@ export default function AdminStats() {
 
       <div className="container mx-auto px-4 sm:px-6 py-8">
         {/* Summary Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <motion.div
             className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700"
             whileHover={{ y: -5 }}
@@ -258,12 +283,29 @@ export default function AdminStats() {
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-gray-600 dark:text-gray-300 text-sm font-medium">인기 선택지</p>
-                <p className="text-3xl font-bold text-gray-900 dark:text-white">{topSelections[0]?.count || 0}</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">{topSelections[0]?.title || "데이터 없음"}</p>
+                <p className="text-gray-600 dark:text-gray-300 text-sm font-medium">생성된 프로젝트</p>
+                <p className="text-3xl font-bold text-gray-900 dark:text-white">{adminStats?.projects.length || 0}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">사용자 맞춤 디자인</p>
               </div>
-              <div className="p-3 bg-sunset-100 dark:bg-sunset-900/30 rounded-full">
-                <Eye className="w-6 h-6 text-sunset-600 dark:text-sunset-400" />
+              <div className="p-3 bg-purple-100 dark:bg-purple-900/30 rounded-full">
+                <Eye className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700"
+            whileHover={{ y: -5 }}
+            transition={{ type: "spring", stiffness: 300 }}
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-gray-600 dark:text-gray-300 text-sm font-medium">총 세션</p>
+                <p className="text-3xl font-bold text-gray-900 dark:text-white">{adminStats?.sessions.totalSessions || 0}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">완료: {adminStats?.sessions.completedWizards || 0}회</p>
+              </div>
+              <div className="p-3 bg-indigo-100 dark:bg-indigo-900/30 rounded-full">
+                <Users className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
               </div>
             </div>
           </motion.div>
@@ -320,12 +362,102 @@ export default function AdminStats() {
           </div>
         </motion.div>
 
+        {/* Recent Projects */}
+        <motion.div
+          className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700 mb-8"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+        >
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center">
+            <Eye className="w-6 h-6 mr-2 text-sunset-600 dark:text-sunset-400" />
+            최근 생성된 프로젝트
+          </h2>
+          <div className="space-y-4">
+            {adminStats?.projects.slice(0, 10).map((project, index) => (
+              <motion.div
+                key={index}
+                className="flex items-start justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: index * 0.05 }}
+                whileHover={{ scale: 1.02 }}
+              >
+                <div className="flex-1">
+                  <h3 className="font-medium text-gray-900 dark:text-white mb-1">
+                    "{project.projectDescription}"
+                  </h3>
+                  <div className="flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400">
+                    <span>선택지 {project.selectionCount}개</span>
+                    <span>{new Date(project.createdAt).toLocaleString('ko-KR')}</span>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+            {(!adminStats?.projects || adminStats.projects.length === 0) && (
+              <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+                아직 생성된 프로젝트가 없습니다
+              </div>
+            )}
+          </div>
+        </motion.div>
+
+        {/* Recent Sessions */}
+        <motion.div
+          className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700 mb-8"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+        >
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center">
+            <Users className="w-6 h-6 mr-2 text-sunset-600 dark:text-sunset-400" />
+            최근 세션 활동
+          </h2>
+          <div className="space-y-3">
+            {adminStats?.sessions.recentSessions.map((session, index) => (
+              <motion.div
+                key={session.id}
+                className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: index * 0.05 }}
+                whileHover={{ scale: 1.02 }}
+              >
+                <div>
+                  <div className="text-sm text-gray-600 dark:text-gray-300">
+                    {new Date(session.visitedAt).toLocaleString('ko-KR')}
+                  </div>
+                  {session.userAgent && (
+                    <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                      {session.userAgent.slice(0, 60)}...
+                    </div>
+                  )}
+                </div>
+                <div className="flex items-center space-x-2">
+                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${
+                    session.completedWizard === "true" 
+                      ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' 
+                      : 'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400'
+                  }`}>
+                    {session.completedWizard === "true" ? "완료" : "진행중"}
+                  </span>
+                </div>
+              </motion.div>
+            ))}
+            {(!adminStats?.sessions.recentSessions || adminStats.sessions.recentSessions.length === 0) && (
+              <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+                최근 세션이 없습니다
+              </div>
+            )}
+          </div>
+        </motion.div>
+
         {/* Category Breakdown */}
         <motion.div
           className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
+          transition={{ delay: 0.5 }}
         >
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center">
             <BarChart3 className="w-6 h-6 mr-2 text-sunset-600 dark:text-sunset-400" />

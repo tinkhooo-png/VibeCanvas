@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertAnalyticsSchema } from "@shared/schema";
+import { insertAnalyticsSchema, insertProjectCreationSchema, insertSessionStatsSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Admin authentication
@@ -53,11 +53,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(401).json({ error: "관리자 권한이 필요합니다" });
       }
       
-      const stats = await storage.getSelectionStats();
-      res.json(stats);
+      const selectionStats = await storage.getSelectionStats();
+      const projectStats = await storage.getProjectStats();
+      const sessionStats = await storage.getSessionStats();
+      
+      res.json({
+        selections: selectionStats,
+        projects: projectStats,
+        sessions: sessionStats,
+      });
     } catch (error) {
       console.error("Failed to get analytics stats:", error);
       res.status(500).json({ error: "Failed to retrieve statistics" });
+    }
+  });
+
+  // Project creation tracking
+  app.post("/api/analytics/project", async (req, res) => {
+    try {
+      const validated = insertProjectCreationSchema.parse(req.body);
+      const record = await storage.recordProjectCreation(validated);
+      res.json(record);
+    } catch (error) {
+      console.error("Failed to record project creation:", error);
+      res.status(400).json({ error: "Invalid request data" });
+    }
+  });
+
+  // Session tracking
+  app.post("/api/analytics/session", async (req, res) => {
+    try {
+      const validated = insertSessionStatsSchema.parse(req.body);
+      const record = await storage.recordSession(validated);
+      res.json(record);
+    } catch (error) {
+      console.error("Failed to record session:", error);
+      res.status(400).json({ error: "Invalid request data" });
     }
   });
 
