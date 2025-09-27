@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { motion } from "framer-motion";
 import { projectExamples } from "@/data/project-examples";
+import { Footer } from "@/components/footer";
 
 function WizardPage() {
   const { step } = useParams<{ step: string }>();
@@ -413,6 +414,9 @@ function WizardPage() {
         isOpen={showMarkdownModal}
         onClose={handleCloseMarkdownModal}
       />
+
+      {/* Footer */}
+      <Footer />
     </div>
   );
 }

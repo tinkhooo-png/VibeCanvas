@@ -9,6 +9,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
+import { Footer } from "@/components/footer";
 import type { GuestbookEntry, InsertGuestbook, User } from "@shared/schema";
 
 export function Guestbook() {
@@ -286,6 +287,9 @@ export function Guestbook() {
           </div>
         )}
       </div>
+      
+      {/* Footer */}
+      <Footer />
     </div>
   );
 }
