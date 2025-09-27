@@ -209,7 +209,7 @@ export default function StartPage() {
                     value={projectDescription || ""}
                     onChange={(e) => updateProjectDescription && updateProjectDescription(e.target.value)}
                     placeholder="예: 개인 포트폴리오 웹사이트를 만들고 싶습니다. 미니멀하고 깔끔한 디자인으로, 제 작업물들을 잘 보여줄 수 있었으면 좋겠어요."
-                    className="min-h-32 text-base leading-relaxed resize-none border-0 bg-gray-50/50 dark:bg-gray-700/50 focus:bg-white dark:focus:bg-gray-700 transition-colors"
+                    className="min-h-32 text-base leading-relaxed resize-none border-2 border-gray-200 dark:border-gray-600 bg-gray-50/50 dark:bg-gray-700/50 focus:bg-white dark:focus:bg-gray-700 focus:border-purple-500 dark:focus:border-purple-400 transition-all duration-200 text-gray-600 dark:text-gray-300 placeholder:text-gray-400 dark:placeholder:text-gray-500"
                     data-testid="textarea-home-project-description"
                   />
                 </div>
