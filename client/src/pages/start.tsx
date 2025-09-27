@@ -57,7 +57,7 @@ export default function StartPage() {
   };
 
   const handleLogin = () => {
-    window.location.href = '/login';
+    window.location.href = '/api/login';
   };
 
   const features = [
@@ -95,17 +95,7 @@ export default function StartPage() {
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={async () => {
-                    try {
-                      const response = await fetch('/api/auth/logout', { method: 'POST' });
-                      if (response.ok) {
-                        window.location.href = '/';
-                      }
-                    } catch (error) {
-                      console.error('Logout error:', error);
-                      window.location.href = '/';
-                    }
-                  }}
+                  onClick={() => window.location.href = '/api/logout'}
                   className="text-gray-600 dark:text-gray-300"
                   data-testid="button-logout"
                 >
@@ -117,12 +107,12 @@ export default function StartPage() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => window.location.href = '/login'}
+                onClick={() => window.location.href = '/api/login'}
                 className="text-purple-600 dark:text-purple-400 border-purple-300 dark:border-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900"
                 data-testid="button-login"
               >
                 <LogIn className="w-4 h-4 mr-1" />
-                로그인
+                구글 로그인
               </Button>
             )}
             <ThemeToggle />
@@ -281,7 +271,7 @@ export default function StartPage() {
             <DialogDescription className="text-center">
               나만의 디자인 시스템을 만들어보세요!
               <br />
-              이메일로 간편하게 시작하세요.
+              구글 계정으로 로그인하고 시작하세요.
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col space-y-4 mt-6">
@@ -291,10 +281,10 @@ export default function StartPage() {
               data-testid="dialog-login-button"
             >
               <LogIn className="w-4 h-4 mr-2" />
-              매직링크로 시작하기
+              구글 계정으로 로그인
             </Button>
             <p className="text-xs text-center text-gray-500 dark:text-gray-400">
-              비밀번호 없는 안전한 이메일 인증으로 로그인됩니다.
+              로그인은 구글 계정을 통해 안전하게 처리됩니다.
             </p>
           </div>
         </DialogContent>

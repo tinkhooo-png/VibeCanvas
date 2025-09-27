@@ -11,9 +11,7 @@ import {
   type InsertContentItem,
   type UpdateContentItem,
   type GuestbookEntry,
-  type InsertGuestbook,
-  type MagicLinkToken,
-  type InsertMagicLinkToken
+  type InsertGuestbook
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -22,14 +20,8 @@ import { randomUUID } from "crypto";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
-  getUserByEmail(email: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
   getAllUsers(): Promise<User[]>;
-  
-  // Magic link operations
-  createMagicLinkToken(token: InsertMagicLinkToken): Promise<MagicLinkToken>;
-  getMagicLinkToken(token: string): Promise<MagicLinkToken | undefined>;
-  useMagicLinkToken(token: string): Promise<boolean>;
   // Analytics methods
   recordSelection(analytics: InsertAnalytics): Promise<SelectionAnalyticsRecord>;
   getSelectionStats(): Promise<Array<{ category: string; optionId: string; title: string; count: number }>>;
@@ -58,7 +50,6 @@ export class MemStorage implements IStorage {
   private sessions: Array<SessionStatsRecord>;
   private contentItems: Map<string, ContentItem>;
   private guestbookEntries: Array<GuestbookEntry>;
-  private magicTokens: Map<string, MagicLinkToken>;
 
   constructor() {
     this.users = new Map();
@@ -67,7 +58,6 @@ export class MemStorage implements IStorage {
     this.sessions = [];
     this.contentItems = new Map();
     this.guestbookEntries = [];
-    this.magicTokens = new Map();
     
     // Initialize with some default content
     this.initializeDefaultContent();
@@ -107,33 +97,14 @@ export class MemStorage implements IStorage {
     return this.users.get(id);
   }
 
-  async getUserByEmail(email: string): Promise<User | undefined> {
-    for (const user of Array.from(this.users.values())) {
-      if (user.email === email) {
-        return user;
-      }
-    }
-    return undefined;
-  }
-
   async upsertUser(userData: UpsertUser): Promise<User> {
-    // Find existing user by email first
-    let existingUser: User | undefined;
-    if (userData.email) {
-      existingUser = await this.getUserByEmail(userData.email);
-    }
-    if (!existingUser && userData.id) {
-      existingUser = this.users.get(userData.id);
-    }
-
+    const existingUser = this.users.get(userData.id!);
     const user: User = {
-      id: existingUser?.id || userData.id || randomUUID(),
-      email: userData.email || '',
+      id: userData.id || randomUUID(),
+      email: userData.email || null,
       firstName: userData.firstName || null,
       lastName: userData.lastName || null,
       profileImageUrl: userData.profileImageUrl || null,
-      autoLoginEnabled: userData.autoLoginEnabled || 'false',
-      lastLoginAt: userData.lastLoginAt || null,
       createdAt: existingUser?.createdAt || new Date(),
       updatedAt: new Date(),
     };
@@ -289,35 +260,6 @@ export class MemStorage implements IStorage {
   async getGuestbookEntries(): Promise<GuestbookEntry[]> {
     return this.guestbookEntries
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-  }
-
-  // Magic link operations
-  async createMagicLinkToken(tokenData: InsertMagicLinkToken): Promise<MagicLinkToken> {
-    const id = Math.floor(Math.random() * 1000000);
-    const token: MagicLinkToken = {
-      id,
-      email: tokenData.email,
-      token: tokenData.token,
-      expiresAt: tokenData.expiresAt,
-      used: null,
-      autoLogin: tokenData.autoLogin || 'false',
-      createdAt: new Date(),
-    };
-    this.magicTokens.set(tokenData.token, token);
-    return token;
-  }
-
-  async getMagicLinkToken(token: string): Promise<MagicLinkToken | undefined> {
-    return this.magicTokens.get(token);
-  }
-
-  async useMagicLinkToken(token: string): Promise<boolean> {
-    const tokenRecord = this.magicTokens.get(token);
-    if (tokenRecord) {
-      tokenRecord.used = new Date();
-      return true;
-    }
-    return false;
   }
 }
 

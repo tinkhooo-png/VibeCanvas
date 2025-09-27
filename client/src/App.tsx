@@ -10,7 +10,6 @@ import Home from "@/pages/home";
 import AdminStats from "@/pages/admin-stats";
 import StartPage from "@/pages/start";
 import WizardPage from "@/pages/wizard";
-import LoginPage from "@/pages/login";
 import NotFound from "@/pages/not-found";
 import { useEffect } from "react";
 
@@ -21,7 +20,6 @@ function Router() {
         <Redirect to="/start" />
       </Route>
       <Route path="/start" component={StartPage} />
-      <Route path="/login" component={LoginPage} />
       <Route path="/wizard/:step" component={WizardPage} />
       <Route path="/admin/stats" component={AdminStats} />
       <Route component={NotFound} />

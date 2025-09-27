@@ -1,12 +1,12 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupMagicAuth, isAuthenticated } from "./magicAuth";
+import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertAnalyticsSchema, insertProjectCreationSchema, insertSessionStatsSchema, insertContentItemSchema, updateContentItemSchema, insertGuestbookSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Magic link auth setup
-  await setupMagicAuth(app);
+  // Replit Auth setup
+  await setupAuth(app);
 
   // Admin authentication
   const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "Pinwheel";
@@ -40,7 +40,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth user endpoint
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {
-      const user = req.user; // User is already attached by isAuthenticated middleware
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
       res.json(user);
     } catch (error) {
       console.error("Error fetching user:", error);
