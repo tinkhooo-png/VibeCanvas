@@ -26,9 +26,8 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
   // Start the guided interaction when modal opens
   useEffect(() => {
     if (isOpen) {
-      // Show copy button guide after a brief delay
-      const timer = setTimeout(() => setShowCopyGuide(true), 1500);
-      timersRef.current.push(timer);
+      // Show copy button guide immediately when modal opens
+      setShowCopyGuide(true);
     } else {
       // Clear all timers and reset guides when modal closes
       clearAllTimers();
