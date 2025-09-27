@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, Zap, Check, RefreshCw, Home, LogIn, LogOut, User } from "lucide-react";
 import { Link } from "wouter";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useSelection } from "@/hooks/use-selection";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useAuth } from "@/hooks/useAuth";
@@ -20,7 +21,17 @@ export default function StartPage() {
   } = useSelection();
 
   const [isStarting, setIsStarting] = useState(false);
-  const { user, isAuthenticated } = useAuth();
+  const [showLoginDialog, setShowLoginDialog] = useState(false);
+  const { user, isAuthenticated, isLoading } = useAuth();
+
+  // Show login dialog when user is not authenticated
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      setShowLoginDialog(true);
+    } else {
+      setShowLoginDialog(false);
+    }
+  }, [isAuthenticated, isLoading]);
 
   // Fetch dynamic content
   const { data: contentItems = [] } = useQuery<ContentItem[]>({
@@ -35,10 +46,18 @@ export default function StartPage() {
   };
 
   const handleGetStarted = () => {
+    if (!isAuthenticated) {
+      setShowLoginDialog(true);
+      return;
+    }
     setIsStarting(true);
     setTimeout(() => {
       window.location.href = "/wizard/1";
     }, 500);
+  };
+
+  const handleLogin = () => {
+    window.location.href = '/api/login';
   };
 
   const features = [
@@ -236,6 +255,40 @@ export default function StartPage() {
           </motion.div>
         </div>
       </main>
+
+      {/* Login Required Dialog */}
+      <Dialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-center">
+              <div className="flex items-center justify-center space-x-2 mb-2">
+                <div className="w-8 h-8 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center">
+                  <Sparkles className="w-4 h-4 text-white" />
+                </div>
+                <span>VIBE CANVAS</span>
+              </div>
+            </DialogTitle>
+            <DialogDescription className="text-center">
+              나만의 디자인 시스템을 만들어보세요!
+              <br />
+              구글 계정으로 로그인하고 시작하세요.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col space-y-4 mt-6">
+            <Button
+              onClick={handleLogin}
+              className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-[1.02]"
+              data-testid="dialog-login-button"
+            >
+              <LogIn className="w-4 h-4 mr-2" />
+              구글 계정으로 로그인
+            </Button>
+            <p className="text-xs text-center text-gray-500 dark:text-gray-400">
+              로그인은 구글 계정을 통해 안전하게 처리됩니다.
+            </p>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

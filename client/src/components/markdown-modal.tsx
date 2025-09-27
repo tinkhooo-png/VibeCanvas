@@ -1,5 +1,5 @@
 import { X, Copy, Download, Check, ExternalLink } from "lucide-react";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Guestbook } from "./guestbook";
 
 interface MarkdownModalProps {
@@ -11,7 +11,23 @@ interface MarkdownModalProps {
 export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps) {
   const [copied, setCopied] = useState(false);
   const [highlightFeedback, setHighlightFeedback] = useState(false);
+  const [showCopyGuide, setShowCopyGuide] = useState(false);
+  const [showReplitGuide, setShowReplitGuide] = useState(false);
   const guestbookRef = useRef<HTMLDivElement>(null);
+
+  // Start the guided interaction when modal opens
+  useEffect(() => {
+    if (isOpen) {
+      // Show copy button guide after a brief delay
+      setTimeout(() => setShowCopyGuide(true), 1500);
+    } else {
+      // Reset guides when modal closes
+      setShowCopyGuide(false);
+      setShowReplitGuide(false);
+      setCopied(false);
+      setHighlightFeedback(false);
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -25,9 +41,10 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
     try {
       await navigator.clipboard.writeText(markdown);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-      // Highlight feedback section after copy
-      setTimeout(() => highlightAndScrollToFeedback(), 500);
+      setShowCopyGuide(false);
+      // Show Replit guide after copy success
+      setTimeout(() => setShowReplitGuide(true), 1000);
+      setTimeout(() => setCopied(false), 3000);
     } catch (err) {
       // Fallback for older browsers
       const textArea = document.createElement('textarea');
@@ -37,9 +54,10 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
       document.execCommand('copy');
       document.body.removeChild(textArea);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-      // Highlight feedback section after copy
-      setTimeout(() => highlightAndScrollToFeedback(), 500);
+      setShowCopyGuide(false);
+      // Show Replit guide after copy success
+      setTimeout(() => setShowReplitGuide(true), 1000);
+      setTimeout(() => setCopied(false), 3000);
     }
   };
 
@@ -56,20 +74,23 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
   };
 
   const openReplit = async () => {
-    // Copy markdown to clipboard first
-    try {
-      await navigator.clipboard.writeText(markdown);
-    } catch (err) {
-      // Fallback for older browsers
-      const textArea = document.createElement('textarea');
-      textArea.value = markdown;
-      document.body.appendChild(textArea);
-      textArea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textArea);
+    // Copy markdown to clipboard first if not already copied
+    if (!copied) {
+      try {
+        await navigator.clipboard.writeText(markdown);
+      } catch (err) {
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = markdown;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+      }
     }
     // Open Replit in a new tab
     window.open('https://replit.com/', '_blank');
+    setShowReplitGuide(false);
     // Highlight feedback section after opening Replit
     setTimeout(() => highlightAndScrollToFeedback(), 500);
   };
@@ -101,10 +122,26 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
             </pre>
           </div>
           
-          <div className="mt-4 p-3 sm:p-4 bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-lg">
-            <p className="text-xs sm:text-sm text-orange-800 dark:text-orange-200">
-              <strong>💡 레플릿 사용법:</strong> 아래 "레플릿으로 바로 가기" 버튼을 클릭하면 마크다운이 자동으로 복사되고 레플릿이 열립니다. 
-              레플릿에서 새 프로젝트를 만든 후 README.md 파일이나 새 파일을 생성하여 복사된 내용을 붙여넣으세요.
+          {/* Step-by-step guide */}
+          {showCopyGuide && (
+            <div className="mt-4 p-4 bg-purple-50 dark:bg-purple-900/20 border-2 border-purple-300 dark:border-purple-600 rounded-lg animate-pulse">
+              <p className="text-sm text-purple-800 dark:text-purple-200 font-medium">
+                <strong>👆 1단계:</strong> 먼저 아래 "클립보드에 복사" 버튼을 눌러주세요!
+              </p>
+            </div>
+          )}
+          
+          {showReplitGuide && (
+            <div className="mt-4 p-4 bg-orange-50 dark:bg-orange-900/20 border-2 border-orange-300 dark:border-orange-600 rounded-lg animate-pulse">
+              <p className="text-sm text-orange-800 dark:text-orange-200 font-medium">
+                <strong>👆 2단계:</strong> 이제 "레플릿으로 바로 가기" 버튼을 눌러주세요!
+              </p>
+            </div>
+          )}
+          
+          <div className="mt-4 p-3 sm:p-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-lg">
+            <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+              <strong>💡 레플릿 사용법:</strong> 레플릿에서 새 프로젝트를 만든 후 README.md 파일이나 새 파일을 생성하여 복사된 내용을 붙여넣으세요.
             </p>
           </div>
 
@@ -126,7 +163,9 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
             <button
               onClick={openReplit}
-              className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-colors flex items-center justify-center space-x-2 text-sm sm:text-base"
+              className={`bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center space-x-2 text-sm sm:text-base ${
+                showReplitGuide ? 'animate-bounce ring-4 ring-orange-300 dark:ring-orange-600 shadow-lg transform scale-105' : ''
+              }`}
               data-testid="replit-button"
             >
               <ExternalLink className="w-4 h-4" />
@@ -135,7 +174,9 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
             
             <button
               onClick={copyToClipboard}
-              className="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-colors flex items-center justify-center space-x-2 text-sm sm:text-base"
+              className={`bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center space-x-2 text-sm sm:text-base ${
+                showCopyGuide ? 'animate-bounce ring-4 ring-purple-300 dark:ring-purple-600 shadow-lg transform scale-105' : ''
+              }`}
               data-testid="copy-button"
             >
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
