@@ -74,7 +74,7 @@ export class MemStorage implements IStorage {
       {
         key: "homepage_subtitle",
         type: "text",
-        value: "치킨 한마리 먹을 돈으로 만드는 AI",
+        value: "VIBE CANVAS",
         description: "홈페이지 서브 제목",
         category: "homepage"
       },
