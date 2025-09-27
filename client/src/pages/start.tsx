@@ -95,7 +95,17 @@ export default function StartPage() {
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => window.location.href = '/api/logout'}
+                  onClick={async () => {
+                    try {
+                      const response = await fetch('/api/auth/logout', { method: 'POST' });
+                      if (response.ok) {
+                        window.location.href = '/';
+                      }
+                    } catch (error) {
+                      console.error('Logout error:', error);
+                      window.location.href = '/';
+                    }
+                  }}
                   className="text-gray-600 dark:text-gray-300"
                   data-testid="button-logout"
                 >
