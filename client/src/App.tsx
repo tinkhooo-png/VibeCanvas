@@ -7,7 +7,6 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { SelectionProvider } from "@/contexts/selection-context";
 import Home from "@/pages/home";
 import AdminStats from "@/pages/admin-stats";
-import AdminContent from "@/pages/admin-content";
 import StartPage from "@/pages/start";
 import WizardPage from "@/pages/wizard";
 import NotFound from "@/pages/not-found";
@@ -22,7 +21,6 @@ function Router() {
       <Route path="/start" component={StartPage} />
       <Route path="/wizard/:step" component={WizardPage} />
       <Route path="/admin/stats" component={AdminStats} />
-      <Route path="/admin/content" component={AdminContent} />
       <Route component={NotFound} />
     </Switch>
   );

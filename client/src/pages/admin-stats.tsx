@@ -226,17 +226,6 @@ export default function AdminStats() {
                   <span>홈으로</span>
                 </Button>
               </Link>
-              <Link href="/admin/content">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="flex items-center space-x-2"
-                  data-testid="content-management-button"
-                >
-                  <Settings className="w-4 h-4" />
-                  <span>콘텐츠 관리</span>
-                </Button>
-              </Link>
               <Button
                 onClick={handleLogout}
                 variant="outline"
