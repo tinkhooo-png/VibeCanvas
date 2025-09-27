@@ -21,6 +21,7 @@ import { randomUUID } from "crypto";
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
+  getAllUsers(): Promise<User[]>;
   // Analytics methods
   recordSelection(analytics: InsertAnalytics): Promise<SelectionAnalyticsRecord>;
   getSelectionStats(): Promise<Array<{ category: string; optionId: string; title: string; count: number }>>;
@@ -109,6 +110,14 @@ export class MemStorage implements IStorage {
     };
     this.users.set(user.id, user);
     return user;
+  }
+
+  async getAllUsers(): Promise<User[]> {
+    return Array.from(this.users.values()).sort((a, b) => {
+      const aTime = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const bTime = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      return bTime - aTime;
+    });
   }
 
   async recordSelection(analytics: InsertAnalytics): Promise<SelectionAnalyticsRecord> {

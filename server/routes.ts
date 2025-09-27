@@ -84,6 +84,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get("/api/analytics/users", async (req, res) => {
+    try {
+      // Check admin authentication
+      const isAdmin = (req as any).session?.isAdmin || false;
+      if (!isAdmin) {
+        return res.status(401).json({ error: "관리자 권한이 필요합니다" });
+      }
+      
+      const users = await storage.getAllUsers();
+      res.json(users);
+    } catch (error) {
+      console.error("Failed to get users:", error);
+      res.status(500).json({ error: "Failed to retrieve users" });
+    }
+  });
+
   // Project creation tracking
   app.post("/api/analytics/project", async (req, res) => {
     try {
