@@ -1,4 +1,4 @@
-import { X, Copy, Download, Check, ExternalLink, ArrowDown, ChevronRight } from "lucide-react";
+import { X, Copy, Download, Check, ExternalLink, MousePointer } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { Guestbook } from "./guestbook";
 
@@ -200,7 +200,7 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
             }`}
           >
             {(highlightFeedback || blinkFeedback) && (
-              <ArrowDown className="absolute -top-8 left-1/2 transform -translate-x-1/2 w-6 h-6 text-purple-500 animate-bounce" />
+              <MousePointer className="absolute -top-8 left-1/2 transform -translate-x-1/2 w-6 h-6 text-purple-500 animate-pulse" />
             )}
             <Guestbook />
           </div>
@@ -221,7 +221,7 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
                 <span>레플릿으로 바로 가기</span>
               </button>
               {showReplitGuide && (
-                <ChevronRight className="absolute -right-8 top-1/2 transform -translate-y-1/2 w-5 h-5 text-orange-500 animate-pulse" />
+                <MousePointer className="absolute -right-8 top-1/2 transform -translate-y-1/2 w-5 h-5 text-orange-500 animate-pulse" />
               )}
             </div>
             
@@ -237,7 +237,7 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
                 <span>{copied ? '복사됨!' : '클립보드에 복사'}</span>
               </button>
               {showCopyGuide && (
-                <ChevronRight className="absolute -right-8 top-1/2 transform -translate-y-1/2 w-5 h-5 text-purple-500 animate-pulse" />
+                <MousePointer className="absolute -right-8 top-1/2 transform -translate-y-1/2 w-5 h-5 text-purple-500 animate-pulse" />
               )}
             </div>
             
