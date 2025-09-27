@@ -3,18 +3,28 @@ import { pgTable, text, varchar, timestamp, serial, integer } from "drizzle-orm/
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
+// Session storage table for Replit Auth
+export const sessions = pgTable(
+  "sessions",
+  {
+    sid: varchar("sid").primaryKey(),
+    sess: text("sess").notNull(), // Changed from jsonb to text for compatibility
+    expire: timestamp("expire").notNull(),
+  }
+);
+
+// User storage table for Replit Auth
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+  email: varchar("email").unique(),
+  firstName: varchar("first_name"),
+  lastName: varchar("last_name"),
+  profileImageUrl: varchar("profile_image_url"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
-});
-
-export type InsertUser = z.infer<typeof insertUserSchema>;
+export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
 
 // Analytics table to track user selections
@@ -114,3 +124,25 @@ export const updateContentItemSchema = createInsertSchema(contentItems).pick({
 export type InsertContentItem = z.infer<typeof insertContentItemSchema>;
 export type UpdateContentItem = z.infer<typeof updateContentItemSchema>;
 export type ContentItem = typeof contentItems.$inferSelect;
+
+// Guestbook for service feedback
+export const guestbook = pgTable("guestbook", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email"), // Optional
+  feedback: text("feedback").notNull(),
+  rating: integer("rating").notNull(), // 1-5 stars
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertGuestbookSchema = createInsertSchema(guestbook).pick({
+  name: true,
+  email: true,
+  feedback: true,
+  rating: true,
+}).extend({
+  rating: z.number().min(1).max(5), // Validate rating range
+});
+
+export type InsertGuestbook = z.infer<typeof insertGuestbookSchema>;
+export type GuestbookEntry = typeof guestbook.$inferSelect;

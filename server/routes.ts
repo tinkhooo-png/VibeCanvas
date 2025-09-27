@@ -1,9 +1,13 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertAnalyticsSchema, insertProjectCreationSchema, insertSessionStatsSchema, insertContentItemSchema, updateContentItemSchema } from "@shared/schema";
+import { setupAuth, isAuthenticated } from "./replitAuth";
+import { insertAnalyticsSchema, insertProjectCreationSchema, insertSessionStatsSchema, insertContentItemSchema, updateContentItemSchema, insertGuestbookSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Replit Auth setup
+  await setupAuth(app);
+
   // Admin authentication
   const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "Pinwheel";
   
@@ -31,6 +35,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/admin/logout", async (req, res) => {
     (req as any).session.isAdmin = false;
     res.json({ success: true });
+  });
+
+  // Auth user endpoint
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
   });
 
   // Analytics endpoints
@@ -185,6 +201,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Failed to delete content item:", error);
       res.status(500).json({ error: "Failed to delete content item" });
+    }
+  });
+
+  // Guestbook endpoints
+  app.post("/api/guestbook", async (req, res) => {
+    try {
+      const validated = insertGuestbookSchema.parse(req.body);
+      const entry = await storage.createGuestbookEntry(validated);
+      res.json(entry);
+    } catch (error) {
+      console.error("Failed to create guestbook entry:", error);
+      res.status(400).json({ error: "방명록 작성 중 오류가 발생했습니다" });
+    }
+  });
+
+  app.get("/api/guestbook", async (req, res) => {
+    try {
+      const entries = await storage.getGuestbookEntries();
+      res.json(entries);
+    } catch (error) {
+      console.error("Failed to get guestbook entries:", error);
+      res.status(500).json({ error: "방명록을 불러오는 중 오류가 발생했습니다" });
     }
   });
 

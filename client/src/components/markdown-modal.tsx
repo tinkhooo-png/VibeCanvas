@@ -1,5 +1,6 @@
 import { X, Copy, Download, Check, ExternalLink } from "lucide-react";
 import { useState } from "react";
+import { Guestbook } from "./guestbook";
 
 interface MarkdownModalProps {
   markdown: string;
@@ -79,6 +80,11 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
               <strong>💡 레플릿 사용법:</strong> 아래 "레플릿으로 바로 가기" 버튼을 클릭하면 마크다운이 자동으로 복사되고 레플릿이 열립니다. 
               레플릿에서 새 프로젝트를 만든 후 README.md 파일이나 새 파일을 생성하여 복사된 내용을 붙여넣으세요.
             </p>
+          </div>
+
+          {/* Guestbook Section */}
+          <div className="mt-6">
+            <Guestbook />
           </div>
         </div>
         

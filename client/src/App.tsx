@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SelectionProvider } from "@/contexts/selection-context";
+import { useAuth } from "@/hooks/useAuth";
 import Home from "@/pages/home";
 import AdminStats from "@/pages/admin-stats";
 import StartPage from "@/pages/start";
