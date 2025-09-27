@@ -2,9 +2,6 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertAnalyticsSchema, insertProjectCreationSchema, insertSessionStatsSchema, insertContentItemSchema, updateContentItemSchema } from "@shared/schema";
-import { GitHubService } from "./github-service";
-import { WebsiteGenerator } from "./website-generator";
-import type { DesignSystem } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Admin authentication
@@ -188,63 +185,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Failed to delete content item:", error);
       res.status(500).json({ error: "Failed to delete content item" });
-    }
-  });
-
-  // Website deployment endpoint
-  app.post("/api/deploy-website", async (req, res) => {
-    try {
-      const { designSystem, projectDescription, repositoryName } = req.body;
-      
-      if (!designSystem || !projectDescription || !repositoryName) {
-        return res.status(400).json({ error: "디자인 시스템, 프로젝트 설명, 저장소 이름이 필요합니다" });
-      }
-
-      // Get current GitHub user
-      const user = await GitHubService.getCurrentUser();
-      
-      // Create repository
-      const repo = await GitHubService.createRepository({
-        name: repositoryName,
-        description: projectDescription,
-        isPrivate: false
-      });
-
-      // Generate website files
-      const website = WebsiteGenerator.generateWebsite(designSystem as DesignSystem, projectDescription);
-
-      // Upload files to repository
-      await GitHubService.uploadFiles(user.login, repositoryName, website.files);
-
-      // Enable GitHub Pages
-      const pages = await GitHubService.enableGitHubPages(user.login, repositoryName);
-
-      res.json({
-        success: true,
-        repository: repo,
-        website: pages,
-        files: website.files.map(f => ({ path: f.path, size: f.content.length }))
-      });
-    } catch (error) {
-      console.error("Failed to deploy website:", error);
-      res.status(500).json({ 
-        error: "웹사이트 배포 중 오류가 발생했습니다",
-        details: error instanceof Error ? error.message : "Unknown error"
-      });
-    }
-  });
-
-  // Get GitHub user info
-  app.get("/api/github/user", async (req, res) => {
-    try {
-      const user = await GitHubService.getCurrentUser();
-      res.json(user);
-    } catch (error) {
-      console.error("Failed to get GitHub user:", error);
-      res.status(500).json({ 
-        error: "GitHub 사용자 정보를 가져올 수 없습니다",
-        details: error instanceof Error ? error.message : "Unknown error"
-      });
     }
   });
 
