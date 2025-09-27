@@ -13,13 +13,15 @@ export const sessions = pgTable(
   }
 );
 
-// User storage table for Replit Auth
+// User storage table - updated for magic link authentication
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  email: varchar("email").unique(),
+  email: varchar("email").unique().notNull(),
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
+  autoLoginEnabled: varchar("auto_login_enabled").default("false").notNull(),
+  lastLoginAt: timestamp("last_login_at"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -146,3 +148,24 @@ export const insertGuestbookSchema = createInsertSchema(guestbook).pick({
 
 export type InsertGuestbook = z.infer<typeof insertGuestbookSchema>;
 export type GuestbookEntry = typeof guestbook.$inferSelect;
+
+// Magic link tokens for passwordless authentication
+export const magicLinkTokens = pgTable("magic_link_tokens", {
+  id: serial("id").primaryKey(),
+  email: varchar("email").notNull(),
+  token: varchar("token").notNull().unique(),
+  expiresAt: timestamp("expires_at").notNull(),
+  used: timestamp("used"),
+  autoLogin: varchar("auto_login").default("false").notNull(), // Store as string for consistency
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertMagicLinkTokenSchema = createInsertSchema(magicLinkTokens).pick({
+  email: true,
+  token: true,
+  expiresAt: true,
+  autoLogin: true,
+});
+
+export type InsertMagicLinkToken = z.infer<typeof insertMagicLinkTokenSchema>;
+export type MagicLinkToken = typeof magicLinkTokens.$inferSelect;
