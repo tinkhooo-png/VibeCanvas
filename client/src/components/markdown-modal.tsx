@@ -42,6 +42,8 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
       await navigator.clipboard.writeText(markdown);
       setCopied(true);
       setShowCopyGuide(false);
+      // Show feedback section after copy success
+      setTimeout(() => highlightAndScrollToFeedback(), 500);
       // Show Replit guide after copy success
       setTimeout(() => setShowReplitGuide(true), 1000);
       setTimeout(() => setCopied(false), 3000);
@@ -55,6 +57,8 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
       document.body.removeChild(textArea);
       setCopied(true);
       setShowCopyGuide(false);
+      // Show feedback section after copy success
+      setTimeout(() => highlightAndScrollToFeedback(), 500);
       // Show Replit guide after copy success
       setTimeout(() => setShowReplitGuide(true), 1000);
       setTimeout(() => setCopied(false), 3000);
@@ -91,8 +95,6 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
     // Open Replit in a new tab
     window.open('https://replit.com/', '_blank');
     setShowReplitGuide(false);
-    // Highlight feedback section after opening Replit
-    setTimeout(() => highlightAndScrollToFeedback(), 500);
   };
 
   return (
@@ -124,7 +126,7 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
           
           {/* Step-by-step guide */}
           {showCopyGuide && (
-            <div className="mt-4 p-4 bg-purple-50 dark:bg-purple-900/20 border-2 border-purple-300 dark:border-purple-600 rounded-lg animate-pulse">
+            <div className="mb-4 p-4 bg-purple-50 dark:bg-purple-900/20 border-2 border-purple-300 dark:border-purple-600 rounded-lg shadow-purple-100 dark:shadow-purple-900/30 shadow-lg">
               <p className="text-sm text-purple-800 dark:text-purple-200 font-medium">
                 <strong>👆 1단계:</strong> 먼저 아래 "클립보드에 복사" 버튼을 눌러주세요!
               </p>
@@ -132,7 +134,7 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
           )}
           
           {showReplitGuide && (
-            <div className="mt-4 p-4 bg-orange-50 dark:bg-orange-900/20 border-2 border-orange-300 dark:border-orange-600 rounded-lg animate-pulse">
+            <div className="mb-4 p-4 bg-orange-50 dark:bg-orange-900/20 border-2 border-orange-300 dark:border-orange-600 rounded-lg shadow-orange-100 dark:shadow-orange-900/30 shadow-lg">
               <p className="text-sm text-orange-800 dark:text-orange-200 font-medium">
                 <strong>👆 2단계:</strong> 이제 "레플릿으로 바로 가기" 버튼을 눌러주세요!
               </p>
@@ -164,7 +166,7 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
             <button
               onClick={openReplit}
               className={`bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center space-x-2 text-sm sm:text-base ${
-                showReplitGuide ? 'animate-bounce ring-4 ring-orange-300 dark:ring-orange-600 shadow-lg transform scale-105' : ''
+                showReplitGuide ? 'shadow-orange-400/50 shadow-lg ring-2 ring-orange-300 dark:ring-orange-500' : ''
               }`}
               data-testid="replit-button"
             >
@@ -175,7 +177,7 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
             <button
               onClick={copyToClipboard}
               className={`bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center space-x-2 text-sm sm:text-base ${
-                showCopyGuide ? 'animate-bounce ring-4 ring-purple-300 dark:ring-purple-600 shadow-lg transform scale-105' : ''
+                showCopyGuide ? 'shadow-purple-400/50 shadow-lg ring-2 ring-purple-300 dark:ring-purple-500' : ''
               }`}
               data-testid="copy-button"
             >
