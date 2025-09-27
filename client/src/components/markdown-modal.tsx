@@ -166,7 +166,7 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
             <button
               onClick={openReplit}
               className={`bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center space-x-2 text-sm sm:text-base ${
-                showReplitGuide ? 'shadow-orange-400/50 shadow-lg ring-2 ring-orange-300 dark:ring-orange-500' : ''
+                showReplitGuide ? 'animate-pulse shadow-orange-300 dark:shadow-orange-400 shadow-2xl ring-4 ring-orange-400 dark:ring-orange-300 scale-110 bg-orange-400 hover:bg-orange-500 relative before:absolute before:inset-0 before:bg-orange-300 before:rounded-lg before:blur-md before:-z-10 before:animate-pulse' : ''
               }`}
               data-testid="replit-button"
             >
@@ -177,7 +177,7 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
             <button
               onClick={copyToClipboard}
               className={`bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center space-x-2 text-sm sm:text-base ${
-                showCopyGuide ? 'shadow-purple-400/50 shadow-lg ring-2 ring-purple-300 dark:ring-purple-500' : ''
+                showCopyGuide ? 'animate-pulse shadow-purple-300 dark:shadow-purple-400 shadow-2xl ring-4 ring-purple-400 dark:ring-purple-300 scale-110 bg-purple-400 hover:bg-purple-500 relative before:absolute before:inset-0 before:bg-purple-300 before:rounded-lg before:blur-md before:-z-10 before:animate-pulse' : ''
               }`}
               data-testid="copy-button"
             >
