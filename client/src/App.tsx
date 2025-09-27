@@ -11,6 +11,7 @@ import AdminStats from "@/pages/admin-stats";
 import StartPage from "@/pages/start";
 import WizardPage from "@/pages/wizard";
 import NotFound from "@/pages/not-found";
+import { Footer } from "@/components/footer";
 import { useEffect } from "react";
 
 function Router() {
@@ -50,8 +51,13 @@ function App() {
       <ThemeProvider defaultTheme="light" storageKey="vibe-canvas-theme">
         <SelectionProvider>
           <TooltipProvider>
-            <Toaster />
-            <Router />
+            <div className="min-h-screen flex flex-col">
+              <div className="flex-1">
+                <Toaster />
+                <Router />
+              </div>
+              <Footer />
+            </div>
           </TooltipProvider>
         </SelectionProvider>
       </ThemeProvider>
