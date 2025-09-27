@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, Zap, Check, RefreshCw, Home } from "lucide-react";
+import { ArrowRight, Sparkles, Zap, Check, RefreshCw, Home, LogIn, LogOut, User } from "lucide-react";
 import { Link } from "wouter";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useSelection } from "@/hooks/use-selection";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { useAuth } from "@/hooks/useAuth";
 import { projectExamples } from "@/data/project-examples";
 import { ContentItem } from "@shared/schema";
 
@@ -19,6 +20,7 @@ export default function StartPage() {
   } = useSelection();
 
   const [isStarting, setIsStarting] = useState(false);
+  const { user, isAuthenticated } = useAuth();
 
   // Fetch dynamic content
   const { data: contentItems = [] } = useQuery<ContentItem[]>({
@@ -64,7 +66,38 @@ export default function StartPage() {
               {getContent('homepage_title', '바이브 캔버스')}
             </span>
           </div>
-          <ThemeToggle />
+          <div className="flex items-center space-x-2">
+            {isAuthenticated ? (
+              <div className="flex items-center space-x-2">
+                <div className="flex items-center space-x-1 text-sm text-gray-600 dark:text-gray-300">
+                  <User className="w-4 h-4" />
+                  <span>{user?.firstName || user?.email}</span>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => window.location.href = '/api/logout'}
+                  className="text-gray-600 dark:text-gray-300"
+                  data-testid="button-logout"
+                >
+                  <LogOut className="w-4 h-4 mr-1" />
+                  로그아웃
+                </Button>
+              </div>
+            ) : (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => window.location.href = '/api/login'}
+                className="text-purple-600 dark:text-purple-400 border-purple-300 dark:border-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900"
+                data-testid="button-login"
+              >
+                <LogIn className="w-4 h-4 mr-1" />
+                구글 로그인
+              </Button>
+            )}
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
@@ -193,7 +226,7 @@ export default function StartPage() {
             className="text-center"
           >
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">
-              무료로 시작하세요 • 로그인 불필요 • 즉시 사용 가능
+              무료로 시작하세요 • 즉시 사용 가능
             </p>
             <Link href="/admin/stats">
               <span className="text-xs text-gray-400 dark:text-gray-500 hover:text-purple-500 dark:hover:text-purple-400 transition-colors cursor-pointer">
