@@ -1,5 +1,5 @@
 import { X, Copy, Download, Check, ExternalLink } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Guestbook } from "./guestbook";
 
 interface MarkdownModalProps {
@@ -10,14 +10,24 @@ interface MarkdownModalProps {
 
 export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps) {
   const [copied, setCopied] = useState(false);
+  const [highlightFeedback, setHighlightFeedback] = useState(false);
+  const guestbookRef = useRef<HTMLDivElement>(null);
 
   if (!isOpen) return null;
+
+  const highlightAndScrollToFeedback = () => {
+    setHighlightFeedback(true);
+    guestbookRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => setHighlightFeedback(false), 3000);
+  };
 
   const copyToClipboard = async () => {
     try {
       await navigator.clipboard.writeText(markdown);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+      // Highlight feedback section after copy
+      setTimeout(() => highlightAndScrollToFeedback(), 500);
     } catch (err) {
       // Fallback for older browsers
       const textArea = document.createElement('textarea');
@@ -28,6 +38,8 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
       document.body.removeChild(textArea);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+      // Highlight feedback section after copy
+      setTimeout(() => highlightAndScrollToFeedback(), 500);
     }
   };
 
@@ -39,13 +51,27 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
     a.download = 'vibe-canvas-design-system.md';
     a.click();
     window.URL.revokeObjectURL(url);
+    // Highlight feedback section after download
+    setTimeout(() => highlightAndScrollToFeedback(), 500);
   };
 
   const openReplit = async () => {
     // Copy markdown to clipboard first
-    await copyToClipboard();
+    try {
+      await navigator.clipboard.writeText(markdown);
+    } catch (err) {
+      // Fallback for older browsers
+      const textArea = document.createElement('textarea');
+      textArea.value = markdown;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textArea);
+    }
     // Open Replit in a new tab
     window.open('https://replit.com/', '_blank');
+    // Highlight feedback section after opening Replit
+    setTimeout(() => highlightAndScrollToFeedback(), 500);
   };
 
   return (
@@ -83,7 +109,14 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
           </div>
 
           {/* Guestbook Section */}
-          <div className="mt-6">
+          <div 
+            ref={guestbookRef}
+            className={`mt-6 transition-all duration-1000 rounded-lg ${
+              highlightFeedback 
+                ? 'bg-purple-50 dark:bg-purple-900/20 border-2 border-purple-300 dark:border-purple-600 p-4' 
+                : 'bg-transparent'
+            }`}
+          >
             <Guestbook />
           </div>
         </div>
