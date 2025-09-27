@@ -57,7 +57,7 @@ export default function StartPage() {
   };
 
   const handleLogin = () => {
-    window.location.href = '/api/login';
+    window.location.href = '/login';
   };
 
   const features = [
@@ -107,12 +107,12 @@ export default function StartPage() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => window.location.href = '/api/login'}
+                onClick={() => window.location.href = '/login'}
                 className="text-purple-600 dark:text-purple-400 border-purple-300 dark:border-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900"
                 data-testid="button-login"
               >
                 <LogIn className="w-4 h-4 mr-1" />
-                구글 로그인
+                로그인
               </Button>
             )}
             <ThemeToggle />
@@ -271,7 +271,7 @@ export default function StartPage() {
             <DialogDescription className="text-center">
               나만의 디자인 시스템을 만들어보세요!
               <br />
-              구글 계정으로 로그인하고 시작하세요.
+              이메일로 간편하게 시작하세요.
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col space-y-4 mt-6">
@@ -281,10 +281,10 @@ export default function StartPage() {
               data-testid="dialog-login-button"
             >
               <LogIn className="w-4 h-4 mr-2" />
-              구글 계정으로 로그인
+              매직링크로 시작하기
             </Button>
             <p className="text-xs text-center text-gray-500 dark:text-gray-400">
-              로그인은 구글 계정을 통해 안전하게 처리됩니다.
+              비밀번호 없는 안전한 이메일 인증으로 로그인됩니다.
             </p>
           </div>
         </DialogContent>
