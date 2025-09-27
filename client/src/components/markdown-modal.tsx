@@ -1,4 +1,4 @@
-import { X, Copy, Download, Check, ExternalLink } from "lucide-react";
+import { X, Copy, Download, Check, ExternalLink, ArrowDown, ChevronRight } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { Guestbook } from "./guestbook";
 
@@ -13,28 +13,56 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
   const [highlightFeedback, setHighlightFeedback] = useState(false);
   const [showCopyGuide, setShowCopyGuide] = useState(false);
   const [showReplitGuide, setShowReplitGuide] = useState(false);
+  const [blinkFeedback, setBlinkFeedback] = useState(false);
   const guestbookRef = useRef<HTMLDivElement>(null);
+  const timersRef = useRef<NodeJS.Timeout[]>([]);
+
+  // Helper function to clear all timers
+  const clearAllTimers = () => {
+    timersRef.current.forEach(timer => clearTimeout(timer));
+    timersRef.current = [];
+  };
 
   // Start the guided interaction when modal opens
   useEffect(() => {
     if (isOpen) {
       // Show copy button guide after a brief delay
-      setTimeout(() => setShowCopyGuide(true), 1500);
+      const timer = setTimeout(() => setShowCopyGuide(true), 1500);
+      timersRef.current.push(timer);
     } else {
-      // Reset guides when modal closes
+      // Clear all timers and reset guides when modal closes
+      clearAllTimers();
       setShowCopyGuide(false);
       setShowReplitGuide(false);
       setCopied(false);
       setHighlightFeedback(false);
+      setBlinkFeedback(false);
     }
   }, [isOpen]);
 
   if (!isOpen) return null;
 
-  const highlightAndScrollToFeedback = () => {
-    setHighlightFeedback(true);
-    guestbookRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(() => setHighlightFeedback(false), 3000);
+  const highlightAndScrollToFeedback = (): Promise<void> => {
+    return new Promise((resolve) => {
+      setHighlightFeedback(true);
+      setBlinkFeedback(true);
+      guestbookRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      
+      // Blink feedback section multiple times with better timing
+      const timers = [
+        setTimeout(() => setBlinkFeedback(false), 600),
+        setTimeout(() => setBlinkFeedback(true), 1000),
+        setTimeout(() => setBlinkFeedback(false), 1400),
+        setTimeout(() => setBlinkFeedback(true), 1800),
+        setTimeout(() => {
+          setBlinkFeedback(false);
+          setHighlightFeedback(false);
+          resolve();
+        }, 2200)
+      ];
+      
+      timersRef.current.push(...timers);
+    });
   };
 
   const copyToClipboard = async () => {
@@ -42,11 +70,17 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
       await navigator.clipboard.writeText(markdown);
       setCopied(true);
       setShowCopyGuide(false);
-      // Show feedback section after copy success
-      setTimeout(() => highlightAndScrollToFeedback(), 500);
-      // Show Replit guide after copy success
-      setTimeout(() => setShowReplitGuide(true), 1000);
-      setTimeout(() => setCopied(false), 3000);
+      
+      // Show feedback section after copy success, then Replit guide
+      const feedbackTimer = setTimeout(async () => {
+        await highlightAndScrollToFeedback();
+        // Show Replit guide only after feedback section is done
+        const replitTimer = setTimeout(() => setShowReplitGuide(true), 300);
+        timersRef.current.push(replitTimer);
+      }, 500);
+      
+      const copiedTimer = setTimeout(() => setCopied(false), 3000);
+      timersRef.current.push(feedbackTimer, copiedTimer);
     } catch (err) {
       // Fallback for older browsers
       const textArea = document.createElement('textarea');
@@ -57,11 +91,17 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
       document.body.removeChild(textArea);
       setCopied(true);
       setShowCopyGuide(false);
-      // Show feedback section after copy success
-      setTimeout(() => highlightAndScrollToFeedback(), 500);
-      // Show Replit guide after copy success
-      setTimeout(() => setShowReplitGuide(true), 1000);
-      setTimeout(() => setCopied(false), 3000);
+      
+      // Show feedback section after copy success, then Replit guide
+      const feedbackTimer = setTimeout(async () => {
+        await highlightAndScrollToFeedback();
+        // Show Replit guide only after feedback section is done
+        const replitTimer = setTimeout(() => setShowReplitGuide(true), 300);
+        timersRef.current.push(replitTimer);
+      }, 500);
+      
+      const copiedTimer = setTimeout(() => setCopied(false), 3000);
+      timersRef.current.push(feedbackTimer, copiedTimer);
     }
   };
 
@@ -74,7 +114,8 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
     a.click();
     window.URL.revokeObjectURL(url);
     // Highlight feedback section after download
-    setTimeout(() => highlightAndScrollToFeedback(), 500);
+    const timer = setTimeout(() => highlightAndScrollToFeedback(), 500);
+    timersRef.current.push(timer);
   };
 
   const openReplit = async () => {
@@ -150,12 +191,17 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
           {/* Guestbook Section */}
           <div 
             ref={guestbookRef}
-            className={`mt-6 transition-all duration-1000 rounded-lg ${
+            className={`mt-6 transition-all duration-200 rounded-lg relative ${
               highlightFeedback 
                 ? 'bg-purple-50 dark:bg-purple-900/20 border-2 border-purple-300 dark:border-purple-600 p-4' 
                 : 'bg-transparent'
+            } ${
+              blinkFeedback ? 'bg-purple-100 dark:bg-purple-800/40' : ''
             }`}
           >
+            {(highlightFeedback || blinkFeedback) && (
+              <ArrowDown className="absolute -top-8 left-1/2 transform -translate-x-1/2 w-6 h-6 text-purple-500 animate-bounce" />
+            )}
             <Guestbook />
           </div>
         </div>
@@ -163,27 +209,37 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
         {/* Sticky Footer with Action Buttons */}
         <div className="sticky bottom-0 bg-white dark:bg-gray-900 rounded-b-2xl px-6 py-4 border-t border-gray-200 dark:border-gray-700">
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-            <button
-              onClick={openReplit}
-              className={`bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center space-x-2 text-sm sm:text-base ${
-                showReplitGuide ? 'shadow-orange-400/50 shadow-lg ring-2 ring-orange-300 dark:ring-orange-500' : ''
-              }`}
-              data-testid="replit-button"
-            >
-              <ExternalLink className="w-4 h-4" />
-              <span>레플릿으로 바로 가기</span>
-            </button>
+            <div className="relative">
+              <button
+                onClick={openReplit}
+                className={`bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center space-x-2 text-sm sm:text-base ${
+                  showReplitGuide ? 'shadow-orange-400/50 shadow-lg ring-2 ring-orange-300 dark:ring-orange-500' : ''
+                }`}
+                data-testid="replit-button"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>레플릿으로 바로 가기</span>
+              </button>
+              {showReplitGuide && (
+                <ChevronRight className="absolute -right-8 top-1/2 transform -translate-y-1/2 w-5 h-5 text-orange-500 animate-pulse" />
+              )}
+            </div>
             
-            <button
-              onClick={copyToClipboard}
-              className={`bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center space-x-2 text-sm sm:text-base ${
-                showCopyGuide ? 'shadow-purple-400/50 shadow-lg ring-2 ring-purple-300 dark:ring-purple-500' : ''
-              }`}
-              data-testid="copy-button"
-            >
-              {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-              <span>{copied ? '복사됨!' : '클립보드에 복사'}</span>
-            </button>
+            <div className="relative">
+              <button
+                onClick={copyToClipboard}
+                className={`bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center space-x-2 text-sm sm:text-base ${
+                  showCopyGuide ? 'shadow-purple-400/50 shadow-lg ring-2 ring-purple-300 dark:ring-purple-500' : ''
+                }`}
+                data-testid="copy-button"
+              >
+                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                <span>{copied ? '복사됨!' : '클립보드에 복사'}</span>
+              </button>
+              {showCopyGuide && (
+                <ChevronRight className="absolute -right-8 top-1/2 transform -translate-y-1/2 w-5 h-5 text-purple-500 animate-pulse" />
+              )}
+            </div>
             
             <button
               onClick={downloadMarkdown}
