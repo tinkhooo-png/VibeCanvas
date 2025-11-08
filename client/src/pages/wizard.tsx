@@ -251,6 +251,18 @@ function WizardPage() {
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="text-lg font-semibold text-gray-800 dark:text-white">프로젝트 설명</h3>
                     <div className="flex space-x-2">
+                      {previousProjectDescription && previousProjectDescription !== projectDescription && (
+                        <Button
+                          onClick={undoProjectDescription}
+                          variant="outline"
+                          size="sm"
+                          className="h-8 px-3 text-xs text-amber-600 dark:text-amber-400 border-amber-300 dark:border-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900"
+                          data-testid="button-wizard-undo-description"
+                        >
+                          <RefreshCw className="w-3 h-3 mr-1 scale-x-[-1]" />
+                          되돌리기
+                        </Button>
+                      )}
                       <Button
                         onClick={() => {
                           const randomIndex = Math.floor(Math.random() * projectExamples.length);
@@ -264,18 +276,6 @@ function WizardPage() {
                         <RefreshCw className="w-3 h-3 mr-1" />
                         랜덤 생성
                       </Button>
-                      {previousProjectDescription && previousProjectDescription !== projectDescription && (
-                        <Button
-                          onClick={undoProjectDescription}
-                          variant="outline"
-                          size="sm"
-                          className="h-8 px-3 text-xs text-amber-600 dark:text-amber-400 border-amber-300 dark:border-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900"
-                          data-testid="button-wizard-undo-description"
-                        >
-                          <RefreshCw className="w-3 h-3 mr-1 scale-x-[-1]" />
-                          되돌리기
-                        </Button>
-                      )}
                     </div>
                   </div>
                   <Textarea
