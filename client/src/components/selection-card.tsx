@@ -88,7 +88,7 @@ export function SelectionCard({ option, category, isSelected, onSelect, onClearS
     <motion.div
       className={`
         group cursor-pointer bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg
-        transition-all duration-300 border-2 overflow-hidden p-3 sm:p-4 h-32 sm:h-36 lg:h-40 w-full max-w-xs sm:max-w-sm
+        transition-all duration-300 border-2 overflow-hidden p-2.5 sm:p-3 md:p-4 h-28 sm:h-32 md:h-36 lg:h-40 w-full max-w-xs sm:max-w-sm
         ${isSelected 
           ? 'border-purple-400 ring-2 ring-purple-200 dark:ring-purple-800 scale-[1.02]' 
           : 'border-gray-200 dark:border-gray-600 hover:border-purple-300 dark:hover:border-purple-600'
@@ -105,7 +105,7 @@ export function SelectionCard({ option, category, isSelected, onSelect, onClearS
       {/* Icon */}
       <motion.div
         className={`
-          w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-lg flex items-center justify-center mb-1 sm:mb-2 transition-all duration-200
+          w-7 h-7 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-lg flex items-center justify-center mb-1 sm:mb-1.5 md:mb-2 transition-all duration-200
           ${isSelected 
             ? 'bg-gradient-to-br from-purple-100 to-purple-200 dark:from-purple-800 dark:to-purple-700 border-2 border-purple-400' 
             : 'bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700 border-2 border-gray-200 dark:border-gray-600 hover:border-purple-300'
@@ -119,11 +119,11 @@ export function SelectionCard({ option, category, isSelected, onSelect, onClearS
       
       {/* Content */}
       <div className="flex-1">
-        <h3 className="text-xs sm:text-sm font-bold text-gray-900 dark:text-white mb-1 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors line-clamp-2">
+        <h3 className="text-[11px] sm:text-xs md:text-sm font-bold text-gray-900 dark:text-white mb-0.5 sm:mb-1 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors line-clamp-2 leading-tight">
           {option.title}
         </h3>
         
-        <p className="text-[10px] sm:text-xs text-gray-600 dark:text-gray-300 mb-2 line-clamp-3">
+        <p className="text-[9px] sm:text-[10px] md:text-xs text-gray-600 dark:text-gray-300 mb-1 sm:mb-2 line-clamp-2 sm:line-clamp-3 leading-tight">
           {option.description}
         </p>
         

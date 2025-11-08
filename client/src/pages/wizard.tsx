@@ -237,19 +237,19 @@ function WizardPage() {
           {isDescriptionPage ? (
             <>
               {/* Project Description Page */}
-              <div className="text-center mb-12 pt-8">
-                <h2 className="text-4xl font-bold text-gray-800 dark:text-white mb-4" data-testid="text-category-title">
+              <div className="text-center mb-6 sm:mb-8 md:mb-12 pt-4 sm:pt-6 md:pt-8">
+                <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800 dark:text-white mb-2 sm:mb-3 md:mb-4 px-4" data-testid="text-category-title">
                   8. 프로젝트 설명
                 </h2>
-                <p className="text-gray-600 dark:text-white text-lg max-w-2xl mx-auto" data-testid="text-category-description">
+                <p className="text-gray-600 dark:text-white text-xs sm:text-sm md:text-base lg:text-lg max-w-2xl mx-auto px-4 leading-snug sm:leading-normal" data-testid="text-category-description">
                   어떤 사이트를 만들고 싶으신지 자유롭게 설명해주세요. 이 정보는 AI가 더 정확한 디자인을 만드는 데 도움이 됩니다.
                 </p>
               </div>
               
-              <div className="max-w-4xl mx-auto">
-                <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-gray-200/50 dark:border-gray-700/50 shadow-2xl shadow-purple-500/10">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-lg font-semibold text-gray-800 dark:text-white">프로젝트 설명</h3>
+              <div className="max-w-4xl mx-auto px-2 sm:px-4">
+                <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 border border-gray-200/50 dark:border-gray-700/50 shadow-2xl shadow-purple-500/10">
+                  <div className="flex items-center justify-between mb-3 sm:mb-4">
+                    <h3 className="text-base sm:text-lg font-semibold text-gray-800 dark:text-white">프로젝트 설명</h3>
                     <div className="flex space-x-2">
                       {previousProjectDescription && previousProjectDescription !== projectDescription && (
                         <Button
@@ -282,11 +282,11 @@ function WizardPage() {
                     value={projectDescription}
                     onChange={(e) => updateProjectDescription(e.target.value)}
                     placeholder="예: 개인 포트폴리오 웹사이트를 만들고 싶습니다. UI/UX 디자이너로서 제 작업물들을 깔끔하게 보여주고, 연락처와 이력서도 함께 제공하고 싶어요. 모던하고 미니멀한 느낌으로 만들어주세요."
-                    className="min-h-32 sm:min-h-40 text-sm sm:text-base leading-relaxed"
+                    className="min-h-28 sm:min-h-32 md:min-h-40 text-xs sm:text-sm md:text-base leading-snug sm:leading-relaxed"
                     data-testid="textarea-project-description"
                   />
-                  <div className="mt-4 text-xs sm:text-sm text-gray-500 dark:text-gray-400 flex justify-between items-center">
-                    <span>선택사항: 빈칸으로 두어도 마크다운이 생성됩니다.</span>
+                  <div className="mt-3 sm:mt-4 text-[10px] sm:text-xs md:text-sm text-gray-500 dark:text-gray-400 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 sm:gap-0">
+                    <span className="text-[10px] sm:text-xs">선택사항: 빈칸으로 두어도 마크다운이 생성됩니다.</span>
                     <div className="flex items-center space-x-2" aria-live="polite" aria-atomic="true">
                       {projectDescription && (
                         <span className="text-purple-600 dark:text-purple-400 font-medium">
@@ -306,17 +306,17 @@ function WizardPage() {
           ) : currentCategory ? (
             <>
               {/* Category Header */}
-              <div className="text-center mb-8 sm:mb-12 pt-6 sm:pt-8">
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-800 dark:text-white mb-3 sm:mb-4" data-testid="text-category-title">
+              <div className="text-center mb-6 sm:mb-8 md:mb-12 pt-4 sm:pt-6 md:pt-8">
+                <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800 dark:text-white mb-2 sm:mb-3 md:mb-4 px-4" data-testid="text-category-title">
                   {currentCategory.id}. {currentCategory.title}
                 </h2>
-                <p className="text-gray-600 dark:text-white text-sm sm:text-base lg:text-lg max-w-2xl mx-auto px-4" data-testid="text-category-description">
+                <p className="text-gray-600 dark:text-white text-xs sm:text-sm md:text-base lg:text-lg max-w-2xl mx-auto px-4 leading-snug sm:leading-normal" data-testid="text-category-description">
                   {currentCategory.description}
                 </p>
               </div>
               
               {/* Selection Cards Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 lg:gap-6 justify-items-center mb-12 sm:mb-16 px-4" data-testid="grid-selection-cards">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-3 md:gap-4 lg:gap-6 justify-items-center mb-8 sm:mb-12 md:mb-16 px-2 sm:px-3 md:px-4" data-testid="grid-selection-cards">
                 {currentCategory.options.map((option) => (
                   <SelectionCard
                     key={option.id}

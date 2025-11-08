@@ -4009,11 +4009,11 @@ export function SelectionPreview({ optionId, title }: SelectionPreviewProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="w-full mx-auto mb-8 px-3 sm:px-4"
+      className="w-full mx-auto mb-6 sm:mb-8 px-2 sm:px-3 md:px-4"
     >
-      <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-xl p-3 sm:p-6 border border-gray-200 dark:border-gray-700">
-        <div className="text-center mb-4 sm:mb-6">
-          <h3 className="text-base sm:text-lg font-semibold text-gray-800 dark:text-white mb-2" data-testid="text-preview-title">
+      <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-xl p-2 sm:p-4 md:p-6 border border-gray-200 dark:border-gray-700">
+        <div className="text-center mb-3 sm:mb-4 md:mb-6">
+          <h3 className="text-sm sm:text-base md:text-lg font-semibold text-gray-800 dark:text-white mb-1 sm:mb-2 px-2" data-testid="text-preview-title">
             선택됨: {title}
           </h3>
         </div>
@@ -4022,7 +4022,7 @@ export function SelectionPreview({ optionId, title }: SelectionPreviewProps) {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6 }}
-          className="w-full"
+          className="w-full overflow-x-auto"
           whileHover={{ scale: 1.01 }}
         >
           <PreviewComponent />
