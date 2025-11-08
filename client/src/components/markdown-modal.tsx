@@ -1,4 +1,4 @@
-import { X, Copy, Download, Check, ExternalLink, Hand } from "lucide-react";
+import { X, Copy, Check, ExternalLink, Hand } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { Guestbook } from "./guestbook";
 
@@ -14,6 +14,7 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
   const [showCopyGuide, setShowCopyGuide] = useState(false);
   const [showReplitGuide, setShowReplitGuide] = useState(false);
   const [blinkFeedback, setBlinkFeedback] = useState(false);
+  const [replitEnabled, setReplitEnabled] = useState(false);
   const guestbookRef = useRef<HTMLDivElement>(null);
   const timersRef = useRef<NodeJS.Timeout[]>([]);
 
@@ -28,6 +29,7 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
     if (isOpen) {
       // Show copy button guide immediately when modal opens
       setShowCopyGuide(true);
+      setReplitEnabled(false);
     } else {
       // Clear all timers and reset guides when modal closes
       clearAllTimers();
@@ -36,6 +38,7 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
       setCopied(false);
       setHighlightFeedback(false);
       setBlinkFeedback(false);
+      setReplitEnabled(false);
     }
   }, [isOpen]);
 
@@ -70,11 +73,14 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
       setCopied(true);
       setShowCopyGuide(false);
       
-      // Show feedback section after copy success, then Replit guide
+      // Show feedback section after copy success, then enable Replit button
       const feedbackTimer = setTimeout(async () => {
         await highlightAndScrollToFeedback();
-        // Show Replit guide only after feedback section is done
-        const replitTimer = setTimeout(() => setShowReplitGuide(true), 300);
+        // Enable Replit button and show guide after feedback section is done
+        const replitTimer = setTimeout(() => {
+          setReplitEnabled(true);
+          setShowReplitGuide(true);
+        }, 300);
         timersRef.current.push(replitTimer);
       }, 500);
       
@@ -91,11 +97,14 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
       setCopied(true);
       setShowCopyGuide(false);
       
-      // Show feedback section after copy success, then Replit guide
+      // Show feedback section after copy success, then enable Replit button
       const feedbackTimer = setTimeout(async () => {
         await highlightAndScrollToFeedback();
-        // Show Replit guide only after feedback section is done
-        const replitTimer = setTimeout(() => setShowReplitGuide(true), 300);
+        // Enable Replit button and show guide after feedback section is done
+        const replitTimer = setTimeout(() => {
+          setReplitEnabled(true);
+          setShowReplitGuide(true);
+        }, 300);
         timersRef.current.push(replitTimer);
       }, 500);
       
@@ -104,34 +113,7 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
     }
   };
 
-  const downloadMarkdown = () => {
-    const blob = new Blob([markdown], { type: 'text/markdown' });
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'vibe-canvas-design-system.md';
-    a.click();
-    window.URL.revokeObjectURL(url);
-    // Highlight feedback section after download
-    const timer = setTimeout(() => highlightAndScrollToFeedback(), 500);
-    timersRef.current.push(timer);
-  };
-
-  const openReplit = async () => {
-    // Copy markdown to clipboard first if not already copied
-    if (!copied) {
-      try {
-        await navigator.clipboard.writeText(markdown);
-      } catch (err) {
-        // Fallback for older browsers
-        const textArea = document.createElement('textarea');
-        textArea.value = markdown;
-        document.body.appendChild(textArea);
-        textArea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textArea);
-      }
-    }
+  const openReplit = () => {
     // Open Replit in a new tab
     window.open('https://replit.com/', '_blank');
     setShowReplitGuide(false);
@@ -211,8 +193,11 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
             <div className="relative">
               <button
                 onClick={openReplit}
-                className={`bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center space-x-2 text-sm sm:text-base ${
-                  showReplitGuide ? 'shadow-orange-400/50 shadow-lg ring-2 ring-orange-300 dark:ring-orange-500' : ''
+                disabled={!replitEnabled}
+                className={`px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center space-x-2 text-sm sm:text-base ${
+                  replitEnabled 
+                    ? `bg-orange-500 hover:bg-orange-600 text-white ${showReplitGuide ? 'shadow-orange-400/50 shadow-lg ring-2 ring-orange-300 dark:ring-orange-500' : ''}`
+                    : 'bg-gray-300 dark:bg-gray-700 text-gray-500 dark:text-gray-500 cursor-not-allowed'
                 }`}
                 data-testid="replit-button"
               >
@@ -239,15 +224,6 @@ export function MarkdownModal({ markdown, isOpen, onClose }: MarkdownModalProps)
                 <Hand className="absolute -top-6 right-2 w-5 h-5 text-purple-500 animate-bounce" />
               )}
             </div>
-            
-            <button
-              onClick={downloadMarkdown}
-              className="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold transition-colors flex items-center justify-center space-x-2 text-sm sm:text-base"
-              data-testid="download-button"
-            >
-              <Download className="w-4 h-4" />
-              <span>다운로드</span>
-            </button>
           </div>
         </div>
       </div>
