@@ -20,17 +20,17 @@ function StorePreview() {
   }, []);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-6 py-2 sm:py-2 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <div className="w-4 h-4 sm:w-5 sm:h-5 bg-green-500 rounded-full flex items-center justify-center">
               <ShoppingCart className="w-2 h-2 sm:w-3 sm:h-3 text-white" />
             </div>
             <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">테크스토어</span>
           </div>
-          <div className="flex items-center space-x-2 sm:space-x-3 sm:space-x-3 sm:space-x-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+          <div className="flex items-center space-x-2 sm:space-x-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
             <span className="hover:text-green-500 cursor-pointer hidden sm:inline">상품</span>
             <span className="hover:text-green-500 cursor-pointer hidden sm:inline">카테고리</span>
             <span className="hover:text-green-500 cursor-pointer hidden sm:inline">세일</span>
@@ -44,7 +44,7 @@ function StorePreview() {
 
       <div className="flex flex-col sm:flex-row h-[calc(100%-48px)]">
         {/* Left Side - Featured Product */}
-        <div className="flex-1 flex flex-col justify-center px-3 sm:px-3 sm:px-6 py-2 sm:py-3 sm:py-4 bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20">
+        <div className="flex-1 flex flex-col justify-center px-3 sm:px-6 py-2 sm:py-4 bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentProduct}
@@ -82,7 +82,7 @@ function StorePreview() {
         </div>
 
         {/* Right Side - Products Grid */}
-        <div className="flex-1 px-3 sm:px-4 py-2 sm:py-3 sm:py-4 bg-white dark:bg-gray-900">
+        <div className="flex-1 px-3 sm:px-4 py-2 sm:py-4 bg-white dark:bg-gray-900">
           <h2 className="text-xs sm:text-sm font-semibold text-gray-800 dark:text-white mb-2 sm:mb-3">인기 상품</h2>
           <div className="grid grid-cols-2 gap-2 sm:gap-3 h-[calc(100%-24px)] sm:h-[calc(100%-32px)]">
             {products.map((product, i) => (
@@ -123,17 +123,17 @@ function CommunityPreview() {
   }, []);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-3 sm:px-6 py-2 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-6 py-2 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <div className="w-4 h-4 sm:w-5 sm:h-5 bg-blue-500 rounded-full flex items-center justify-center">
               <MessageCircle className="w-2 h-2 sm:w-3 sm:h-3 text-white" />
             </div>
             <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">개발자 커뮤니티</span>
           </div>
-          <div className="flex space-x-2 sm:space-x-3 sm:space-x-3 sm:space-x-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+          <div className="flex space-x-2 sm:space-x-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
             <span className="hover:text-blue-500 cursor-pointer hidden sm:inline">홈</span>
             <span className="hover:text-blue-500 cursor-pointer hidden sm:inline">인기글</span>
             <span className="hover:text-blue-500 cursor-pointer hidden sm:inline">Q&A</span>
@@ -144,7 +144,7 @@ function CommunityPreview() {
 
       <div className="flex flex-col sm:flex-row h-[calc(100%-48px)]">
         {/* Left Side - Featured Post */}
-        <div className="flex-1 px-3 sm:px-3 sm:px-6 py-2 sm:py-3 sm:py-4 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20">
+        <div className="flex-1 px-3 sm:px-6 py-2 sm:py-4 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20">
           <h2 className="text-xs sm:text-sm font-semibold text-gray-800 dark:text-white mb-2 sm:mb-3">🔥 인기 게시글</h2>
           <AnimatePresence mode="wait">
             <motion.div
@@ -178,7 +178,7 @@ function CommunityPreview() {
         </div>
 
         {/* Right Side - Post List */}
-        <div className="flex-1 px-3 sm:px-4 py-2 sm:py-3 sm:py-4 bg-white dark:bg-gray-900">
+        <div className="flex-1 px-3 sm:px-4 py-2 sm:py-4 bg-white dark:bg-gray-900">
           <h2 className="text-xs sm:text-sm font-semibold text-gray-800 dark:text-white mb-2 sm:mb-3">최신 게시글</h2>
           <div className="space-y-2">
             {posts.map((post, i) => (
@@ -216,11 +216,11 @@ function MediaPreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-3 sm:px-6 py-2 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-6 py-2 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <div className="w-4 h-4 sm:w-5 sm:h-5 bg-red-500 rounded-full flex items-center justify-center">
               <Camera className="w-2 h-2 sm:w-3 sm:h-3 text-white" />
             </div>
@@ -271,7 +271,7 @@ function MediaPreview() {
         </div>
 
         {/* Right Side - Video List */}
-        <div className="w-full sm:w-64 px-3 sm:px-4 py-2 sm:py-3 sm:py-4 bg-gray-50 dark:bg-gray-800 border-t sm:border-t-0 sm:border-l border-gray-200 dark:border-gray-700">
+        <div className="w-full sm:w-64 px-3 sm:px-4 py-2 sm:py-4 bg-gray-50 dark:bg-gray-800 border-t sm:border-t-0 sm:border-l border-gray-200 dark:border-gray-700">
           <h2 className="text-xs sm:text-sm font-semibold text-gray-800 dark:text-white mb-2 sm:mb-3">추천 영상</h2>
           <div className="grid grid-cols-2 sm:grid-cols-1 gap-2 sm:gap-3 sm:space-y-0">
             {videos.map((video, i) => (
@@ -325,11 +325,11 @@ function SurveyPreview() {
   const maxResponse = Math.max(...responses);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-3 sm:px-6 py-2 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-6 py-2 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <div className="w-4 h-4 sm:w-5 sm:h-5 bg-orange-500 rounded-full flex items-center justify-center">
               <BarChart3 className="w-2 h-2 sm:w-3 sm:h-3 text-white" />
             </div>
@@ -345,7 +345,7 @@ function SurveyPreview() {
 
       <div className="flex flex-col sm:flex-row h-[calc(100%-48px)]">
         {/* Left Side - Question */}
-        <div className="flex-1 flex flex-col justify-center px-3 sm:px-3 sm:px-6 py-2 sm:py-3 sm:py-4 bg-gradient-to-r from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20">
+        <div className="flex-1 flex flex-col justify-center px-3 sm:px-6 py-2 sm:py-4 bg-gradient-to-r from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentQuestion}
@@ -361,7 +361,7 @@ function SurveyPreview() {
                 {options[currentQuestion].map((option, i) => (
                   <motion.div
                     key={i}
-                    className="px-3 sm:px-4 py-2 sm:py-2 sm:py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-lg cursor-pointer hover:bg-orange-50 dark:hover:bg-orange-900/30 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300"
+                    className="px-3 sm:px-4 py-2 sm:py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-lg cursor-pointer hover:bg-orange-50 dark:hover:bg-orange-900/30 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
@@ -374,7 +374,7 @@ function SurveyPreview() {
         </div>
 
         {/* Right Side - Live Results */}
-        <div className="flex-1 px-3 sm:px-4 py-2 sm:py-3 sm:py-4 bg-white dark:bg-gray-900">
+        <div className="flex-1 px-3 sm:px-4 py-2 sm:py-4 bg-white dark:bg-gray-900">
           <h2 className="text-xs sm:text-sm font-semibold text-gray-800 dark:text-white mb-2 sm:mb-3">실시간 응답 현황</h2>
           <div className="space-y-2 sm:space-y-3">
             {options[currentQuestion].map((option, i) => (
@@ -422,11 +422,11 @@ function PlayPreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-3 sm:px-6 py-2 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-6 py-2 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <div className="w-4 h-4 sm:w-5 sm:h-5 bg-pink-500 rounded-full flex items-center justify-center">
               <Play className="w-2 h-2 sm:w-3 sm:h-3 text-white" />
             </div>
@@ -447,7 +447,7 @@ function PlayPreview() {
 
       <div className="flex flex-col sm:flex-row h-[calc(100%-48px)]">
         {/* Left Side - Game Area */}
-        <div className="flex-1 flex flex-col justify-center px-3 sm:px-3 sm:px-6 py-2 sm:py-3 sm:py-4 bg-gradient-to-br from-pink-50 via-purple-50 to-indigo-50 dark:from-pink-900/20 dark:via-purple-900/20 dark:to-indigo-900/20">
+        <div className="flex-1 flex flex-col justify-center px-3 sm:px-6 py-2 sm:py-4 bg-gradient-to-br from-pink-50 via-purple-50 to-indigo-50 dark:from-pink-900/20 dark:via-purple-900/20 dark:to-indigo-900/20">
           <div className="text-center">
             <h1 className="text-lg sm:text-xl font-bold text-gray-800 dark:text-white mb-3 sm:mb-4">{currentGame}</h1>
             <motion.div
@@ -460,7 +460,7 @@ function PlayPreview() {
             >
               <span className="text-xl sm:text-2xl">🎯</span>
             </motion.div>
-            <div className="flex justify-center space-x-2 sm:space-x-2 sm:space-x-3">
+            <div className="flex justify-center space-x-2 sm:space-x-3">
               {["🎮", "🎲", "🧩", "🎯"].map((emoji, i) => (
                 <motion.div
                   key={i}
@@ -504,17 +504,17 @@ function PlayPreview() {
 // Portfolio website preview component
 function PortfolioPreview() {
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-3 sm:px-6 py-2 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-6 py-2 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <div className="w-4 h-4 sm:w-5 sm:h-5 bg-purple-500 rounded-full flex items-center justify-center">
               <User className="w-2 h-2 sm:w-3 sm:h-3 text-white" />
             </div>
             <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">김디자이너</span>
           </div>
-          <div className="flex space-x-2 sm:space-x-3 sm:space-x-3 sm:space-x-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+          <div className="flex space-x-2 sm:space-x-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
             <span className="hover:text-purple-500 cursor-pointer hidden sm:inline">홈</span>
             <span className="hover:text-purple-500 cursor-pointer hidden sm:inline">작품</span>
             <span className="hover:text-purple-500 cursor-pointer hidden sm:inline">소개</span>
@@ -525,7 +525,7 @@ function PortfolioPreview() {
 
       <div className="flex flex-col sm:flex-row h-[calc(100%-48px)]">
         {/* Left Side - Hero Section */}
-        <div className="flex-1 flex flex-col justify-center px-3 sm:px-3 sm:px-6 py-2 sm:py-3 sm:py-4 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20">
+        <div className="flex-1 flex flex-col justify-center px-3 sm:px-6 py-2 sm:py-4 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20">
           <h1 className="text-lg sm:text-xl font-bold text-gray-800 dark:text-white mb-1 sm:mb-2">UI/UX 디자이너</h1>
           <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 mb-3 sm:mb-4 leading-relaxed">
             사용자 중심의 디자인으로<br />
@@ -547,7 +547,7 @@ function PortfolioPreview() {
         </div>
 
         {/* Right Side - Projects Grid */}
-        <div className="flex-1 px-3 sm:px-4 py-2 sm:py-3 sm:py-4 bg-white dark:bg-gray-900">
+        <div className="flex-1 px-3 sm:px-4 py-2 sm:py-4 bg-white dark:bg-gray-900">
           <h2 className="text-xs sm:text-sm font-semibold text-gray-800 dark:text-white mb-2 sm:mb-3">최근 프로젝트</h2>
           <div className="grid grid-cols-2 gap-2 h-[calc(100%-24px)] sm:h-[calc(100%-32px)]">
             {[1, 2, 3, 4].map((i) => (
@@ -582,9 +582,9 @@ function SimplePreview() {
   }, []);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-white dark:bg-gray-900 px-4 sm:px-8 py-2 sm:py-3 sm:py-4 border-b border-gray-100 dark:border-gray-800">
+      <div className="bg-white dark:bg-gray-900 px-3 sm:px-8 py-2 sm:py-4 border-b border-gray-100 dark:border-gray-800">
         <div className="flex items-center justify-between">
           <div className="w-2 h-2 bg-black dark:bg-white rounded-full"></div>
           <div className="flex space-x-4 sm:space-x-12 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
@@ -610,7 +610,7 @@ function SimplePreview() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.6 }}
-            className="h-full flex flex-col justify-center items-center text-center px-3 sm:px-6 sm:px-16"
+            className="h-full flex flex-col justify-center items-center text-center px-3 sm:px-16"
           >
             <motion.div
               className="w-12 h-12 sm:w-16 sm:h-16 border border-gray-300 dark:border-gray-600 rounded-sm mb-6 sm:mb-8"
@@ -654,11 +654,11 @@ function ColorfulPreview() {
   }, [isAnimating]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white rounded-lg overflow-hidden shadow-lg border border-gray-200">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white rounded-lg overflow-hidden shadow-lg border border-gray-200">
       {/* Header */}
-      <div className="px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-gray-200" style={{ backgroundColor: colors[currentColorIndex] + "20" }}>
+      <div className="px-3 sm:px-6 py-2 sm:py-3 border-b border-gray-200" style={{ backgroundColor: colors[currentColorIndex] + "20" }}>
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-4 h-4 sm:w-6 sm:h-6 rounded-full"
               style={{ backgroundColor: colors[currentColorIndex] }}
@@ -1655,11 +1655,11 @@ function ScrollPreview() {
   }, [isScrolling]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-6 py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-blue-500 rounded-sm flex items-center justify-center"
               animate={{ y: [0, -2, 0] }}
@@ -1772,11 +1772,11 @@ function BlogPreview() {
   }, [isNavigating]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header with Navigation */}
-      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-6 py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-green-500 rounded-sm flex items-center justify-center"
               whileHover={{ scale: 1.1 }}
@@ -1909,11 +1909,11 @@ function SlidePreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-6 py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-purple-500 rounded-sm flex items-center justify-center"
               animate={{ x: [0, 3, -3, 0] }}
@@ -1924,7 +1924,7 @@ function SlidePreview() {
             <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">슬라이드형 사이트</span>
           </div>
           
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             {/* Slide Counter */}
             <div className="text-xs text-gray-600 dark:text-gray-400">
               {currentSlide + 1} / {slides.length}
@@ -2038,11 +2038,11 @@ function InteractivePreview() {
   }, [isInteracting]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-6 py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-orange-500 rounded-sm flex items-center justify-center"
               animate={{ rotate: [0, 360] }}
@@ -2053,7 +2053,7 @@ function InteractivePreview() {
             <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">인터랙티브형 사이트</span>
           </div>
           
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <div className="text-xs text-gray-600 dark:text-gray-400">
               상호작용 수: {clickCount}
             </div>
@@ -2182,11 +2182,11 @@ function MenuBarPreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header with controls */}
-      <div className="bg-blue-50 dark:bg-blue-900/20 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-blue-200 dark:border-blue-700">
+      <div className="bg-blue-50 dark:bg-blue-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-blue-200 dark:border-blue-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-blue-500 rounded-sm flex items-center justify-center"
               animate={{ x: [0, 2, -2, 0] }}
@@ -2210,10 +2210,10 @@ function MenuBarPreview() {
       {/* Menu Bar Demo */}
       <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20">
         {/* Top Menu Bar */}
-        <div className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3">
+        <div className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 px-3 sm:px-6 py-2 sm:py-3">
           <div className="flex items-center justify-between">
             <div className="font-bold text-sm sm:text-lg text-blue-600 dark:text-blue-400">LOGO</div>
-            <div className="flex space-x-2 sm:space-x-3 sm:space-x-6">
+            <div className="flex space-x-2 sm:space-x-6">
               {menuItems.map((item, index) => (
                 <motion.div
                   key={item}
@@ -2277,11 +2277,11 @@ function BentoMenuPreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-green-50 dark:bg-green-900/20 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-green-200 dark:border-green-700">
+      <div className="bg-green-50 dark:bg-green-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-green-200 dark:border-green-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-green-500 rounded-sm flex items-center justify-center"
               animate={{ rotate: [0, 90, 180, 270, 360] }}
@@ -2359,11 +2359,11 @@ function HamburgerMenuPreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-purple-50 dark:bg-purple-900/20 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-purple-200 dark:border-purple-700">
+      <div className="bg-purple-50 dark:bg-purple-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-purple-200 dark:border-purple-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-purple-500 rounded-sm flex items-center justify-center"
               animate={{ rotateY: [0, 180, 0] }}
@@ -2387,7 +2387,7 @@ function HamburgerMenuPreview() {
       {/* Hamburger Demo */}
       <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 relative">
         {/* Top Bar with Hamburger */}
-        <div className="bg-white dark:bg-gray-800 shadow-sm px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 flex items-center justify-between">
+        <div className="bg-white dark:bg-gray-800 shadow-sm px-3 sm:px-6 py-2 sm:py-3 flex items-center justify-between">
           <div className="font-bold text-sm sm:text-lg text-purple-600 dark:text-purple-400">LOGO</div>
           <motion.button
             className="w-6 h-6 sm:w-8 sm:h-8 flex flex-col justify-center items-center space-y-1"
@@ -2489,11 +2489,11 @@ function FilterMenuPreview() {
   const filteredItems = selectedFilter === 0 ? items : items.filter(item => item.category === selectedFilter);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-orange-50 dark:bg-orange-900/20 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-orange-200 dark:border-orange-700">
+      <div className="bg-orange-50 dark:bg-orange-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-orange-200 dark:border-orange-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-orange-500 rounded-sm flex items-center justify-center"
               animate={{ scale: [1, 1.2, 1] }}
@@ -2517,7 +2517,7 @@ function FilterMenuPreview() {
       {/* Filter Demo */}
       <div className="h-[calc(100%-48px)] sm:h-[calc(100%-56px)] bg-gradient-to-br from-orange-50 to-amber-50 dark:from-orange-900/20 dark:to-amber-900/20">
         {/* Filter Bar */}
-        <div className="bg-white dark:bg-gray-800 shadow-sm px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 shadow-sm px-3 sm:px-6 py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
           <div className="flex flex-wrap gap-1 sm:gap-2">
             {filters.map((filter, index) => (
               <motion.button
@@ -2603,11 +2603,11 @@ function GridPreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-blue-50 dark:bg-blue-900/20 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-blue-200 dark:border-blue-700">
+      <div className="bg-blue-50 dark:bg-blue-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-blue-200 dark:border-blue-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-blue-500 rounded-sm flex items-center justify-center"
               animate={{ rotate: [0, 90, 180, 270, 360] }}
@@ -2618,7 +2618,7 @@ function GridPreview() {
             <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">격자형 레이아웃</span>
           </div>
           
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <div className="text-xs text-gray-600 dark:text-gray-400">
               배치 {currentView + 1}/3
             </div>
@@ -2710,11 +2710,11 @@ function CardPreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-green-50 dark:bg-green-900/20 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-green-200 dark:border-green-700">
+      <div className="bg-green-50 dark:bg-green-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-green-200 dark:border-green-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-green-500 rounded-sm flex items-center justify-center"
               animate={{ scale: [1, 1.1, 1] }}
@@ -2812,11 +2812,11 @@ function FullscreenPreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-purple-50 dark:bg-purple-900/20 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-purple-200 dark:border-purple-700">
+      <div className="bg-purple-50 dark:bg-purple-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-purple-200 dark:border-purple-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-purple-500 rounded-sm flex items-center justify-center"
               animate={{ scale: [1, 1.3, 1] }}
@@ -2827,7 +2827,7 @@ function FullscreenPreview() {
             <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">풀스크린 레이아웃</span>
           </div>
           
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <div className="text-xs text-gray-600 dark:text-gray-400">
               섹션 {currentSection + 1}/{sections.length}
             </div>
@@ -2921,11 +2921,11 @@ function CenterPreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-yellow-50 dark:bg-yellow-900/20 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-yellow-200 dark:border-yellow-700">
+      <div className="bg-yellow-50 dark:bg-yellow-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-yellow-200 dark:border-yellow-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-yellow-500 rounded-sm flex items-center justify-center"
               animate={{ x: [0, 5, 0, -5, 0] }}
@@ -3029,11 +3029,11 @@ function ParallaxPreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-indigo-50 dark:bg-indigo-900/20 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-indigo-200 dark:border-indigo-700">
+      <div className="bg-indigo-50 dark:bg-indigo-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-indigo-200 dark:border-indigo-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-indigo-500 rounded-sm flex items-center justify-center"
               animate={{ y: [0, -3, 0, 3, 0] }}
@@ -3044,7 +3044,7 @@ function ParallaxPreview() {
             <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">패럴랙스 스크롤</span>
           </div>
           
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <div className="text-xs text-gray-600 dark:text-gray-400">
               스크롤 {Math.round(scrollProgress)}%
             </div>
@@ -3152,11 +3152,11 @@ function InteractionButtonPreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-emerald-50 dark:bg-emerald-900/20 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-emerald-200 dark:border-emerald-700">
+      <div className="bg-emerald-50 dark:bg-emerald-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-emerald-200 dark:border-emerald-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-emerald-500 rounded-sm flex items-center justify-center"
               animate={{ scale: [1, 1.2, 1], rotate: [0, 5, -5, 0] }}
@@ -3187,7 +3187,7 @@ function InteractionButtonPreview() {
               className="flex items-center justify-center"
             >
               <motion.button
-                className="relative px-4 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 rounded-lg font-semibold text-white text-xs sm:text-sm overflow-hidden cursor-pointer shadow-lg"
+                className="relative px-4 sm:px-3 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold text-white text-xs sm:text-sm overflow-hidden cursor-pointer shadow-lg"
                 style={{ backgroundColor: button.color }}
                 animate={hoveredButton === index ? {
                   scale: [1, 1.05, 1.02],
@@ -3274,11 +3274,11 @@ function SmoothTransitionPreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-pink-50 dark:bg-pink-900/20 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-pink-200 dark:border-pink-700">
+      <div className="bg-pink-50 dark:bg-pink-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-pink-200 dark:border-pink-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-pink-500 rounded-sm flex items-center justify-center"
               animate={{ rotateY: [0, 180, 360] }}
@@ -3289,7 +3289,7 @@ function SmoothTransitionPreview() {
             <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">자연스러운 페이지 전환</span>
           </div>
           
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <div className="text-xs text-gray-600 dark:text-gray-400">
               {pages[currentPage].title}
             </div>
@@ -3399,11 +3399,11 @@ function MinimalPreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gray-50 dark:bg-gray-800 px-3 sm:px-6 py-2 sm:py-3 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-gray-500 rounded-sm flex items-center justify-center"
               animate={{ opacity: [1, 0.5, 1] }}
@@ -3506,11 +3506,11 @@ function UniversalPreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-green-50 dark:bg-green-900/20 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-green-200 dark:border-green-700">
+      <div className="bg-green-50 dark:bg-green-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-green-200 dark:border-green-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-green-500 rounded-sm flex items-center justify-center"
               animate={{ 
@@ -3524,7 +3524,7 @@ function UniversalPreview() {
             <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">모바일 웹 범용형</span>
           </div>
           
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <div className="text-xs text-gray-600 dark:text-gray-400">
               {devices[currentDevice].name}
             </div>
@@ -3660,11 +3660,11 @@ function MobileFirstPreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-blue-50 dark:bg-blue-900/20 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-blue-200 dark:border-blue-700">
+      <div className="bg-blue-50 dark:bg-blue-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-blue-200 dark:border-blue-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-blue-500 rounded-sm flex items-center justify-center"
               animate={{ 
@@ -3678,7 +3678,7 @@ function MobileFirstPreview() {
             <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">모바일 전용</span>
           </div>
           
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <div className="text-xs text-gray-600 dark:text-gray-400">
               {stages[expandStage].name}
             </div>
@@ -3821,11 +3821,11 @@ function DesktopFirstPreview() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full aspect-[4/3] sm:aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="w-full aspect-[4/3] sm:aspect-video bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Header */}
-      <div className="bg-purple-50 dark:bg-purple-900/20 px-3 sm:px-3 sm:px-6 py-2 sm:py-2 sm:py-3 border-b border-purple-200 dark:border-purple-700">
+      <div className="bg-purple-50 dark:bg-purple-900/20 px-3 sm:px-6 py-2 sm:py-3 border-b border-purple-200 dark:border-purple-700">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <motion.div 
               className="w-5 h-5 sm:w-6 sm:h-6 bg-purple-500 rounded-sm flex items-center justify-center"
               animate={{ 
@@ -3839,7 +3839,7 @@ function DesktopFirstPreview() {
             <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-white">웹 전용</span>
           </div>
           
-          <div className="flex items-center space-x-2 sm:space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <div className="text-xs text-gray-600 dark:text-gray-400">
               {stages[shrinkStage].name}
             </div>
