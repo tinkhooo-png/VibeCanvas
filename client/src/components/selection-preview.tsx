@@ -1495,7 +1495,7 @@ function LuxuryPreview() {
                   '0 0 10px rgba(212, 175, 55, 0.3)'
                 ]
               } : {}}
-              transition={{ duration: 2, repeat: Infinity }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             >
               <Gem className="w-4 h-4 text-black" />
             </motion.div>
@@ -2097,7 +2097,7 @@ function InteractivePreview() {
                   '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
                 ]
               } : {}}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.5, ease: "easeInOut" }}
             >
               <div className="flex items-center justify-center h-full">
                 <div className="text-center">
@@ -2321,7 +2321,7 @@ function BentoMenuPreview() {
                   '0 1px 3px rgba(0,0,0,0.1)'
                 ]
               } : {}}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.6, ease: "easeInOut" }}
             >
               <div className="text-2xl sm:text-3xl mb-1 sm:mb-2">{card.icon}</div>
               <div className="text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300">
@@ -3200,7 +3200,7 @@ function InteractionButtonPreview() {
                   scale: [1, 0.95, 1.05, 1],
                   rotateX: [0, -10, 10, 0]
                 } : {}}
-                transition={{ duration: 0.6, type: "spring" }}
+                transition={{ duration: 0.6, ease: "easeInOut" }}
                 data-testid={`button-demo-${index}`}
               >
                 {button.label}
